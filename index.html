@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bombinhas 2027</title>
+<meta name="description" content="Nuestra guía del viaje a Bombinhas, 13 al 27 de febrero de 2027.">
+<meta name="theme-color" content="#0d5f73">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bombinhas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="hero" id="hero">
+  <svg class="bg" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b6f8c"/><stop offset=".55" stop-color="#4aa3b5"/><stop offset="1" stop-color="#f4c58a"/></linearGradient>
+      <linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1683a0"/><stop offset="1" stop-color="#0b4f63"/></linearGradient>
+    </defs>
+    <rect width="1200" height="360" fill="url(#hs)"/>
+    <circle cx="930" cy="200" r="70" fill="#ffd98a" opacity=".9"/>
+    <path d="M0 230 C140 150 260 140 380 205 C470 170 560 160 640 215 L640 260 L0 260Z" fill="#2f6b5a"/>
+    <path d="M760 240 C850 200 960 190 1060 225 C1120 210 1170 215 1200 225 L1200 260 L760 260Z" fill="#3c7a62" opacity=".9"/>
+    <rect y="235" width="1200" height="125" fill="url(#hw)"/>
+    <path d="M0 262 Q60 254 120 262 T240 262 T360 262 T480 262 T600 262 T720 262 T840 262 T960 262 T1080 262 T1200 262" stroke="#ffffff55" stroke-width="2" fill="none"/>
+    <path d="M0 330 C300 312 700 318 1200 305 L1200 360 L0 360Z" fill="#e9d3a8"/>
+  </svg>
+  <div class="wrap">
+    <div class="kicker">Mariscal · Bombinhas · Santa Catarina</div>
+    <h1>Bombinhas 2027</h1>
+    <p id="hero-sub">Del sábado 13 al sábado 27 de febrero.</p>
+  </div>
+</header>
+<nav class="tabs" aria-label="Secciones"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="main">
+  <section class="tab" id="t-inicio"></section>
+  <section class="tab" id="t-calendario"></section>
+  <section class="tab" id="t-mapa"></section>
+  <section class="tab" id="t-lugares"></section>
+  <section class="tab" id="t-comer"></section>
+  <section class="tab" id="t-super"></section>
+  <section class="tab" id="t-planb"></section>
+  <section class="tab" id="t-gastos"></section>
+  <section class="tab" id="t-conversor"></section>
+  <section class="tab" id="t-ajustes"></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
