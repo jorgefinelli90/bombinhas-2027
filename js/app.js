@@ -122,6 +122,80 @@ async function geocodeAll(onEach) {
   geoRunning = false;
 }
 
+/* =============== CLIMA (Open-Meteo, sin clave) =============== */
+const WX_LL = [-27.14, -48.51];
+const WMO = { 0: ['☀️', 'Despejado'], 1: ['🌤️', 'Mayormente despejado'], 2: ['⛅', 'Parcialmente nublado'], 3: ['☁️', 'Nublado'], 45: ['🌫️', 'Niebla'], 48: ['🌫️', 'Niebla'],
+  51: ['🌦️', 'Llovizna débil'], 53: ['🌦️', 'Llovizna'], 55: ['🌧️', 'Llovizna intensa'], 56: ['🌧️', 'Llovizna helada'], 57: ['🌧️', 'Llovizna helada'],
+  61: ['🌦️', 'Lluvia débil'], 63: ['🌧️', 'Lluvia'], 65: ['🌧️', 'Lluvia fuerte'], 66: ['🌧️', 'Lluvia helada'], 67: ['🌧️', 'Lluvia helada'],
+  80: ['🌦️', 'Chaparrones'], 81: ['🌧️', 'Chaparrones'], 82: ['⛈️', 'Chaparrones fuertes'], 95: ['⛈️', 'Tormenta'], 96: ['⛈️', 'Tormenta con granizo'], 99: ['⛈️', 'Tormenta con granizo'] };
+const wmo = c => WMO[c] || ['🌡️', '—'];
+let WX = store.get('wx', null);
+async function fetchWeather(force) {
+  if (!force && WX && Date.now() - WX.at < 3600e3) return WX;
+  const q = `latitude=${WX_LL[0]}&longitude=${WX_LL[1]}&timezone=America%2FSao_Paulo&forecast_days=16`;
+  const u = 'https://api.open-meteo.com/v1/forecast?' + q + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m' +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,uv_index_max,wind_speed_10m_max,sunrise,sunset' +
+    '&hourly=precipitation_probability,precipitation,weather_code';
+  try {
+    const j = await fetch(u).then(r => r.json());
+    if (!j.daily) throw new Error('wx');
+    let waves = null;
+    try { const m = await fetch('https://marine-api.open-meteo.com/v1/marine?latitude=-27.19&longitude=-48.47&timezone=America%2FSao_Paulo&forecast_days=8&daily=wave_height_max').then(r => r.json()); if (m.daily) waves = m.daily; } catch (e) {}
+    const days = {}; j.daily.time.forEach((t, i) => { days[t] = { code: j.daily.weather_code[i], max: j.daily.temperature_2m_max[i], min: j.daily.temperature_2m_min[i], prob: j.daily.precipitation_probability_max[i] ?? 0, mm: j.daily.precipitation_sum[i] ?? 0, uv: j.daily.uv_index_max[i], wind: j.daily.wind_speed_10m_max[i], sunrise: (j.daily.sunrise[i] || '').slice(11), sunset: (j.daily.sunset[i] || '').slice(11), hours: [] }; });
+    j.hourly.time.forEach((t, i) => { const d = days[t.slice(0, 10)]; if (d) d.hours.push([+t.slice(11, 13), j.hourly.precipitation_probability[i] ?? 0, j.hourly.precipitation[i] ?? 0]); });
+    if (waves) waves.time.forEach((t, i) => { if (days[t]) days[t].wave = waves.wave_height_max[i]; });
+    WX = { at: Date.now(), cur: j.current, days }; store.set('wx', WX);
+    onWeather(); return WX;
+  } catch (e) { return WX; }
+}
+// lluvia: 'si' (probable), 'quizas' (posible) o null, con la franja horaria
+function rainOf(d) {
+  if (!d) return null;
+  const wet = d.hours.filter(h => h[1] >= 50 && h[0] >= 7 && h[0] <= 22);
+  const level = (d.prob >= 60 && d.mm >= 1) || d.mm >= 5 || [65, 82, 95, 96, 99].includes(d.code) ? 'si' : d.prob >= 35 ? 'quizas' : null;
+  if (!level) return null;
+  let when = '';
+  if (wet.length) { const a = wet[0][0], b = wet[wet.length - 1][0] + 1; when = wet.length >= 12 ? 'casi todo el día' : `entre las ${a} y las ${b} h`; }
+  return { level, when, storm: [95, 96, 99].includes(d.code) };
+}
+const wxDay = iso => WX && WX.days[iso];
+const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+const hourRain = (iso, ini, fin) => { const d = wxDay(iso); if (!d) return 0; const a = +ini.slice(0, 2), b = +fin.slice(0, 2); return Math.max(0, ...d.hours.filter(h => h[0] >= a && h[0] <= b).map(h => h[1])); };
+const OUTDOOR = new Set(['casa', 'comper', 'brisa', 'rodoviaria', 'ritamaria']);
+function wxColumn(iso, label) {
+  const d = wxDay(iso); if (!d) return `<div class="wxd"><div class="sub">${label}</div><p class="sub">Sin pronóstico todavía</p></div>`;
+  const [e, txt] = wmo(d.code); const r = rainOf(d);
+  return `<div class="wxd"><div class="sub">${label}</div><div class="wxmain"><span class="wxemo">${e}</span><span><b>${Math.round(d.max)}°</b> <span class="sub">/ ${Math.round(d.min)}°</span></span></div>
+    <div style="font-size:14px">${txt}</div>
+    <div class="chips" style="margin-top:6px"><span class="chip ${r && r.level === 'si' ? 'coral' : 'plain'}">💧 ${d.prob}%${d.mm >= 0.5 ? ' · ' + fmt(d.mm, 0) + ' mm' : ''}</span>${d.uv != null ? `<span class="chip plain">UV ${Math.round(d.uv)}</span>` : ''}${d.wave != null ? `<span class="chip plain">🌊 ${fmt(d.wave, 1)} m</span>` : ''}</div></div>`;
+}
+function weatherCard() {
+  const t = todayISO();
+  if (!WX) return `<div class="card wx"><div class="sub">Clima en Bombinhas</div><p class="sub" style="margin:6px 0 0">Cargando pronóstico…</p></div>`;
+  const tm = addDays(t, 1); const c = WX.cur || {};
+  const alerts = [[t, 'Hoy'], [tm, 'Mañana']].map(([iso, l]) => [iso, l, rainOf(wxDay(iso))]).filter(x => x[2]);
+  const k = dayIdx(alerts[0] ? alerts[0][0] : '');
+  const alert = alerts.length ? `<div class="wxalert ${alerts.some(a => a[2].level === 'si') ? 'si' : ''}"><span>${alerts.some(a => a[2].storm) ? '⛈️' : '🌧️'}</span><span>${alerts.map(([, l, r]) => `<b>${l}:</b> ${r.level === 'si' ? 'lluvia probable' : 'puede llover'}${r.when ? ' ' + r.when : ''}`).join(' · ')}.
+     <span class="btns" style="margin-top:6px"><a class="btn sm" href="#planb" data-pbrain>Ideas para lluvia</a>${k >= 0 ? `<button class="btn sm" data-goday="${k}">Reacomodar el día</button>` : ''}</span></span></div>` : '';
+  const ago = Math.round((Date.now() - WX.at) / 60000);
+  return `<div class="card wx"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h3 style="margin:0">Clima en Bombinhas</h3>
+     <span class="sub">${c.temperature_2m != null ? `Ahora ${wmo(c.weather_code)[0]} ${Math.round(c.temperature_2m)}° (sensación ${Math.round(c.apparent_temperature)}°) · ` : ''}${ago < 2 ? 'recién actualizado' : 'hace ' + (ago < 60 ? ago + ' min' : Math.round(ago / 60) + ' h')}</span></div>
+     <div class="wxgrid">${wxColumn(t, 'Hoy')}${wxColumn(tm, 'Mañana')}</div>${alert}
+     ${wxDay(t) && wxDay(t).sunset ? `<p class="sub" style="margin:10px 0 0">🌅 Sale el sol ${wxDay(t).sunrise} · atardecer ${wxDay(t).sunset}</p>` : ''}</div>`;
+}
+function heroPill() {
+  const el = $('#wxpill'); if (!el) return;
+  const t = todayISO(); const d = wxDay(t); if (!d) { el.hidden = true; return; }
+  const r = rainOf(d), rt = rainOf(wxDay(addDays(t, 1)));
+  const dismissed = store.get('wxDismiss', '') === t;
+  let txt = `${wmo(d.code)[0]} Hoy ${Math.round(d.max)}°`;
+  if (!dismissed && r) txt += ` · 🌧️ ${r.level === 'si' ? 'lluvia' : 'puede llover'}${r.when ? ' ' + r.when.replace('entre las ', '').replace(' y las ', '-') : ''}`;
+  else if (!dismissed && rt) txt += ` · mañana ${rt.level === 'si' ? 'lluvia' : 'puede llover'}`;
+  el.innerHTML = `<a href="#inicio">${txt}</a>${!dismissed && (r || rt) ? '<button aria-label="Ocultar aviso" data-wxx>✕</button>' : ''}`;
+  el.hidden = false;
+}
+function onWeather() { heroPill(); if (current === 'inicio') renderers.inicio(); if (current === 'calendario' && calState.view === 'dia') renderers.calendario(); }
+
 /* =============== INICIO =============== */
 renderers.inicio = function () {
   const t = todayISO(); const i = dayIdx(t);
@@ -139,7 +213,7 @@ renderers.inicio = function () {
     top = `<div class="card"><h3>¡Qué buen viaje!</h3><p class="sub" style="margin:0">El viaje terminó el 27 de febrero. Todo lo que cargaron sigue guardado acá.</p></div>`;
   }
   const spent = S.gastos.reduce((s, g) => s + g.brl, 0);
-  $('#t-inicio').innerHTML = `<div class="stack">${top}
+  $('#t-inicio').innerHTML = `<div class="stack">${top}${weatherCard()}
     <div class="tiles">
       <a class="tile" href="#calendario"><span>🗓️</span><b>Calendario</b><small>15 días, ${S.plan.reduce((s, d) => s + d.acts.length, 0)} actividades</small></a>
       <a class="tile" href="#mapa"><span>🗺️</span><b>Mapa del día</b><small>Recorrido desde la casa</small></a>
@@ -158,6 +232,7 @@ renderers.inicio = function () {
     </div></div></div>`;
 };
 $('#t-inicio').addEventListener('click', e => {
+  if (e.target.closest('[data-pbrain]')) pbState.k = 'lluvia';
   const a = e.target.closest('[data-goday]'); if (a) { calState.day = +a.dataset.goday; calState.view = 'dia'; go('calendario'); }
   const m = e.target.closest('[data-gomap]'); if (m) { mapState.day = +m.dataset.gomap; go('mapa'); }
 });
@@ -177,10 +252,15 @@ function actCard(a, i) {
   return `<div class="act ${moved ? 'moved' : ''}"><div class="time">${a.ini}<small>${a.fin}</small></div><span class="dot"></span>
     <div class="card"><h4><span aria-hidden="true">${a.emo}</span><span>${esc(a.tit)}</span></h4>
     <div class="lugar">${casa ? '🏠 En casa' : `📍 <a href="${gmaps(a.lugar)}" target="_blank" rel="noopener">${esc(a.lugar.replace(/, (Bombinhas|Florianópolis|Porto Belo) - SC$/, ''))}</a>`}</div>
-    <div class="meta"><span class="chip">🚗 ${esc(a.viaje)}</span>${costChip(a)}${moved ? `<span class="chip plain">Movida desde el ${esc(S.plan[dayIdx(a.from)]?.label || '')}</span>` : ''}</div>
+    <div class="meta"><span class="chip">🚗 ${esc(a.viaje)}</span>${(() => { const p = OUTDOOR.has(a.pid) ? 0 : hourRain(S.plan[i].fecha, a.ini, a.fin); return p >= 50 ? `<span class="chip coral">🌧️ ${p}% de lluvia a esa hora</span>` : ''; })()}${costChip(a)}${moved ? `<span class="chip plain">Movida desde el ${esc(S.plan[dayIdx(a.from)]?.label || '')}</span>` : ''}</div>
     <p>${esc(a.det)}</p>${items}
     <div class="tools"><select data-move="${a.id}" aria-label="Pasar a otro día" style="width:auto;max-width:100%;padding:5px 8px;font-size:13px;border-radius:999px"><option value="">↪ Pasar a otro día…</option>${opts}</select>
     ${a.custom ? `<button class="btn sm danger" data-del="${a.id}">Borrar</button>` : ''}</div></div></div>`;
+}
+function dayWxChip(iso) {
+  const w = wxDay(iso); if (!w) return '';
+  const r = rainOf(w);
+  return `<div class="chips" style="margin-top:6px"><span class="chip ${r && r.level === 'si' ? 'coral' : 'plain'}">${wmo(w.code)[0]} ${Math.round(w.max)}° / ${Math.round(w.min)}° · 💧 ${w.prob}%${r && r.when ? ' ' + r.when : ''}</span></div>`;
 }
 function calDay() {
   const i = calState.day, d = S.plan[i];
@@ -189,7 +269,7 @@ function calDay() {
      <select id="bringFrom">${S.plan.map((x, k) => k === i ? '' : `<option value="${k}" ${k === calState.bringFrom ? 'selected' : ''}>${esc(x.label)} · ${esc(x.titulo)}</option>`).join('')}</select>
      <div id="bringList">${bringList(calState.bringFrom ?? (i ? 0 : 1))}</div></div>` : '';
   return `<div class="pick" role="group" aria-label="Elegir día">${pick}</div>
-    <div class="dayhead"><div><div class="sub">${esc(dLabel(d.fecha))} · día ${i + 1} de ${S.plan.length}</div><h3>${esc(d.titulo)}</h3></div>
+    <div class="dayhead"><div><div class="sub">${esc(dLabel(d.fecha))} · día ${i + 1} de ${S.plan.length}</div><h3>${esc(d.titulo)}</h3>${dayWxChip(d.fecha)}</div>
     <div class="nav2"><button data-step="-1" aria-label="Día anterior">←</button><button data-step="1" aria-label="Día siguiente">→</button></div></div>
     <div class="btns" style="margin-bottom:14px"><button class="btn sm" data-bring>${calState.bring ? 'Cerrar' : '⤵ Traer de otro día'}</button><button class="btn sm" data-add>＋ Agregar actividad</button><button class="btn sm" data-gomap="${i}">🗺️ Ver recorrido</button></div>
     ${others}
@@ -592,7 +672,12 @@ $('#t-ajustes').addEventListener('click', async e => {
 });
 
 /* ---------------- arranque ---------------- */
+document.addEventListener('click', e => { if (e.target.closest('[data-wxx]')) { store.set('wxDismiss', todayISO()); heroPill(); } });
 route();
+heroPill();
+fetchWeather();
+setInterval(() => { if (document.visibilityState === 'visible') fetchWeather(); }, 15 * 60e3);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') fetchWeather(); });
 fetchRates();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

@@ -235,3 +235,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .act>.card{min-width:0;overflow-wrap:anywhere}
 .tools select{min-width:0}
 .res .r b{white-space:nowrap}
+/* clima */
+#wxpill{display:inline-flex;align-items:center;gap:2px;margin-top:12px;background:#ffffff26;border:1px solid #ffffff40;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;font-size:13.5px;font-weight:600;max-width:100%}
+#wxpill[hidden]{display:none}
+#wxpill a{color:#fff;text-decoration:none;padding:5px 4px 5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wxpill a:last-child{padding-right:12px}
+#wxpill button{border:0;background:none;color:#fff;opacity:.8;cursor:pointer;padding:5px 10px 5px 6px;font-size:12px}
+.wxgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.wxd{background:var(--surface2);border-radius:12px;padding:10px 12px;min-width:0}
+.wxmain{display:flex;align-items:center;gap:8px;margin:2px 0}
+.wxmain b{font-family:Fraunces,serif;font-size:28px}
+.wxemo{font-size:30px;line-height:1}
+.wxalert{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-size:14px}
+.wxalert.si{background:var(--coral-soft)}
+.wxalert>span:first-child{font-size:22px;line-height:1.2}
+.wxalert .btns{display:flex}

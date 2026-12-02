@@ -1,5 +1,5 @@
 // Guarda la app para usarla sin señal en la playa. Las fotos, mapas y cotizaciones se guardan a medida que se ven.
-const V = 'bomb-v1';
+const V = 'bomb-v2';
 const CORE = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/data.js', 'js/content.js', 'manifest.webmanifest', 'img/icon.svg', 'img/icon-192.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
@@ -7,7 +7,7 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
-  const api = /nominatim|router\.project-osrm|er-api|dolarapi|commons\.wikimedia\.org\/w\/api/.test(u.href);
+  const api = /nominatim|router\.project-osrm|er-api|dolarapi|open-meteo|commons\.wikimedia\.org\/w\/api/.test(u.href);
   if (api) return; // la app guarda esas respuestas por su cuenta
   const sameApp = u.origin === location.origin;
   if (sameApp) { // red primero para ver siempre la última versión; si no hay señal, lo guardado
