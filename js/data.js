@@ -1,1254 +1,1926 @@
-// Generado a partir del plan del viaje
+// Generado a partir del plan del viaje (Florianópolis, 12 al 20 de febrero de 2027)
 window.D = {
-"budget": 5000,
+"budget": 4275,
+"budget_usd": 750,
+"usd_brl": 5.7,
 "cats": [
 "Supermercado",
 "Comidas afuera",
-"Excursiones",
-"Actividades",
-"Transporte local",
+"Excursiones y actividades",
+"Transporte (Uber y bus)",
+"Auto (alquiler, nafta, peajes, estacionamiento)",
 "Extras e imprevistos"
 ],
-"totals": {
-"Supermercado": 1380,
-"Comidas afuera": 1655,
-"Excursiones": 546,
-"Actividades": 340,
-"Transporte local": 450,
-"Extras e imprevistos": 365
-},
 "extras": [
 {
 "c": "Protector solar FPS 50, 200 ml",
 "cat": "Extras e imprevistos",
-"m": 65
+"m": 70
 },
 {
 "c": "Imprevistos: farmacia, recuerdos, algún Uber extra",
 "cat": "Extras e imprevistos",
-"m": 300
+"m": 350
 }
 ],
+"variants": {
+"sin": {
 "days": [
+{
+"fecha": "2027-02-12",
+"label": "Vie 12",
+"titulo": "Llegada a Floripa",
+"acts": [
+{
+"ini": "19:00",
+"fin": "21:00",
+"emo": "✈️",
+"tit": "Vuelo Aeroparque → Florianópolis (Aerolíneas)",
+"pid": "aeropuerto",
+"lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
+"viaje": "Estar en Aeroparque 17:00",
+"det": "Vuelo internacional: llegar 2 h antes. Tener a mano la reserva de Booking (5980344313) y la dirección de la casa para migraciones.",
+"items": [],
+"id": "a1"
+},
+{
+"ini": "21:30",
+"fin": "22:15",
+"emo": "🚕",
+"tit": "Uber o 99 al chalé de Barra da Lagoa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "~45 min, 30 km",
+"det": "Pedir el auto desde la app en la zona de arribos. De noche, viernes y temporada alta: puede salir algo más.",
+"items": [
+{
+"c": "Uber/99 aeropuerto → Barra da Lagoa (nocturno)",
+"cat": "Transporte (Uber y bus)",
+"m": 95
+}
+],
+"id": "a2"
+},
+{
+"ini": "22:45",
+"fin": "23:30",
+"emo": "🏠",
+"tit": "Check-in y cena liviana",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "En casa",
+"det": "Algo rápido para esta noche y el desayuno de mañana: almacén cercano (Merx Express, a ~5 min a pie; confirmar horario) o algo comprado en el aeropuerto.",
+"items": [
+{
+"c": "Algo para cenar y desayunar (almacén o aeropuerto)",
+"cat": "Supermercado",
+"m": 60
+}
+],
+"id": "a3"
+}
+],
+"total": 155
+},
 {
 "fecha": "2027-02-13",
 "label": "Sáb 13",
-"titulo": "Llegada y primera compra",
-"acts": [
-{
-"ini": "15:00",
-"fin": "16:30",
-"emo": "🛒",
-"tit": "Compra grande de la semana",
-"lugar": "Comper Bombinhas, Av. Vereador Manoel dos Santos 854, Bombinhas - SC",
-"viaje": "~15 min en auto desde casa",
-"det": "Base para 5-6 días (lista completa en la pestaña Súper). Alternativa más cerca: Brisa do Mar, en Canto Grande (~5 min). Horario estimado: ajustalo a la hora de llegada.",
-"items": [
-{
-"c": "Compra grande (base para 5-6 días)",
-"cat": "Supermercado",
-"m": 650
-},
-{
-"c": "Uber/99 ida y vuelta al súper",
-"cat": "Transporte local",
-"m": 40
-}
-],
-"id": "a1",
-"pid": "comper"
-},
-{
-"ini": "17:00",
-"fin": "19:30",
-"emo": "🏖️",
-"tit": "Primer baño y atardecer en Mariscal",
-"lugar": "Praia do Mariscal, Bombinhas - SC",
-"viaje": "A pie desde casa",
-"det": "Playa y caminata por la orilla hasta que baje el sol.",
-"items": [
-{
-"c": "Gustito: açaí, helado, agua de coco o pastel",
-"cat": "Comidas afuera",
-"m": 20
-}
-],
-"id": "a2",
-"pid": "mariscal"
-},
-{
-"ini": "20:00",
-"fin": "21:00",
-"emo": "🍝",
-"tit": "Cena en casa",
-"lugar": "R. Moldavina 111, Mariscal, Bombinhas - SC",
-"viaje": "En casa",
-"det": "Pasta con salsa y ensalada.",
-"items": [],
-"id": "a3",
-"pid": "casa"
-}
-],
-"total": 710
-},
-{
-"fecha": "2027-02-14",
-"label": "Dom 14",
-"titulo": "Mariscal, Atalaia y Quatro Ilhas",
+"titulo": "Compra grande, canal y Piscinas Naturais",
 "acts": [
 {
 "ini": "08:30",
-"fin": "11:30",
-"emo": "🥾",
-"tit": "Caminata a Atalaia + trilha de Quatro Ilhas",
-"lugar": "Praia de Quatro Ilhas, Bombinhas - SC",
-"viaje": "~40 min caminando por la playa (5 min en auto)",
-"det": "Por la orilla de Mariscal hasta Atalaia y la trilha de Quatro Ilhas (1 km, ~30 min, fácil). Llevar agua y el picnic.",
-"items": [
-{
-"c": "Pan fresco, fruta y agua del día",
-"cat": "Supermercado",
-"m": 15
-}
-],
-"id": "a4",
-"pid": "quatro"
-},
-{
-"ini": "12:00",
-"fin": "17:30",
-"emo": "🥪",
-"tit": "Picnic y playa en Quatro Ilhas",
-"lugar": "Praia de Quatro Ilhas, Bombinhas - SC",
-"viaje": "Ya están ahí",
-"det": "Wraps de pollo y verduras. Playa con olas, buena para mirar surf. Vuelta caminando.",
-"items": [
-{
-"c": "Gustito: açaí, helado, agua de coco o pastel",
-"cat": "Comidas afuera",
-"m": 20
-}
-],
-"id": "a5",
-"pid": "quatro"
-},
-{
-"ini": "20:00",
-"fin": "21:00",
-"emo": "🍗",
-"tit": "Cena en casa",
-"lugar": "R. Moldavina 111, Mariscal, Bombinhas - SC",
-"viaje": "~40 min caminando de vuelta",
-"det": "Pollo a la plancha con arroz y ensalada.",
-"items": [],
-"id": "a6",
-"pid": "casa"
-}
-],
-"total": 35
-},
-{
-"fecha": "2027-02-15",
-"label": "Lun 15",
-"titulo": "Sepultura, Mestre das Águas y Lagoinha",
-"acts": [
-{
-"ini": "08:00",
-"fin": "11:30",
-"emo": "🤿",
-"tit": "Trilha y snorkel en Sepultura",
-"lugar": "Praia da Sepultura, Bombinhas - SC",
-"viaje": "~15 min en auto + 10 min a pie",
-"det": "Trilha da Sepultura (1,5 km, ~30 min) y snorkel en agua clara. Entrada a pie gratis.",
-"items": [
-{
-"c": "Kit de snorkel x2 (sirve todo el viaje)",
-"cat": "Actividades",
-"m": 120
-},
-{
-"c": "Uber/99 ida y vuelta a Bombinhas centro",
-"cat": "Transporte local",
-"m": 50
-},
-{
-"c": "Pan fresco, fruta y agua del día",
-"cat": "Supermercado",
-"m": 15
-}
-],
-"id": "a7",
-"pid": "sepultura"
-},
-{
-"ini": "12:30",
-"fin": "14:00",
-"emo": "🍲",
-"tit": "Almuerzo en Mestre das Águas",
-"lugar": "Mestre das Águas, Praia de Bombinhas, Bombinhas - SC",
-"viaje": "~10 min a pie desde Sepultura",
-"det": "Con los pies en la arena. Moqueca nativa para 2 (R$ 220) + jugos.",
-"items": [
-{
-"c": "Almuerzo Mestre das Águas: moqueca para 2 + jugos + 10%",
-"cat": "Comidas afuera",
-"m": 280
-}
-],
-"id": "a8",
-"pid": "mestre"
-},
-{
-"ini": "14:30",
-"fin": "17:30",
-"emo": "🏖️",
-"tit": "Siesta y snorkel en Lagoinha",
-"lugar": "Praia da Lagoinha, Bombinhas - SC",
-"viaje": "~10 min a pie",
-"det": "Agua tranquila, buena para snorkel.",
-"items": [
-{
-"c": "Gustito: açaí, helado, agua de coco o pastel",
-"cat": "Comidas afuera",
-"m": 20
-}
-],
-"id": "a9",
-"pid": "lagoinha"
-},
-{
-"ini": "20:00",
-"fin": "21:00",
-"emo": "🥪",
-"tit": "Cena liviana en casa",
-"lugar": "R. Moldavina 111, Mariscal, Bombinhas - SC",
-"viaje": "~15 min en auto",
-"det": "Tostados y fruta.",
-"items": [],
-"id": "a10",
-"pid": "casa"
-}
-],
-"total": 485
-},
-{
-"fecha": "2027-02-16",
-"label": "Mar 16",
-"titulo": "Bombas, Galheta y Café e Arte",
-"acts": [
-{
-"ini": "08:00",
-"fin": "11:00",
-"emo": "🥾",
-"tit": "Trilha da Galheta desde Bombas",
-"lugar": "Praia de Bombas, Bombinhas - SC",
-"viaje": "~10 min en auto",
-"det": "Trilha hasta Praia da Galheta, una playa salvaje (ida y vuelta ~3,5 km, ~3 h, moderada). 1,5 L de agua por persona.",
-"items": [
-{
-"c": "Uber/99 ida y vuelta a Bombas",
-"cat": "Transporte local",
-"m": 40
-},
-{
-"c": "Pan fresco, fruta y agua del día",
-"cat": "Supermercado",
-"m": 15
-}
-],
-"id": "a11",
-"pid": "bombas"
-},
-{
-"ini": "11:30",
-"fin": "15:30",
-"emo": "🥪",
-"tit": "Picnic y playa en Bombas",
-"lugar": "Praia de Bombas, Bombinhas - SC",
-"viaje": "Ya están ahí",
-"det": "Sándwiches integrales de queso, pavo y lechuga.",
-"items": [],
-"id": "a12",
-"pid": "bombas"
-},
-{
-"ini": "16:00",
-"fin": "17:00",
-"emo": "☕",
-"tit": "Merienda en Café e Arte",
-"lugar": "Café e Arte, Rua Siriri 530, Bombas, Bombinhas - SC",
-"viaje": "~5 min a pie",
-"det": "Cafetería chica con producción propia y artesanías. Lun a sáb de 10 a 19 h.",
-"items": [
-{
-"c": "Merienda Café e Arte: café + torta para 2",
-"cat": "Comidas afuera",
-"m": 90
-},
-{
-"c": "Gustito: açaí, helado, agua de coco o pastel",
-"cat": "Comidas afuera",
-"m": 20
-}
-],
-"id": "a13",
-"pid": "cafe"
-},
-{
-"ini": "20:00",
-"fin": "21:00",
-"emo": "🍳",
-"tit": "Cena en casa",
-"lugar": "R. Moldavina 111, Mariscal, Bombinhas - SC",
-"viaje": "~10 min en auto",
-"det": "Tortilla de verduras y ensalada.",
-"items": [],
-"id": "a14",
-"pid": "casa"
-}
-],
-"total": 165
-},
-{
-"fecha": "2027-02-17",
-"label": "Mié 17",
-"titulo": "Mirante 360, Retiro dos Padres y Tainha",
-"acts": [
-{
-"ini": "08:30",
-"fin": "10:00",
-"emo": "🔭",
-"tit": "Museo Charles Darwin y Mirante 360",
-"lugar": "Museu Charles Darwin, Bombinhas - SC",
-"viaje": "~15-20 min en auto",
-"det": "Entrada al museo gratis. Ahí se compra la pulsera del Mirante 360.",
-"items": [
-{
-"c": "Pulsera Mirante 360 x2",
-"cat": "Actividades",
-"m": 20
-},
-{
-"c": "Uber/99 ida y vuelta a Tainha",
-"cat": "Transporte local",
-"m": 50
-},
-{
-"c": "Pan fresco, fruta y agua del día",
-"cat": "Supermercado",
-"m": 15
-}
-],
-"id": "a15",
-"pid": "mirante"
-},
-{
-"ini": "10:30",
-"fin": "12:30",
-"emo": "🥾",
-"tit": "Trilha de Retiro dos Padres",
-"lugar": "Praia Retiro dos Padres, Bombinhas - SC",
-"viaje": "~5 min en auto",
-"det": "~2 km, ~40 min, media. Ir con cuidado: la guía recomienda conocer bien el camino.",
-"items": [],
-"id": "a16",
-"pid": "retiro"
-},
-{
-"ini": "12:30",
-"fin": "16:30",
-"emo": "🥪",
-"tit": "Picnic, playa y snorkel en Tainha",
-"lugar": "Praia da Tainha, Bombinhas - SC",
-"viaje": "~10 min a pie",
-"det": "Playa chica y escondida, buena para snorkel.",
-"items": [
-{
-"c": "Gustito: açaí, helado, agua de coco o pastel",
-"cat": "Comidas afuera",
-"m": 20
-}
-],
-"id": "a17",
-"pid": "tainha"
-},
-{
-"ini": "20:00",
-"fin": "21:00",
-"emo": "🍔",
-"tit": "Cena en casa",
-"lugar": "R. Moldavina 111, Mariscal, Bombinhas - SC",
-"viaje": "~15-20 min en auto",
-"det": "Hamburguesas caseras y ensalada.",
-"items": [],
-"id": "a18",
-"pid": "casa"
-}
-],
-"total": 105
-},
-{
-"fecha": "2027-02-18",
-"label": "Jue 18",
-"titulo": "Morro do Macaco y atardecer en Tatuíra",
-"acts": [
-{
-"ini": "07:00",
-"fin": "09:30",
-"emo": "🥾",
-"tit": "Subida al Morro do Macaco",
-"lugar": "Trilha do Morro do Macaco, Rua Jequitibá, Canto Grande, Bombinhas - SC",
-"viaje": "~10 min en auto (o ~1 h caminando por la playa)",
-"det": "Arranca al final de Canto Grande (fin de Rua Jequitibá, junto al trapiche). 1,2 km, 30-40 min de subida, media. Mirador de 191 m con vista 360°. No hay kioscos.",
-"items": [],
-"id": "a19",
-"pid": "macaco"
-},
-{
-"ini": "12:30",
-"fin": "13:30",
-"emo": "🥗",
-"tit": "Almuerzo liviano en casa",
-"lugar": "R. Moldavina 111, Mariscal, Bombinhas - SC",
-"viaje": "~10 min en auto",
-"det": "Ensalada de atún, arroz y verduras.",
-"items": [
-{
-"c": "Pan fresco, fruta y agua del día",
-"cat": "Supermercado",
-"m": 15
-}
-],
-"id": "a20",
-"pid": "casa"
-},
-{
-"ini": "14:30",
-"fin": "18:00",
-"emo": "🛶",
-"tit": "Mar de Dentro + kayak o SUP",
-"lugar": "Praia de Canto Grande (Mar de Dentro), Bombinhas - SC",
-"viaje": "~5-10 min en auto",
-"det": "Agua calma del lado de adentro. 1 hora de kayak doble o SUP.",
-"items": [
-{
-"c": "Kayak doble o SUP, 1 hora",
-"cat": "Actividades",
-"m": 80
-},
-{
-"c": "Gustito: açaí, helado, agua de coco o pastel",
-"cat": "Comidas afuera",
-"m": 20
-}
-],
-"id": "a21",
-"pid": "canto"
-},
-{
-"ini": "18:30",
-"fin": "21:00",
-"emo": "🌅",
-"tit": "Atardecer y cena en Tatuíra",
-"lugar": "Tatuíra Petisqueira, Av. Prof. João José da Cruz 1700, Canto Grande, Bombinhas - SC",
-"viaje": "~5 min en auto desde Mar de Dentro",
-"det": "Abre jue a sáb de 11:30 a 22 h y dom hasta 20 h. Platos para 2 de R$ 158 a 344.",
-"items": [
-{
-"c": "Cena Tatuíra: plato para 2 + bebidas + 10%",
-"cat": "Comidas afuera",
-"m": 325
-}
-],
-"id": "a22",
-"pid": "tatuira"
-}
-],
-"total": 440
-},
-{
-"fecha": "2027-02-19",
-"label": "Vie 19",
-"titulo": "Excursión a Florianópolis",
-"acts": [
-{
-"ini": "06:30",
-"fin": "09:00",
-"emo": "🚌",
-"tit": "Viaje a Florianópolis",
-"lugar": "Rodoviária de Bombinhas, Av. Vereador Manuel José dos Santos, Bombinhas - SC",
-"viaje": "~2 h 30 en bus (vía Tijucas o Itapema) / ~1 h 45 en Uber",
-"det": "Bus a la Rodoviária Rita Maria y bus urbano a Lagoa da Conceição. Alternativa: Uber/99, ~R$ 150 por tramo.",
-"items": [
-{
-"c": "Bus Bombinhas - Florianópolis ida y vuelta x2 (estimado)",
-"cat": "Excursiones",
-"m": 200
-},
-{
-"c": "Bus urbano en Floripa, 4 tramos x2",
-"cat": "Excursiones",
-"m": 56
-}
-],
-"id": "a23",
-"pid": "rodoviaria"
-},
-{
-"ini": "09:30",
-"fin": "12:30",
-"emo": "🥾",
-"tit": "Trilha da Costa da Lagoa",
-"lugar": "Costa da Lagoa, Florianópolis - SC",
-"viaje": "Desde Lagoa da Conceição",
-"det": "Sendero entre la laguna y el morro (~2 h). Vuelta a Lagoa en el barco colectivo.",
-"items": [
-{
-"c": "Barco colectivo Costa da Lagoa x2 (estimado)",
-"cat": "Excursiones",
-"m": 30
-}
-],
-"id": "a24",
-"pid": "costalagoa"
-},
-{
-"ini": "12:30",
-"fin": "13:30",
-"emo": "🍽️",
-"tit": "Almuerzo en Lagoa (buffet por kilo)",
-"lugar": "Lagoa da Conceição, Florianópolis - SC",
-"viaje": "En barco desde Costa da Lagoa",
-"det": "Almuerzo económico.",
-"items": [
-{
-"c": "Almuerzo en Floripa: buffet por kilo x2",
-"cat": "Comidas afuera",
-"m": 140
-}
-],
-"id": "a25",
-"pid": "lagoa"
-},
-{
-"ini": "14:00",
-"fin": "16:30",
-"emo": "🏜️",
-"tit": "Dunas y Praia da Joaquina",
-"lugar": "Praia da Joaquina, Florianópolis - SC",
-"viaje": "~15 min en bus desde Lagoa",
-"det": "Caminata por las dunas y playa.",
-"items": [
-{
-"c": "Gustito: açaí, helado, agua de coco o pastel",
-"cat": "Comidas afuera",
-"m": 20
-}
-],
-"id": "a26",
-"pid": "joaquina"
-},
-{
-"ini": "17:00",
-"fin": "19:30",
-"emo": "🚌",
-"tit": "Vuelta a Bombinhas",
-"lugar": "Rodoviária Rita Maria, Florianópolis - SC",
-"viaje": "~2 h 30 en bus",
-"det": "Bus urbano a la Rodoviária y bus de vuelta.",
-"items": [],
-"id": "a27",
-"pid": "ritamaria"
-},
-{
-"ini": "20:30",
-"fin": "21:30",
-"emo": "🥪",
-"tit": "Cena en casa",
-"lugar": "R. Moldavina 111, Mariscal, Bombinhas - SC",
-"viaje": "En casa",
-"det": "Sándwiches calientes.",
-"items": [],
-"id": "a28",
-"pid": "casa"
-}
-],
-"total": 446
-},
-{
-"fecha": "2027-02-20",
-"label": "Sáb 20",
-"titulo": "Día de playa en Mariscal",
-"acts": [
-{
-"ini": "08:00",
-"fin": "09:30",
+"fin": "10:30",
 "emo": "🛒",
-"tit": "Reposición en el súper",
-"lugar": "Supermercado Brisa do Mar, Av. Aroeira da Praia 1626, Canto Grande, Bombinhas - SC",
-"viaje": "~5-10 min en auto",
-"det": "Temprano, porque los sábados se llena. Fresco y proteínas.",
+"tit": "Compra grande en el Imperatriz de la Lagoa",
+"pid": "imperatriz",
+"lugar": "Supermercado Imperatriz, R. Manoel Severino de Oliveira 637, Lagoa da Conceição, Florianópolis - SC",
+"viaje": "~20 min en Uber",
+"det": "El súper grande más cercano (abrió en 2026 donde estaba el Magia). Lista completa en la pestaña Súper. Para el día a día: Merx Express y los mercados de Barra da Lagoa.",
 "items": [
 {
-"c": "Reposición de súper (fresco y proteínas)",
+"c": "Compra grande: desayunos, almuerzos y cenas para 5-6 días",
 "cat": "Supermercado",
-"m": 320
+"m": 690
 },
 {
-"c": "Uber/99 ida y vuelta al súper",
-"cat": "Transporte local",
-"m": 40
-},
-{
-"c": "Pan fresco, fruta y agua del día",
-"cat": "Supermercado",
-"m": 15
+"c": "Uber/99 ida y vuelta al Imperatriz",
+"cat": "Transporte (Uber y bus)",
+"m": 50
 }
 ],
-"id": "a29",
-"pid": "brisa"
+"id": "a4"
 },
 {
-"ini": "10:00",
+"ini": "11:00",
 "fin": "13:00",
 "emo": "🏖️",
-"tit": "Playa en Mariscal",
-"lugar": "Praia do Mariscal, Bombinhas - SC",
-"viaje": "A pie desde casa",
-"det": "Día tranquilo de playa.",
+"tit": "Primer baño en la Praia da Barra da Lagoa",
+"pid": "barra",
+"lugar": "Praia da Barra da Lagoa, Florianópolis - SC",
+"viaje": "A 90 m de la casa",
+"det": "Playa de pescadores, olas medias. Bañarse frente al puesto de guardavidas.",
 "items": [
 {
-"c": "Gustito: açaí, helado, agua de coco o pastel",
-"cat": "Comidas afuera",
+"c": "Pan fresco, fruta y agua del día",
+"cat": "Supermercado",
 "m": 20
 }
 ],
-"id": "a30",
-"pid": "mariscal"
+"id": "a5"
 },
 {
 "ini": "13:00",
 "fin": "14:00",
 "emo": "🥗",
 "tit": "Almuerzo liviano en casa",
-"lugar": "R. Moldavina 111, Mariscal, Bombinhas - SC",
-"viaje": "A pie",
-"det": "Wraps de pollo con palta y tomate.",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "En casa",
+"det": "Wraps de pollo, tomate y palta.",
 "items": [],
-"id": "a31",
-"pid": "casa"
+"id": "a6"
 },
 {
-"ini": "16:30",
-"fin": "18:30",
-"emo": "🏃",
-"tit": "Caminata larga Mariscal → Canto Grande",
-"lugar": "Praia do Mariscal, Bombinhas - SC",
-"viaje": "A pie desde casa",
-"det": "Por la orilla, los 4 km de Mariscal hasta Canto Grande, ida y vuelta (~8 km).",
+"ini": "15:30",
+"fin": "18:00",
+"emo": "🥾",
+"tit": "Ponte Pênsil, trilha a las Piscinas Naturais y Prainha",
+"pid": "piscinas",
+"lugar": "Piscinas Naturais da Barra da Lagoa, Florianópolis - SC",
+"viaje": "~10 min a pie hasta el puente",
+"det": "Cruzar el puente colgante sobre el canal, seguir por la Servidão da Prainha hasta el final y tomar la trilha señalizada (~600 m, 15-20 min, fácil). Piletas entre las rocas con agua clara; si hay viento nordeste, el mar se pica de golpe: no meterse. No hay sombra ni guardavidas.",
+"items": [
+{
+"c": "Gustito: agua de coco, açaí, helado o pastel",
+"cat": "Comidas afuera",
+"m": 20
+}
+],
+"id": "a7"
+},
+{
+"ini": "18:00",
+"fin": "19:00",
+"emo": "🌅",
+"tit": "Atardecer en el canal de la Barra",
+"pid": "canal",
+"lugar": "Canal da Barra da Lagoa, Florianópolis - SC",
+"viaje": "A pie",
+"det": "Los barcos de pesca vuelven por el canal. Buen lugar para ver bajar el sol.",
 "items": [],
-"id": "a32",
-"pid": "mariscal"
+"id": "a8"
 },
 {
 "ini": "20:00",
 "fin": "21:00",
-"emo": "🐟",
+"emo": "🍽️",
 "tit": "Cena en casa",
-"lugar": "R. Moldavina 111, Mariscal, Bombinhas - SC",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
 "viaje": "En casa",
-"det": "Pescado fresco al horno con papas.",
+"det": "Pasta con salsa de tomate, atún y ensalada.",
 "items": [],
-"id": "a33",
-"pid": "casa"
+"id": "a9"
 }
 ],
-"total": 395
+"total": 780
 },
 {
-"fecha": "2027-02-21",
-"label": "Dom 21",
-"titulo": "Domingo tranquilo en el barrio",
+"fecha": "2027-02-14",
+"label": "Dom 14",
+"titulo": "Lagoa da Conceição y Trilha da Costa da Lagoa",
+"acts": [
+{
+"ini": "07:30",
+"fin": "08:00",
+"emo": "🚕",
+"tit": "Uber al Canto dos Araçás",
+"pid": "aracas",
+"lugar": "Canto dos Araçás, Lagoa da Conceição, Florianópolis - SC",
+"viaje": "~15 min en Uber",
+"det": "Inicio de la trilha, al final de la Rua Laurindo Januário da Silveira.",
+"items": [
+{
+"c": "Uber/99 Barra → Canto dos Araçás",
+"cat": "Transporte (Uber y bus)",
+"m": 30
+},
+{
+"c": "Pan fresco, fruta y agua del día",
+"cat": "Supermercado",
+"m": 20
+}
+],
+"id": "a10"
+},
+{
+"ini": "08:00",
+"fin": "11:15",
+"emo": "🥾",
+"tit": "Trilha da Costa da Lagoa",
+"pid": "costalagoa",
+"lugar": "Costa da Lagoa, Florianópolis - SC",
+"viaje": "Caminando",
+"det": "Sendero entre el morro y la laguna, sin subidas fuertes pero largo (~7 km hasta la cachoeira, 2,5-3 h). Llevar 1,5 L de agua por persona, gorra y protector. Al final, la cachoeira de la Costa para refrescarse.",
+"items": [],
+"id": "a11"
+},
+{
+"ini": "11:30",
+"fin": "13:00",
+"emo": "🐟",
+"tit": "Almuerzo en un restaurante de la Costa da Lagoa",
+"pid": "costalagoa",
+"lugar": "Costa da Lagoa, Florianópolis - SC",
+"viaje": "Ya están ahí",
+"det": "Los restaurantes están sobre el agua, entre los puntos 15 y 23. Pedir un pescado del día con arroz y pirão para compartir.",
+"items": [
+{
+"c": "Almuerzo en la Costa: pescado para 2 + jugos + 10%",
+"cat": "Comidas afuera",
+"m": 180
+}
+],
+"id": "a12"
+},
+{
+"ini": "13:15",
+"fin": "14:00",
+"emo": "⛴️",
+"tit": "Barco colectivo a la Lagoa",
+"pid": "lagoa",
+"lugar": "Terminal lacustre, Lagoa da Conceição, Florianópolis - SC",
+"viaje": "~40 min en barco",
+"det": "Cooperbarco, línea colectiva: R$ 4,25 por visitante (la turística cuesta R$ 15). Se paga con Pix, débito o efectivo.",
+"items": [
+{
+"c": "Barco colectivo Costa → Lagoa x2",
+"cat": "Excursiones y actividades",
+"m": 9
+}
+],
+"id": "a13"
+},
+{
+"ini": "14:00",
+"fin": "16:30",
+"emo": "🍦",
+"tit": "Paseo por el Centrinho da Lagoa",
+"pid": "lagoa",
+"lugar": "Centrinho da Lagoa da Conceição, Florianópolis - SC",
+"viaje": "A pie",
+"det": "Caminar la orilla y la Av. das Rendeiras. Helado o açaí.",
+"items": [
+{
+"c": "Gustito: agua de coco, açaí, helado o pastel",
+"cat": "Comidas afuera",
+"m": 20
+}
+],
+"id": "a14"
+},
+{
+"ini": "16:30",
+"fin": "17:15",
+"emo": "🚌",
+"tit": "Bus de vuelta a Barra da Lagoa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "~25 min en bus desde la TILAG",
+"det": "Desde la Terminal de la Lagoa (TILAG). Pasaje R$ 7,70: se paga con Pix en el molinete o con tarjeta de transporte (no aceptan efectivo).",
+"items": [
+{
+"c": "Bus TILAG → Barra x2",
+"cat": "Transporte (Uber y bus)",
+"m": 15.4
+}
+],
+"id": "a15"
+},
+{
+"ini": "20:00",
+"fin": "21:00",
+"emo": "🍽️",
+"tit": "Cena en casa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "En casa",
+"det": "Pollo a la plancha con arroz y ensalada.",
+"items": [],
+"id": "a16"
+}
+],
+"total": 274.4
+},
+{
+"fecha": "2027-02-15",
+"label": "Lun 15",
+"titulo": "Moçambique, Praia Mole, Galheta y TAMAR",
+"acts": [
+{
+"ini": "06:45",
+"fin": "07:45",
+"emo": "🏃",
+"tit": "Trote o caminata al amanecer por Moçambique",
+"pid": "mocambique",
+"lugar": "Praia do Moçambique, Florianópolis - SC",
+"viaje": "A pie desde casa",
+"det": "Moçambique arranca donde termina la playa de la Barra: 12 km de arena sin construcciones. Ida y vuelta lo que den las piernas.",
+"items": [
+{
+"c": "Pan fresco, fruta y agua del día",
+"cat": "Supermercado",
+"m": 20
+}
+],
+"id": "a17"
+},
+{
+"ini": "08:30",
+"fin": "12:30",
+"emo": "🥾",
+"tit": "Praia Mole y trilha a la Galheta",
+"pid": "mole",
+"lugar": "Praia Mole, Florianópolis - SC",
+"viaje": "~15 min en bus",
+"det": "Desde el extremo izquierdo de Praia Mole sale la trilha a la Galheta (menos de 15 min, fácil). Galheta es playa naturista oficial: se puede ir con malla. Llevar el picnic.",
+"items": [
+{
+"c": "Bus Barra ⇄ Praia Mole x2 (ida y vuelta)",
+"cat": "Transporte (Uber y bus)",
+"m": 30.8
+}
+],
+"id": "a18"
+},
+{
+"ini": "12:30",
+"fin": "13:30",
+"emo": "🥪",
+"tit": "Picnic en Praia Mole",
+"pid": "mole",
+"lugar": "Praia Mole, Florianópolis - SC",
+"viaje": "Ya están ahí",
+"det": "Sándwiches de queso, pavo y tomate, fruta.",
+"items": [],
+"id": "a19"
+},
+{
+"ini": "15:00",
+"fin": "16:30",
+"emo": "🐢",
+"tit": "Projeto TAMAR",
+"pid": "tamar",
+"lugar": "Projeto TAMAR, Rua Prof. Ademir Francisco, Barra da Lagoa, Florianópolis - SC",
+"viaje": "En la misma calle de la casa",
+"det": "Centro de visitantes de las tortugas marinas. Abre de jueves a lunes por la tarde (13 a 17 h, confirmar). Entrada estimada.",
+"items": [
+{
+"c": "Entrada Projeto TAMAR x2 (estimado)",
+"cat": "Excursiones y actividades",
+"m": 60
+},
+{
+"c": "Gustito: agua de coco, açaí, helado o pastel",
+"cat": "Comidas afuera",
+"m": 20
+}
+],
+"id": "a20"
+},
+{
+"ini": "20:00",
+"fin": "21:00",
+"emo": "🍽️",
+"tit": "Cena en casa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "A pie",
+"det": "Pescado al horno con papas.",
+"items": [],
+"id": "a21"
+}
+],
+"total": 130.8
+},
+{
+"fecha": "2027-02-16",
+"label": "Mar 16",
+"titulo": "Dunas de Joaquina y la Lagoa",
+"acts": [
+{
+"ini": "07:30",
+"fin": "08:00",
+"emo": "🚕",
+"tit": "Uber a Joaquina",
+"pid": "joaquina",
+"lugar": "Praia da Joaquina, Florianópolis - SC",
+"viaje": "~20 min en Uber",
+"det": "Temprano, antes de que la arena queme.",
+"items": [
+{
+"c": "Uber/99 Barra → Joaquina",
+"cat": "Transporte (Uber y bus)",
+"m": 35
+},
+{
+"c": "Pan fresco, fruta y agua del día",
+"cat": "Supermercado",
+"m": 20
+}
+],
+"id": "a22"
+},
+{
+"ini": "08:00",
+"fin": "10:30",
+"emo": "🏂",
+"tit": "Sandboard en las Dunas da Joaquina",
+"pid": "dunas",
+"lugar": "Dunas da Joaquina, Florianópolis - SC",
+"viaje": "Ya están ahí",
+"det": "Las tablas se alquilan al pie de las dunas (por hora). Subir la duna es el ejercicio del día. Llevar agua.",
+"items": [
+{
+"c": "Alquiler de tabla de sandboard, 1 hora (estimado)",
+"cat": "Excursiones y actividades",
+"m": 50
+}
+],
+"id": "a23"
+},
+{
+"ini": "10:30",
+"fin": "13:00",
+"emo": "🏖️",
+"tit": "Playa en Joaquina",
+"pid": "joaquina",
+"lugar": "Praia da Joaquina, Florianópolis - SC",
+"viaje": "A pie",
+"det": "Playa de surf, olas fuertes: bañarse solo frente a guardavidas.",
+"items": [
+{
+"c": "Gustito: agua de coco, açaí, helado o pastel",
+"cat": "Comidas afuera",
+"m": 20
+}
+],
+"id": "a24"
+},
+{
+"ini": "13:15",
+"fin": "14:30",
+"emo": "🍽️",
+"tit": "Almuerzo en un buffet por kilo de la Lagoa",
+"pid": "lagoa",
+"lugar": "Centrinho da Lagoa da Conceição, Florianópolis - SC",
+"viaje": "~10 min en bus o Uber",
+"det": "Uma Rosa (Av. Afonso Delambert Neto 315) tiene buffet por kilo con ensaladas. Plato liviano.",
+"items": [
+{
+"c": "Buffet por kilo x2 + jugos",
+"cat": "Comidas afuera",
+"m": 120
+},
+{
+"c": "Uber Joaquina → Lagoa",
+"cat": "Transporte (Uber y bus)",
+"m": 20
+}
+],
+"id": "a25"
+},
+{
+"ini": "14:30",
+"fin": "15:15",
+"emo": "🚌",
+"tit": "Bus a Barra da Lagoa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "~25 min desde la TILAG",
+"det": "Pasaje R$ 7,70 por persona, Pix en el molinete.",
+"items": [
+{
+"c": "Bus TILAG → Barra x2",
+"cat": "Transporte (Uber y bus)",
+"m": 15.4
+}
+],
+"id": "a26"
+},
+{
+"ini": "16:00",
+"fin": "19:00",
+"emo": "🏖️",
+"tit": "Tarde de playa en la Barra",
+"pid": "barra",
+"lugar": "Praia da Barra da Lagoa, Florianópolis - SC",
+"viaje": "A 90 m de la casa",
+"det": "Siesta, playa y atardecer.",
+"items": [],
+"id": "a27"
+},
+{
+"ini": "20:00",
+"fin": "21:00",
+"emo": "🍽️",
+"tit": "Cena en casa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "En casa",
+"det": "Hamburguesas caseras y ensalada.",
+"items": [],
+"id": "a28"
+}
+],
+"total": 280.4
+},
+{
+"fecha": "2027-02-17",
+"label": "Mié 17",
+"titulo": "Centro histórico y Mercado Público",
+"acts": [
+{
+"ini": "08:30",
+"fin": "09:30",
+"emo": "🚌",
+"tit": "Bus al Centro",
+"pid": "ticen",
+"lugar": "Terminal de Integração do Centro (TICEN), Florianópolis - SC",
+"viaje": "~1 h en bus con transbordo en la TILAG",
+"det": "Un pasaje con transbordo dentro de la terminal (confirmar). R$ 7,70 por persona.",
+"items": [
+{
+"c": "Bus Barra → Centro x2",
+"cat": "Transporte (Uber y bus)",
+"m": 15.4
+},
+{
+"c": "Pan fresco, fruta y agua del día",
+"cat": "Supermercado",
+"m": 20
+}
+],
+"id": "a29"
+},
+{
+"ini": "09:30",
+"fin": "11:30",
+"emo": "🏛️",
+"tit": "Praça XV, la Figueira y la Catedral",
+"pid": "centro",
+"lugar": "Praça XV de Novembro, Centro, Florianópolis - SC",
+"viaje": "A pie desde la TICEN",
+"det": "Caminata por el centro histórico: la higuera centenaria, la Catedral y el Palácio Cruz e Sousa (Museu Histórico de SC).",
+"items": [],
+"id": "a30"
+},
+{
+"ini": "11:30",
+"fin": "13:00",
+"emo": "🥟",
+"tit": "Mercado Público: pastel de camarón",
+"pid": "mercado",
+"lugar": "Mercado Público Municipal, Centro, Florianópolis - SC",
+"viaje": "A pie",
+"det": "El mercado de 1899, con boxes de comida. Pastel de camarón y jugo o caldo de cana.",
+"items": [
+{
+"c": "Mercado Público: pasteles + jugos para 2",
+"cat": "Comidas afuera",
+"m": 80
+}
+],
+"id": "a31"
+},
+{
+"ini": "13:30",
+"fin": "15:30",
+"emo": "🌉",
+"tit": "Caminata a la Ponte Hercílio Luz",
+"pid": "ponte",
+"lugar": "Ponte Hercílio Luz, Florianópolis - SC",
+"viaje": "~20 min a pie",
+"det": "El puente colgante de 1926 se cruza a pie gratis. Después, la orla de la Beira-Mar Norte.",
+"items": [
+{
+"c": "Gustito: agua de coco, açaí, helado o pastel",
+"cat": "Comidas afuera",
+"m": 20
+}
+],
+"id": "a32"
+},
+{
+"ini": "15:30",
+"fin": "16:45",
+"emo": "🚌",
+"tit": "Bus de vuelta a Barra da Lagoa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "~1 h",
+"det": "Desde la TICEN.",
+"items": [
+{
+"c": "Bus Centro → Barra x2",
+"cat": "Transporte (Uber y bus)",
+"m": 15.4
+}
+],
+"id": "a33"
+},
+{
+"ini": "20:00",
+"fin": "21:00",
+"emo": "🍽️",
+"tit": "Cena en casa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "En casa",
+"det": "Tortilla de verduras y ensalada.",
+"items": [],
+"id": "a34"
+}
+],
+"total": 150.8
+},
+{
+"fecha": "2027-02-18",
+"label": "Jue 18",
+"titulo": "Trilha de la Boa Vista y SUP en el canal",
+"acts": [
+{
+"ini": "07:00",
+"fin": "10:30",
+"emo": "🥾",
+"tit": "Trilha de la Pedra da Boa Vista hasta la Galheta",
+"pid": "boavista",
+"lugar": "Pedra da Boa Vista, Barra da Lagoa, Florianópolis - SC",
+"viaje": "Sale a pie desde la Barra",
+"det": "~2 km por tramo, subida fuerte con monte cerrado y vista de toda la costa desde la piedra. Calzado cerrado, 1,5 L de agua por persona. Volver por el mismo camino.",
+"items": [
+{
+"c": "Pan fresco, fruta y agua del día",
+"cat": "Supermercado",
+"m": 20
+}
+],
+"id": "a35"
+},
+{
+"ini": "11:00",
+"fin": "13:00",
+"emo": "🏖️",
+"tit": "Playa en la Barra",
+"pid": "barra",
+"lugar": "Praia da Barra da Lagoa, Florianópolis - SC",
+"viaje": "A pie",
+"det": "",
+"items": [],
+"id": "a36"
+},
+{
+"ini": "13:00",
+"fin": "14:00",
+"emo": "🥗",
+"tit": "Almuerzo liviano en casa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "En casa",
+"det": "Ensalada de atún, arroz y verduras.",
+"items": [],
+"id": "a37"
+},
+{
+"ini": "15:30",
+"fin": "17:00",
+"emo": "🛶",
+"tit": "Stand up paddle o kayak en el canal",
+"pid": "c4",
+"lugar": "C4 Stand Up, Rod. Jorn. Manoel de Menezes 2768, Barra da Lagoa, Florianópolis - SC",
+"viaje": "~10 min a pie",
+"det": "Remar por el canal hacia la Lagoa con el agua quieta. 1 hora.",
+"items": [
+{
+"c": "SUP o kayak, 1 hora x2 (estimado)",
+"cat": "Excursiones y actividades",
+"m": 100
+}
+],
+"id": "a38"
+},
+{
+"ini": "17:15",
+"fin": "18:00",
+"emo": "🛒",
+"tit": "Reposición chica en el almacén",
+"pid": "merx",
+"lugar": "Merx Express Supermercado, R. Dorvalina Carolina Florindo 10, Barra da Lagoa, Florianópolis - SC",
+"viaje": "~5 min a pie",
+"det": "Fresco y proteínas para los últimos días.",
+"items": [
+{
+"c": "Reposición de súper (fresco, proteínas, fruta)",
+"cat": "Supermercado",
+"m": 200
+},
+{
+"c": "Gustito: agua de coco, açaí, helado o pastel",
+"cat": "Comidas afuera",
+"m": 20
+}
+],
+"id": "a39"
+},
+{
+"ini": "20:00",
+"fin": "21:00",
+"emo": "🍽️",
+"tit": "Cena en casa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "En casa",
+"det": "Moqueca de pescado con arroz (receta en Plan B).",
+"items": [],
+"id": "a40"
+}
+],
+"total": 340
+},
+{
+"fecha": "2027-02-19",
+"label": "Vie 19",
+"titulo": "Piscinas Naturais y cena de despedida",
 "acts": [
 {
 "ini": "07:00",
 "fin": "08:00",
 "emo": "🏃",
-"tit": "Trote o caminata temprano por Mariscal",
-"lugar": "Praia do Mariscal, Bombinhas - SC",
+"tit": "Trote al amanecer por Moçambique",
+"pid": "mocambique",
+"lugar": "Praia do Moçambique, Florianópolis - SC",
 "viaje": "A pie desde casa",
-"det": "Antes del calor y de que se llene la playa del domingo.",
+"det": "",
 "items": [
 {
 "c": "Pan fresco, fruta y agua del día",
 "cat": "Supermercado",
-"m": 15
-}
-],
-"id": "a34",
-"pid": "mariscal"
-},
-{
-"ini": "09:30",
-"fin": "13:00",
-"emo": "🏖️",
-"tit": "Playa en Quatro Ilhas o Atalaia",
-"lugar": "Praia de Atalaia, Bombinhas - SC",
-"viaje": "~30-40 min caminando",
-"det": "La que más les haya gustado del domingo anterior. Picnic.",
-"items": [
-{
-"c": "Gustito: açaí, helado, agua de coco o pastel",
-"cat": "Comidas afuera",
 "m": 20
 }
 ],
-"id": "a35",
-"pid": "atalaia"
+"id": "a41"
 },
 {
-"ini": "16:00",
-"fin": "19:30",
-"emo": "🌅",
-"tit": "Mar de Dentro y atardecer en Canto Grande",
-"lugar": "Praia de Canto Grande (Mar de Dentro), Bombinhas - SC",
-"viaje": "~5-10 min en auto (o ~1 h caminando)",
-"det": "Agua calma para nadar y atardecer sobre el mar.",
-"items": [
-{
-"c": "Uber/99 ida y vuelta a Canto Grande",
-"cat": "Transporte local",
-"m": 30
-}
-],
-"id": "a36",
-"pid": "canto"
-},
-{
-"ini": "20:00",
-"fin": "21:00",
-"emo": "🍝",
-"tit": "Cena en casa",
-"lugar": "R. Moldavina 111, Mariscal, Bombinhas - SC",
-"viaje": "~5-10 min en auto",
-"det": "Fideos con salsa de tomate y atún.",
-"items": [],
-"id": "a37",
-"pid": "casa"
-}
-],
-"total": 65
-},
-{
-"fecha": "2027-02-22",
-"label": "Lun 22",
-"titulo": "Excursión a la Ilha de Porto Belo",
-"acts": [
-{
-"ini": "08:30",
-"fin": "09:30",
-"emo": "🚤",
-"tit": "Traslado a Porto Belo y lancha",
-"lugar": "Porto Belo - SC",
-"viaje": "~25-30 min en auto + lancha",
-"det": "Llevar picnic y kit de snorkel.",
-"items": [
-{
-"c": "Uber/99 ida y vuelta a Porto Belo",
-"cat": "Excursiones",
-"m": 80
-},
-{
-"c": "Lancha + tasa de la isla x2 (estimado, confirmar)",
-"cat": "Excursiones",
-"m": 180
-},
-{
-"c": "Pan fresco, fruta y agua del día",
-"cat": "Supermercado",
-"m": 15
-}
-],
-"id": "a38",
-"pid": "portobelo"
-},
-{
-"ini": "09:30",
-"fin": "15:30",
-"emo": "🏝️",
-"tit": "Ilha de Porto Belo: sendero, snorkel y picnic",
-"lugar": "Ilha de Porto Belo, Porto Belo - SC",
-"viaje": "Ya están ahí",
-"det": "Sendero ecológico, snorkel en agua cristalina y picnic llevado de casa.",
-"items": [
-{
-"c": "Gustito: açaí, helado, agua de coco o pastel",
-"cat": "Comidas afuera",
-"m": 20
-}
-],
-"id": "a39",
-"pid": "ilha"
-},
-{
-"ini": "15:30",
-"fin": "16:30",
-"emo": "🚤",
-"tit": "Vuelta a Mariscal",
-"lugar": "Porto Belo - SC",
-"viaje": "~25-30 min en auto + lancha",
-"det": "Incluido en el costo de la ida.",
-"items": [],
-"id": "a40",
-"pid": "portobelo"
-},
-{
-"ini": "20:00",
-"fin": "21:00",
-"emo": "🌯",
-"tit": "Cena en casa",
-"lugar": "R. Moldavina 111, Mariscal, Bombinhas - SC",
-"viaje": "En casa",
-"det": "Wraps de atún y verduras.",
-"items": [],
-"id": "a41",
-"pid": "casa"
-}
-],
-"total": 295
-},
-{
-"fecha": "2027-02-23",
-"label": "Mar 23",
-"titulo": "En bici a Zimbros y cena en Berro d'Água",
-"acts": [
-{
-"ini": "08:30",
-"fin": "10:00",
-"emo": "🚲",
-"tit": "En bici a Zimbros",
-"lugar": "Zimbros, Bombinhas - SC",
-"viaje": "~45 min en bici (15 min en auto)",
-"det": "Alquilar 2 bicis y pedalear por Canto Grande hasta Zimbros (~10 km).",
-"items": [
-{
-"c": "Alquiler de 2 bicis por el día (estimado)",
-"cat": "Actividades",
-"m": 120
-},
-{
-"c": "Pan fresco, fruta y agua del día",
-"cat": "Supermercado",
-"m": 15
-}
-],
-"id": "a42",
-"pid": "zimbros"
-},
-{
-"ini": "10:00",
+"ini": "09:00",
 "fin": "12:30",
-"emo": "🥾",
-"tit": "Travesía costera de Zimbros",
-"lugar": "Praia de Zimbros, Bombinhas - SC",
-"viaje": "Ya están ahí",
-"det": "Tramo corto de la ruta costera (tiene tramos desde 1,4 km).",
-"items": [],
-"id": "a43",
-"pid": "zimbros"
-},
-{
-"ini": "12:30",
-"fin": "17:00",
-"emo": "🥪",
-"tit": "Picnic y playa en Zimbros, vuelta en bici",
-"lugar": "Praia de Zimbros, Bombinhas - SC",
-"viaje": "~45 min en bici de vuelta",
-"det": "Hacia las 16 h, vuelta pedaleando y devolución de las bicis.",
-"items": [
-{
-"c": "Gustito: açaí, helado, agua de coco o pastel",
-"cat": "Comidas afuera",
-"m": 20
-}
-],
-"id": "a44",
-"pid": "zimbros"
-},
-{
-"ini": "19:30",
-"fin": "21:30",
-"emo": "🎶",
-"tit": "Cena en Berro d'Água",
-"lugar": "Berro d'Água, R. Rio Juquiá 578, Zimbros, Bombinhas - SC",
-"viaje": "~15 min en auto",
-"det": "Mariscos con música en vivo. Todos los días de 10 a 23:30 h. Platos para 2 de R$ 245 a 370.",
-"items": [
-{
-"c": "Cena Berro d'Água: plato para 2 + bebidas + 10%",
-"cat": "Comidas afuera",
-"m": 365
-},
-{
-"c": "Uber/99 ida y vuelta a Zimbros",
-"cat": "Transporte local",
-"m": 70
-}
-],
-"id": "a45",
-"pid": "berro"
-}
-],
-"total": 590
-},
-{
-"fecha": "2027-02-24",
-"label": "Mié 24",
-"titulo": "Snorkel y almuerzo en Vila Rooftop",
-"acts": [
-{
-"ini": "08:30",
-"fin": "12:00",
 "emo": "🤿",
-"tit": "Praia de Bombinhas y snorkel",
-"lugar": "Praia da Sepultura, Bombinhas - SC",
-"viaje": "~15 min en auto",
-"det": "Segunda vuelta de snorkel en Sepultura o Lagoinha.",
+"tit": "Snorkel en las Piscinas Naturais y Prainha",
+"pid": "piscinas",
+"lugar": "Piscinas Naturais da Barra da Lagoa, Florianópolis - SC",
+"viaje": "~20 min a pie",
+"det": "Segunda vuelta, ahora con máscara. Ir solo con el mar calmo.",
 "items": [
 {
-"c": "Uber/99 ida y vuelta a Bombinhas centro",
-"cat": "Transporte local",
-"m": 50
-},
-{
-"c": "Pan fresco, fruta y agua del día",
-"cat": "Supermercado",
-"m": 15
+"c": "2 máscaras de snorkel (sirven para todo el viaje)",
+"cat": "Excursiones y actividades",
+"m": 80
 }
 ],
-"id": "a46",
-"pid": "sepultura"
-},
-{
-"ini": "12:30",
-"fin": "14:00",
-"emo": "🍽️",
-"tit": "Almuerzo en Vila Rooftop",
-"lugar": "Vila Rooftop, Rua Merluza 51, Centro, Bombinhas - SC",
-"viaje": "~10 min a pie",
-"det": "Almuerzo de 12 a 15 h con vista al mar. Ejecutivos de R$ 45 a 55 (el de tainha crocante es el del reel).",
-"items": [
-{
-"c": "Vila Rooftop: 2 ejecutivos + jugos + 10%",
-"cat": "Comidas afuera",
-"m": 155
-}
-],
-"id": "a47",
-"pid": "vila"
-},
-{
-"ini": "14:15",
-"fin": "15:15",
-"emo": "🛒",
-"tit": "Reposición chica en el Comper",
-"lugar": "Comper Bombinhas, Av. Vereador Manoel dos Santos 854, Bombinhas - SC",
-"viaje": "~5 min a pie",
-"det": "Lo justo para los últimos 3 días. Camarones, mejor en pescadería.",
-"items": [
-{
-"c": "Reposición chica de súper (últimos días)",
-"cat": "Supermercado",
-"m": 230
-}
-],
-"id": "a48",
-"pid": "comper"
-},
-{
-"ini": "15:30",
-"fin": "18:30",
-"emo": "🏖️",
-"tit": "Playa por la tarde en Mariscal",
-"lugar": "Praia do Mariscal, Bombinhas - SC",
-"viaje": "~15 min en auto",
-"det": "Vuelta a casa con las compras y playa.",
-"items": [
-{
-"c": "Gustito: açaí, helado, agua de coco o pastel",
-"cat": "Comidas afuera",
-"m": 20
-}
-],
-"id": "a49",
-"pid": "mariscal"
-},
-{
-"ini": "20:00",
-"fin": "21:00",
-"emo": "🦐",
-"tit": "Cena en casa",
-"lugar": "R. Moldavina 111, Mariscal, Bombinhas - SC",
-"viaje": "En casa",
-"det": "Risotto o pasta con camarones.",
-"items": [],
-"id": "a50",
-"pid": "casa"
-}
-],
-"total": 470
-},
-{
-"fecha": "2027-02-25",
-"label": "Jue 25",
-"titulo": "Día comodín",
-"acts": [
-{
-"ini": "09:30",
-"fin": "12:30",
-"emo": "🏖️",
-"tit": "Playa favorita",
-"lugar": "Bombinhas - SC",
-"viaje": "Depende de la playa (5-20 min en auto)",
-"det": "Repetir la que más les haya gustado. Plan B si sobra plata: Balneário Camboriú (~45 min en auto, ~R$ 170 para los 2).",
-"items": [
-{
-"c": "Uber/99 a la playa elegida",
-"cat": "Transporte local",
-"m": 50
-},
-{
-"c": "Pan fresco, fruta y agua del día",
-"cat": "Supermercado",
-"m": 15
-}
-],
-"id": "a51",
-"pid": "bombinhas"
+"id": "a42"
 },
 {
 "ini": "13:00",
 "fin": "14:00",
 "emo": "🥗",
 "tit": "Almuerzo liviano en casa",
-"lugar": "R. Moldavina 111, Mariscal, Bombinhas - SC",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
 "viaje": "En casa",
 "det": "Lo que haya en la heladera.",
 "items": [],
-"id": "a52",
-"pid": "casa"
+"id": "a43"
 },
 {
-"ini": "15:30",
-"fin": "19:30",
-"emo": "🌅",
-"tit": "Playa tranquila y atardecer en Mariscal",
-"lugar": "Praia do Mariscal, Bombinhas - SC",
-"viaje": "A pie desde casa",
-"det": "Tarde sin planes.",
+"ini": "15:00",
+"fin": "18:30",
+"emo": "🏖️",
+"tit": "Última tarde de playa",
+"pid": "barra",
+"lugar": "Praia da Barra da Lagoa, Florianópolis - SC",
+"viaje": "A pie",
+"det": "",
 "items": [
 {
-"c": "Gustito: açaí, helado, agua de coco o pastel",
+"c": "Gustito: agua de coco, açaí, helado o pastel",
 "cat": "Comidas afuera",
 "m": 20
 }
 ],
-"id": "a53",
-"pid": "mariscal"
+"id": "a44"
+},
+{
+"ini": "19:30",
+"fin": "21:30",
+"emo": "🍤",
+"tit": "Cena de despedida: sequência de camarão",
+"pid": "irmaos",
+"lugar": "Restaurante 2 Irmãos, R. Amaro Coelho 157, Barra da Lagoa, Florianópolis - SC",
+"viaje": "~5 min a pie",
+"det": "La sequência trae camarón de varias formas (frito, al ajillo, empanado, en bobó) con arroz, pirão y pescado. Una para 2 alcanza. Gasto típico R$ 60-100 por persona.",
+"items": [
+{
+"c": "Sequência de camarão para 2 + jugos + 10%",
+"cat": "Comidas afuera",
+"m": 230
+}
+],
+"id": "a45"
+}
+],
+"total": 350
+},
+{
+"fecha": "2027-02-20",
+"label": "Sáb 20",
+"titulo": "Último baño y vuelta",
+"acts": [
+{
+"ini": "07:30",
+"fin": "09:00",
+"emo": "🏖️",
+"tit": "Último baño en la Barra",
+"pid": "barra",
+"lugar": "Praia da Barra da Lagoa, Florianópolis - SC",
+"viaje": "A 90 m de la casa",
+"det": "Desayuno con lo que quede.",
+"items": [
+{
+"c": "Gustito: agua de coco, açaí, helado o pastel",
+"cat": "Comidas afuera",
+"m": 20
+}
+],
+"id": "a46"
+},
+{
+"ini": "09:00",
+"fin": "11:00",
+"emo": "🧳",
+"tit": "Valijas y check-out",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "En casa",
+"det": "Confirmar con el chalé la hora de salida (suele ser 10-11 h) y si se pueden dejar las valijas un rato.",
+"items": [],
+"id": "a47"
+},
+{
+"ini": "12:00",
+"fin": "12:45",
+"emo": "🚕",
+"tit": "Uber o 99 al aeropuerto",
+"pid": "aeropuerto",
+"lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
+"viaje": "~45 min, 30 km",
+"det": "Salir con margen: sábado de temporada.",
+"items": [
+{
+"c": "Uber/99 Barra → aeropuerto",
+"cat": "Transporte (Uber y bus)",
+"m": 85
+}
+],
+"id": "a48"
+},
+{
+"ini": "13:00",
+"fin": "15:30",
+"emo": "🛂",
+"tit": "Check-in GOL y migraciones",
+"pid": "aeropuerto",
+"lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
+"viaje": "En el aeropuerto",
+"det": "Vuelo internacional: estar 2 h 30 antes.",
+"items": [],
+"id": "a49"
+},
+{
+"ini": "15:30",
+"fin": "17:40",
+"emo": "✈️",
+"tit": "Vuelo Florianópolis → Aeroparque (GOL)",
+"pid": "aeropuerto",
+"lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
+"viaje": "Vuelo",
+"det": "Llegada a Aeroparque 17:40.",
+"items": [],
+"id": "a50"
+}
+],
+"total": 105
+}
+],
+"totals": {
+"Supermercado": 1090,
+"Comidas afuera": 770,
+"Excursiones y actividades": 299,
+"Transporte (Uber y bus)": 407.4,
+"Auto (alquiler, nafta, peajes, estacionamiento)": 0,
+"Extras e imprevistos": 420
+}
+},
+"auto": {
+"days": [
+{
+"fecha": "2027-02-12",
+"label": "Vie 12",
+"titulo": "Llegada a Floripa",
+"acts": [
+{
+"ini": "19:00",
+"fin": "21:00",
+"emo": "✈️",
+"tit": "Vuelo Aeroparque → Florianópolis (Aerolíneas)",
+"pid": "aeropuerto",
+"lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
+"viaje": "Estar en Aeroparque 17:00",
+"det": "Vuelo internacional: llegar 2 h antes. Tener a mano la reserva de Booking (5980344313) y la dirección de la casa para migraciones.",
+"items": [],
+"id": "a1"
+},
+{
+"ini": "21:15",
+"fin": "22:00",
+"emo": "🚗",
+"tit": "Retiro del auto en Movida",
+"pid": "aeropuerto",
+"lugar": "Movida, Aeropuerto de Florianópolis (FLN), Florianópolis - SC",
+"viaje": "En el aeropuerto",
+"det": "Si diste el número de vuelo, un empleado te espera en el hall de llegadas. Si no, llamar al +55 11 2377-8686 para el bus de cortesía: la oficina está a 300 m, junto al muelle de carga. Abierta las 24 h. Revisar el auto y sacar fotos antes de salir.",
+"items": [
+{
+"c": "Alquiler Movida 5 días, 12 al 17 (estimado; poné el precio de tu cotización)",
+"cat": "Auto (alquiler, nafta, peajes, estacionamiento)",
+"m": 800
+},
+{
+"c": "Nafta para todo el alquiler (~350 km, ~32 L a R$ 6,80)",
+"cat": "Auto (alquiler, nafta, peajes, estacionamiento)",
+"m": 220
+}
+],
+"id": "a2"
+},
+{
+"ini": "22:00",
+"fin": "22:45",
+"emo": "🛣️",
+"tit": "Manejo a Barra da Lagoa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "~45 min, 30 km por la SC-405 y la Lagoa",
+"det": "De noche, sin apuro. Hay radares de velocidad en la isla. El chalé está a 90 m de la playa.",
+"items": [],
+"id": "a3"
+},
+{
+"ini": "22:45",
+"fin": "23:30",
+"emo": "🏠",
+"tit": "Check-in y cena liviana",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "En casa",
+"det": "Algo rápido para esta noche y el desayuno de mañana: almacén cercano (Merx Express, a ~5 min a pie; confirmar horario) o algo comprado en el aeropuerto.",
+"items": [
+{
+"c": "Algo para cenar y desayunar (almacén o aeropuerto)",
+"cat": "Supermercado",
+"m": 60
+}
+],
+"id": "a4"
+}
+],
+"total": 1080
+},
+{
+"fecha": "2027-02-13",
+"label": "Sáb 13",
+"titulo": "Compra grande, canal y Piscinas Naturais",
+"acts": [
+{
+"ini": "08:30",
+"fin": "10:30",
+"emo": "🛒",
+"tit": "Compra grande en el Imperatriz de la Lagoa",
+"pid": "imperatriz",
+"lugar": "Supermercado Imperatriz, R. Manoel Severino de Oliveira 637, Lagoa da Conceição, Florianópolis - SC",
+"viaje": "~20 min en auto",
+"det": "El súper grande más cercano (abrió en 2026 donde estaba el Magia). Lista completa en la pestaña Súper. Para el día a día: Merx Express y los mercados de Barra da Lagoa.",
+"items": [
+{
+"c": "Compra grande: desayunos, almuerzos y cenas para 5-6 días",
+"cat": "Supermercado",
+"m": 690
+},
+{
+"c": "Estacionamiento: sin costo en el súper",
+"cat": "Auto (alquiler, nafta, peajes, estacionamiento)",
+"m": 0
+}
+],
+"id": "a5"
+},
+{
+"ini": "11:00",
+"fin": "13:00",
+"emo": "🏖️",
+"tit": "Primer baño en la Praia da Barra da Lagoa",
+"pid": "barra",
+"lugar": "Praia da Barra da Lagoa, Florianópolis - SC",
+"viaje": "A 90 m de la casa",
+"det": "Playa de pescadores, olas medias. Bañarse frente al puesto de guardavidas.",
+"items": [
+{
+"c": "Pan fresco, fruta y agua del día",
+"cat": "Supermercado",
+"m": 20
+}
+],
+"id": "a6"
+},
+{
+"ini": "13:00",
+"fin": "14:00",
+"emo": "🥗",
+"tit": "Almuerzo liviano en casa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "En casa",
+"det": "Wraps de pollo, tomate y palta.",
+"items": [],
+"id": "a7"
+},
+{
+"ini": "15:30",
+"fin": "18:00",
+"emo": "🥾",
+"tit": "Ponte Pênsil, trilha a las Piscinas Naturais y Prainha",
+"pid": "piscinas",
+"lugar": "Piscinas Naturais da Barra da Lagoa, Florianópolis - SC",
+"viaje": "~10 min a pie hasta el puente",
+"det": "Cruzar el puente colgante sobre el canal, seguir por la Servidão da Prainha hasta el final y tomar la trilha señalizada (~600 m, 15-20 min, fácil). Piletas entre las rocas con agua clara; si hay viento nordeste, el mar se pica de golpe: no meterse. No hay sombra ni guardavidas.",
+"items": [
+{
+"c": "Gustito: agua de coco, açaí, helado o pastel",
+"cat": "Comidas afuera",
+"m": 20
+}
+],
+"id": "a8"
+},
+{
+"ini": "18:00",
+"fin": "19:00",
+"emo": "🌅",
+"tit": "Atardecer en el canal de la Barra",
+"pid": "canal",
+"lugar": "Canal da Barra da Lagoa, Florianópolis - SC",
+"viaje": "A pie",
+"det": "Los barcos de pesca vuelven por el canal. Buen lugar para ver bajar el sol.",
+"items": [],
+"id": "a9"
 },
 {
 "ini": "20:00",
 "fin": "21:00",
 "emo": "🍽️",
 "tit": "Cena en casa",
-"lugar": "R. Moldavina 111, Mariscal, Bombinhas - SC",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
 "viaje": "En casa",
-"det": "Pescado o pollo con ensalada.",
+"det": "Pasta con salsa de tomate, atún y ensalada.",
 "items": [],
-"id": "a54",
-"pid": "casa"
+"id": "a10"
 }
 ],
-"total": 85
+"total": 730
 },
 {
-"fecha": "2027-02-26",
-"label": "Vie 26",
-"titulo": "Amanecer en el Morro do Macaco y último día completo",
+"fecha": "2027-02-14",
+"label": "Dom 14",
+"titulo": "Lagoinha do Leste y Lagoa do Peri",
 "acts": [
 {
-"ini": "05:45",
-"fin": "07:30",
-"emo": "🌄",
-"tit": "Amanecer en el Morro do Macaco",
-"lugar": "Trilha do Morro do Macaco, Rua Jequitibá, Canto Grande, Bombinhas - SC",
-"viaje": "~10 min en auto",
-"det": "Subir de nuevo para ver salir el sol. Llevar linterna.",
+"ini": "07:00",
+"fin": "07:50",
+"emo": "🚗",
+"tit": "Manejo al Pântano do Sul",
+"pid": "pantano",
+"lugar": "Praia do Pântano do Sul, Florianópolis - SC",
+"viaje": "~50 min en auto",
+"det": "Domingo temprano hay poco tránsito. Estacionar en el pueblo.",
 "items": [
 {
-"c": "Uber/99 ida y vuelta a Canto Grande",
-"cat": "Transporte local",
-"m": 30
+"c": "Estacionamiento en el Pântano do Sul",
+"cat": "Auto (alquiler, nafta, peajes, estacionamiento)",
+"m": 25
 },
 {
 "c": "Pan fresco, fruta y agua del día",
 "cat": "Supermercado",
-"m": 15
+"m": 20
 }
 ],
-"id": "a55",
-"pid": "macaco"
+"id": "a11"
 },
 {
-"ini": "10:00",
+"ini": "08:00",
+"fin": "09:15",
+"emo": "🥾",
+"tit": "Trilha a la Lagoinha do Leste",
+"pid": "lagoinha",
+"lugar": "Praia da Lagoinha do Leste, Florianópolis - SC",
+"viaje": "~1 h a pie",
+"det": "La trilha más linda de la isla: subida empinada con monte cerrado (~1 h desde el Pântano). Abajo, una laguna y una playa salvaje sin construcciones. 2 L de agua por persona.",
+"items": [],
+"id": "a12"
+},
+{
+"ini": "09:15",
 "fin": "13:00",
-"emo": "🏖️",
-"tit": "Última mañana de playa en Mariscal",
-"lugar": "Praia do Mariscal, Bombinhas - SC",
-"viaje": "A pie desde casa",
+"emo": "🏝️",
+"tit": "Playa y laguna en la Lagoinha do Leste",
+"pid": "lagoinha",
+"lugar": "Praia da Lagoinha do Leste, Florianópolis - SC",
+"viaje": "Ya están ahí",
+"det": "Bañarse en la laguna de agua dulce. Opcional: subir el Morro da Coroa (muy empinado) para la foto de arriba. Picnic.",
+"items": [],
+"id": "a13"
+},
+{
+"ini": "13:00",
+"fin": "14:00",
+"emo": "🥾",
+"tit": "Vuelta por la trilha",
+"pid": "pantano",
+"lugar": "Praia do Pântano do Sul, Florianópolis - SC",
+"viaje": "~1 h a pie",
 "det": "",
+"items": [],
+"id": "a14"
+},
+{
+"ini": "14:15",
+"fin": "15:45",
+"emo": "🐟",
+"tit": "Almuerzo en el Bar do Arante",
+"pid": "arante",
+"lugar": "Bar do Arante, R. Abelardo Otacílio Gomes 254, Pântano do Sul, Florianópolis - SC",
+"viaje": "A pie",
+"det": "Clásico de la isla con miles de papelitos pegados en las paredes. Pescado frito con arroz y pirão. Puede haber espera. Gasto típico R$ 80-140 por persona.",
 "items": [
 {
-"c": "Gustito: açaí, helado, agua de coco o pastel",
+"c": "Almuerzo Bar do Arante: plato de pescado para 2 + jugos + 10%",
+"cat": "Comidas afuera",
+"m": 210
+}
+],
+"id": "a15"
+},
+{
+"ini": "16:00",
+"fin": "17:30",
+"emo": "🏞️",
+"tit": "Baño en la Lagoa do Peri",
+"pid": "peri",
+"lugar": "Parque Municipal da Lagoa do Peri, Florianópolis - SC",
+"viaje": "~10 min en auto",
+"det": "Laguna de agua dulce dentro de un parque, de camino a casa. Gratis.",
+"items": [
+{
+"c": "Gustito: agua de coco, açaí, helado o pastel",
 "cat": "Comidas afuera",
 "m": 20
 }
 ],
-"id": "a56",
-"pid": "mariscal"
-},
-{
-"ini": "16:00",
-"fin": "19:30",
-"emo": "🌅",
-"tit": "Caminata y último atardecer",
-"lugar": "Praia do Mariscal, Bombinhas - SC",
-"viaje": "A pie desde casa",
-"det": "Caminata por la orilla y armar valijas a la vuelta.",
-"items": [],
-"id": "a57",
-"pid": "mariscal"
+"id": "a16"
 },
 {
 "ini": "20:00",
 "fin": "21:00",
 "emo": "🍽️",
-"tit": "Cena de despedida en casa",
-"lugar": "R. Moldavina 111, Mariscal, Bombinhas - SC",
-"viaje": "En casa",
-"det": "Con lo que quede en la heladera.",
+"tit": "Cena en casa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "~45 min en auto",
+"det": "Pasta con salsa y ensalada.",
 "items": [],
-"id": "a58",
-"pid": "casa"
+"id": "a17"
 }
 ],
-"total": 65
+"total": 275
 },
 {
-"fecha": "2027-02-27",
-"label": "Sáb 27",
-"titulo": "Último baño y regreso",
+"fecha": "2027-02-15",
+"label": "Lun 15",
+"titulo": "Guarda do Embaú",
 "acts": [
 {
-"ini": "08:30",
-"fin": "10:00",
-"emo": "🏖️",
-"tit": "Último baño en Mariscal",
-"lugar": "Praia do Mariscal, Bombinhas - SC",
-"viaje": "A pie desde casa",
-"det": "Después del desayuno.",
+"ini": "07:00",
+"fin": "08:30",
+"emo": "🚗",
+"tit": "Manejo a la Guarda do Embaú",
+"pid": "guarda",
+"lugar": "Guarda do Embaú, Palhoça - SC",
+"viaje": "~1 h 30, 90 km por la BR-101",
+"det": "Lunes temprano, para estacionar cerca. Peaje de Palhoça (R$ 5,70 auto; sumamos ida y vuelta).",
 "items": [
 {
-"c": "Gustito: açaí, helado, agua de coco o pastel",
-"cat": "Comidas afuera",
+"c": "Peaje BR-101 Palhoça ida y vuelta",
+"cat": "Auto (alquiler, nafta, peajes, estacionamiento)",
+"m": 12
+},
+{
+"c": "Estacionamiento en la Guarda",
+"cat": "Auto (alquiler, nafta, peajes, estacionamiento)",
+"m": 30
+},
+{
+"c": "Pan fresco, fruta y agua del día",
+"cat": "Supermercado",
 "m": 20
 }
 ],
-"id": "a59",
-"pid": "mariscal"
+"id": "a18"
+},
+{
+"ini": "08:30",
+"fin": "11:00",
+"emo": "🥾",
+"tit": "Cruce del río y trilha de la Pedra do Urubu",
+"pid": "guarda",
+"lugar": "Guarda do Embaú, Palhoça - SC",
+"viaje": "A pie",
+"det": "Se cruza el río da Madre caminando (o en bote si está alto, unos pocos reales) y se sube la trilha a la Pedra do Urubu: vista de la playa, el río y el morro.",
+"items": [],
+"id": "a19"
+},
+{
+"ini": "11:00",
+"fin": "15:00",
+"emo": "🏖️",
+"tit": "Playa y picnic en la Guarda",
+"pid": "guarda",
+"lugar": "Guarda do Embaú, Palhoça - SC",
+"viaje": "Ya están ahí",
+"det": "Playa de surf con el río al lado: el río es tranquilo para flotar. Picnic de wraps y fruta.",
+"items": [
+{
+"c": "Gustito: agua de coco, açaí, helado o pastel",
+"cat": "Comidas afuera",
+"m": 20
+},
+{
+"c": "Bote para cruzar el río, si hace falta (x2, ida y vuelta)",
+"cat": "Excursiones y actividades",
+"m": 20
+}
+],
+"id": "a20"
+},
+{
+"ini": "15:00",
+"fin": "16:30",
+"emo": "🚗",
+"tit": "Vuelta a casa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "~1 h 30",
+"det": "Antes del tránsito de la tarde en la BR-101.",
+"items": [],
+"id": "a21"
+},
+{
+"ini": "20:00",
+"fin": "21:00",
+"emo": "🍽️",
+"tit": "Cena en casa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "En casa",
+"det": "Pollo a la plancha con arroz y ensalada.",
+"items": [],
+"id": "a22"
+}
+],
+"total": 102
+},
+{
+"fecha": "2027-02-16",
+"label": "Mar 16",
+"titulo": "Naufragados y Ribeirão da Ilha",
+"acts": [
+{
+"ini": "07:00",
+"fin": "08:10",
+"emo": "🚗",
+"tit": "Manejo a la Caieira da Barra do Sul",
+"pid": "caieira",
+"lugar": "Caieira da Barra do Sul, Florianópolis - SC",
+"viaje": "~1 h 10 en auto",
+"det": "Por el sur de la isla. Estacionar al inicio de la trilha.",
+"items": [
+{
+"c": "Estacionamiento en el inicio de la trilha",
+"cat": "Auto (alquiler, nafta, peajes, estacionamiento)",
+"m": 20
+},
+{
+"c": "Pan fresco, fruta y agua del día",
+"cat": "Supermercado",
+"m": 20
+}
+],
+"id": "a23"
+},
+{
+"ini": "08:15",
+"fin": "09:15",
+"emo": "🥾",
+"tit": "Trilha a Naufragados",
+"pid": "naufragados",
+"lugar": "Praia de Naufragados, Florianópolis - SC",
+"viaje": "~45 min a pie",
+"det": "Trilha fácil por la mata atlántica, pocas subidas. Desde la playa se sigue al faro y a los cañones del fuerte.",
+"items": [],
+"id": "a24"
+},
+{
+"ini": "09:15",
+"fin": "13:00",
+"emo": "🏝️",
+"tit": "Playa, faro y picnic en Naufragados",
+"pid": "naufragados",
+"lugar": "Praia de Naufragados, Florianópolis - SC",
+"viaje": "Ya están ahí",
+"det": "Playa en la punta sur de la isla, sin calles. Volver caminando a las 12:15.",
+"items": [],
+"id": "a25"
+},
+{
+"ini": "13:45",
+"fin": "16:30",
+"emo": "⛪",
+"tit": "Ribeirão da Ilha: pueblo açoriano",
+"pid": "ribeirao",
+"lugar": "Ribeirão da Ilha, Florianópolis - SC",
+"viaje": "~20 min en auto",
+"det": "Casas coloniales de colores, la iglesia de 1806 y los cultivos de ostras sobre la bahía. Merienda o pastel frente al mar.",
+"items": [
+{
+"c": "Gustito: agua de coco, açaí, helado o pastel",
+"cat": "Comidas afuera",
+"m": 20
+},
+{
+"c": "Merienda en Ribeirão",
+"cat": "Comidas afuera",
+"m": 50
+}
+],
+"id": "a26"
+},
+{
+"ini": "17:00",
+"fin": "17:45",
+"emo": "🛒",
+"tit": "Reposición en el Imperatriz de la Lagoa",
+"pid": "imperatriz",
+"lugar": "Supermercado Imperatriz, R. Manoel Severino de Oliveira 637, Lagoa da Conceição, Florianópolis - SC",
+"viaje": "De paso, ~50 min desde Ribeirão",
+"det": "Fresco y proteínas para los últimos días, ahora que todavía hay auto.",
+"items": [
+{
+"c": "Reposición de súper (fresco, proteínas, fruta)",
+"cat": "Supermercado",
+"m": 200
+}
+],
+"id": "a27"
+},
+{
+"ini": "20:00",
+"fin": "21:00",
+"emo": "🍽️",
+"tit": "Cena en casa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "~15 min en auto",
+"det": "Sándwiches calientes y fruta.",
+"items": [],
+"id": "a28"
+}
+],
+"total": 310
+},
+{
+"fecha": "2027-02-17",
+"label": "Mié 17",
+"titulo": "Joaquina, Centro y devolución del auto",
+"acts": [
+{
+"ini": "07:30",
+"fin": "10:00",
+"emo": "🏂",
+"tit": "Sandboard en las Dunas da Joaquina",
+"pid": "dunas",
+"lugar": "Dunas da Joaquina, Florianópolis - SC",
+"viaje": "~20 min en auto",
+"det": "Temprano, antes de que la arena queme. Tablas al pie de las dunas.",
+"items": [
+{
+"c": "Alquiler de tabla de sandboard, 1 hora (estimado)",
+"cat": "Excursiones y actividades",
+"m": 50
+},
+{
+"c": "Estacionamiento en Joaquina",
+"cat": "Auto (alquiler, nafta, peajes, estacionamiento)",
+"m": 20
+},
+{
+"c": "Pan fresco, fruta y agua del día",
+"cat": "Supermercado",
+"m": 20
+}
+],
+"id": "a29"
 },
 {
 "ini": "10:00",
 "fin": "11:00",
-"emo": "🧳",
-"tit": "Check-out y regreso",
-"lugar": "R. Moldavina 111, Mariscal, Bombinhas - SC",
-"viaje": "Aeropuerto de Navegantes ~1 h en auto; Florianópolis ~1 h 45",
-"det": "Horario estimado: ajustalo al check-out y al vuelo.",
+"emo": "🏖️",
+"tit": "Baño en Joaquina",
+"pid": "joaquina",
+"lugar": "Praia da Joaquina, Florianópolis - SC",
+"viaje": "A pie",
+"det": "Olas fuertes: frente a guardavidas.",
 "items": [],
-"id": "a60",
-"pid": "casa"
+"id": "a30"
+},
+{
+"ini": "11:45",
+"fin": "13:00",
+"emo": "🥟",
+"tit": "Mercado Público: pastel de camarón",
+"pid": "mercado",
+"lugar": "Mercado Público Municipal, Centro, Florianópolis - SC",
+"viaje": "~30 min en auto",
+"det": "Estacionar en un estacionamiento pago del Centro.",
+"items": [
+{
+"c": "Mercado Público: pasteles + jugos para 2",
+"cat": "Comidas afuera",
+"m": 80
+},
+{
+"c": "Estacionamiento en el Centro (~3 h)",
+"cat": "Auto (alquiler, nafta, peajes, estacionamiento)",
+"m": 30
 }
 ],
-"total": 20
+"id": "a31"
+},
+{
+"ini": "13:00",
+"fin": "15:00",
+"emo": "🌉",
+"tit": "Praça XV, Catedral y Ponte Hercílio Luz",
+"pid": "ponte",
+"lugar": "Ponte Hercílio Luz, Florianópolis - SC",
+"viaje": "A pie",
+"det": "Cruzar el puente colgante a pie (gratis).",
+"items": [
+{
+"c": "Gustito: agua de coco, açaí, helado o pastel",
+"cat": "Comidas afuera",
+"m": 20
 }
 ],
+"id": "a32"
+},
+{
+"ini": "15:30",
+"fin": "16:30",
+"emo": "🔑",
+"tit": "Devolución del auto en Movida",
+"pid": "aeropuerto",
+"lugar": "Movida, Aeropuerto de Florianópolis (FLN), Florianópolis - SC",
+"viaje": "~20 min en auto",
+"det": "Devolver con el mismo nivel de nafta y antes de la hora de retiro (21 h) para no pagar un día extra. Cargar nafta cerca del aeropuerto.",
+"items": [],
+"id": "a33"
+},
+{
+"ini": "16:30",
+"fin": "17:15",
+"emo": "🚕",
+"tit": "Uber o 99 a Barra da Lagoa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "~45 min",
+"det": "",
+"items": [
+{
+"c": "Uber/99 aeropuerto → Barra",
+"cat": "Transporte (Uber y bus)",
+"m": 85
+}
+],
+"id": "a34"
+},
+{
+"ini": "20:00",
+"fin": "21:00",
+"emo": "🍽️",
+"tit": "Cena en casa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "En casa",
+"det": "Tortilla de verduras y ensalada.",
+"items": [],
+"id": "a35"
+}
+],
+"total": 305
+},
+{
+"fecha": "2027-02-18",
+"label": "Jue 18",
+"titulo": "Lagoa da Conceição y Trilha da Costa da Lagoa",
+"acts": [
+{
+"ini": "07:30",
+"fin": "08:00",
+"emo": "🚕",
+"tit": "Uber al Canto dos Araçás",
+"pid": "aracas",
+"lugar": "Canto dos Araçás, Lagoa da Conceição, Florianópolis - SC",
+"viaje": "~15 min en Uber",
+"det": "Inicio de la trilha, al final de la Rua Laurindo Januário da Silveira.",
+"items": [
+{
+"c": "Uber/99 Barra → Canto dos Araçás",
+"cat": "Transporte (Uber y bus)",
+"m": 30
+},
+{
+"c": "Pan fresco, fruta y agua del día",
+"cat": "Supermercado",
+"m": 20
+}
+],
+"id": "a36"
+},
+{
+"ini": "08:00",
+"fin": "11:15",
+"emo": "🥾",
+"tit": "Trilha da Costa da Lagoa",
+"pid": "costalagoa",
+"lugar": "Costa da Lagoa, Florianópolis - SC",
+"viaje": "Caminando",
+"det": "Sendero entre el morro y la laguna, sin subidas fuertes pero largo (~7 km hasta la cachoeira, 2,5-3 h). Llevar 1,5 L de agua por persona, gorra y protector. Al final, la cachoeira de la Costa para refrescarse.",
+"items": [],
+"id": "a37"
+},
+{
+"ini": "11:30",
+"fin": "13:00",
+"emo": "🐟",
+"tit": "Almuerzo en un restaurante de la Costa da Lagoa",
+"pid": "costalagoa",
+"lugar": "Costa da Lagoa, Florianópolis - SC",
+"viaje": "Ya están ahí",
+"det": "Los restaurantes están sobre el agua, entre los puntos 15 y 23. Pedir un pescado del día con arroz y pirão para compartir.",
+"items": [
+{
+"c": "Almuerzo en la Costa: pescado para 2 + jugos + 10%",
+"cat": "Comidas afuera",
+"m": 180
+}
+],
+"id": "a38"
+},
+{
+"ini": "13:15",
+"fin": "14:00",
+"emo": "⛴️",
+"tit": "Barco colectivo a la Lagoa",
+"pid": "lagoa",
+"lugar": "Terminal lacustre, Lagoa da Conceição, Florianópolis - SC",
+"viaje": "~40 min en barco",
+"det": "Cooperbarco, línea colectiva: R$ 4,25 por visitante (la turística cuesta R$ 15). Se paga con Pix, débito o efectivo.",
+"items": [
+{
+"c": "Barco colectivo Costa → Lagoa x2",
+"cat": "Excursiones y actividades",
+"m": 9
+}
+],
+"id": "a39"
+},
+{
+"ini": "14:00",
+"fin": "16:30",
+"emo": "🍦",
+"tit": "Paseo por el Centrinho da Lagoa",
+"pid": "lagoa",
+"lugar": "Centrinho da Lagoa da Conceição, Florianópolis - SC",
+"viaje": "A pie",
+"det": "Caminar la orilla y la Av. das Rendeiras. Helado o açaí.",
+"items": [
+{
+"c": "Gustito: agua de coco, açaí, helado o pastel",
+"cat": "Comidas afuera",
+"m": 20
+}
+],
+"id": "a40"
+},
+{
+"ini": "16:30",
+"fin": "17:15",
+"emo": "🚌",
+"tit": "Bus de vuelta a Barra da Lagoa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "~25 min en bus desde la TILAG",
+"det": "Desde la Terminal de la Lagoa (TILAG). Pasaje R$ 7,70: se paga con Pix en el molinete o con tarjeta de transporte (no aceptan efectivo).",
+"items": [
+{
+"c": "Bus TILAG → Barra x2",
+"cat": "Transporte (Uber y bus)",
+"m": 15.4
+}
+],
+"id": "a41"
+},
+{
+"ini": "20:00",
+"fin": "21:00",
+"emo": "🍽️",
+"tit": "Cena en casa",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "En casa",
+"det": "Pollo a la plancha con arroz y ensalada.",
+"items": [],
+"id": "a42"
+}
+],
+"total": 274.4
+},
+{
+"fecha": "2027-02-19",
+"label": "Vie 19",
+"titulo": "Moçambique, Mole, TAMAR y cena de despedida",
+"acts": [
+{
+"ini": "06:45",
+"fin": "07:45",
+"emo": "🏃",
+"tit": "Trote o caminata al amanecer por Moçambique",
+"pid": "mocambique",
+"lugar": "Praia do Moçambique, Florianópolis - SC",
+"viaje": "A pie desde casa",
+"det": "Moçambique arranca donde termina la playa de la Barra: 12 km de arena sin construcciones. Ida y vuelta lo que den las piernas.",
+"items": [
+{
+"c": "Pan fresco, fruta y agua del día",
+"cat": "Supermercado",
+"m": 20
+}
+],
+"id": "a43"
+},
+{
+"ini": "08:30",
+"fin": "12:30",
+"emo": "🥾",
+"tit": "Praia Mole y trilha a la Galheta",
+"pid": "mole",
+"lugar": "Praia Mole, Florianópolis - SC",
+"viaje": "~15 min en bus",
+"det": "Desde el extremo izquierdo de Praia Mole sale la trilha a la Galheta (menos de 15 min, fácil). Galheta es playa naturista oficial: se puede ir con malla. Llevar el picnic.",
+"items": [
+{
+"c": "Bus Barra ⇄ Praia Mole x2 (ida y vuelta)",
+"cat": "Transporte (Uber y bus)",
+"m": 30.8
+}
+],
+"id": "a44"
+},
+{
+"ini": "12:30",
+"fin": "13:30",
+"emo": "🥪",
+"tit": "Picnic en Praia Mole",
+"pid": "mole",
+"lugar": "Praia Mole, Florianópolis - SC",
+"viaje": "Ya están ahí",
+"det": "Sándwiches de queso, pavo y tomate, fruta.",
+"items": [],
+"id": "a45"
+},
+{
+"ini": "15:00",
+"fin": "16:30",
+"emo": "🐢",
+"tit": "Projeto TAMAR",
+"pid": "tamar",
+"lugar": "Projeto TAMAR, Rua Prof. Ademir Francisco, Barra da Lagoa, Florianópolis - SC",
+"viaje": "En la misma calle de la casa",
+"det": "Centro de visitantes de las tortugas marinas. Abre de jueves a lunes por la tarde (13 a 17 h, confirmar). Entrada estimada.",
+"items": [
+{
+"c": "Entrada Projeto TAMAR x2 (estimado)",
+"cat": "Excursiones y actividades",
+"m": 60
+},
+{
+"c": "Gustito: agua de coco, açaí, helado o pastel",
+"cat": "Comidas afuera",
+"m": 20
+}
+],
+"id": "a46"
+},
+{
+"ini": "19:30",
+"fin": "21:30",
+"emo": "🍤",
+"tit": "Cena de despedida: sequência de camarão",
+"pid": "irmaos",
+"lugar": "Restaurante 2 Irmãos, R. Amaro Coelho 157, Barra da Lagoa, Florianópolis - SC",
+"viaje": "~5 min a pie",
+"det": "La sequência trae camarón de varias formas con arroz, pirão y pescado. Una para 2 alcanza. Gasto típico R$ 60-100 por persona.",
+"items": [
+{
+"c": "Sequência de camarão para 2 + jugos + 10%",
+"cat": "Comidas afuera",
+"m": 230
+}
+],
+"id": "a47"
+}
+],
+"total": 360.8
+},
+{
+"fecha": "2027-02-20",
+"label": "Sáb 20",
+"titulo": "Último baño y vuelta",
+"acts": [
+{
+"ini": "07:30",
+"fin": "09:00",
+"emo": "🏖️",
+"tit": "Último baño en la Barra",
+"pid": "barra",
+"lugar": "Praia da Barra da Lagoa, Florianópolis - SC",
+"viaje": "A 90 m de la casa",
+"det": "Desayuno con lo que quede.",
+"items": [
+{
+"c": "Gustito: agua de coco, açaí, helado o pastel",
+"cat": "Comidas afuera",
+"m": 20
+}
+],
+"id": "a48"
+},
+{
+"ini": "09:00",
+"fin": "11:00",
+"emo": "🧳",
+"tit": "Valijas y check-out",
+"pid": "casa",
+"lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
+"viaje": "En casa",
+"det": "Confirmar con el chalé la hora de salida (suele ser 10-11 h) y si se pueden dejar las valijas un rato.",
+"items": [],
+"id": "a49"
+},
+{
+"ini": "12:00",
+"fin": "12:45",
+"emo": "🚕",
+"tit": "Uber o 99 al aeropuerto",
+"pid": "aeropuerto",
+"lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
+"viaje": "~45 min, 30 km",
+"det": "Salir con margen: sábado de temporada.",
+"items": [
+{
+"c": "Uber/99 Barra → aeropuerto",
+"cat": "Transporte (Uber y bus)",
+"m": 85
+}
+],
+"id": "a50"
+},
+{
+"ini": "13:00",
+"fin": "15:30",
+"emo": "🛂",
+"tit": "Check-in GOL y migraciones",
+"pid": "aeropuerto",
+"lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
+"viaje": "En el aeropuerto",
+"det": "Vuelo internacional: estar 2 h 30 antes.",
+"items": [],
+"id": "a51"
+},
+{
+"ini": "15:30",
+"fin": "17:40",
+"emo": "✈️",
+"tit": "Vuelo Florianópolis → Aeroparque (GOL)",
+"pid": "aeropuerto",
+"lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
+"viaje": "Vuelo",
+"det": "Llegada a Aeroparque 17:40.",
+"items": [],
+"id": "a52"
+}
+],
+"total": 105
+}
+],
+"totals": {
+"Supermercado": 1090,
+"Comidas afuera": 910,
+"Excursiones y actividades": 139,
+"Transporte (Uber y bus)": 246.2,
+"Auto (alquiler, nafta, peajes, estacionamiento)": 1157,
+"Extras e imprevistos": 420
+}
+}
+},
 "supers": [
 {
-"n": "Mercearia e Lanches da Hora",
-"dir": "Av. Diamante, 1802",
-"barrio": "Mariscal",
-"tipo": "Almacén chico en el barrio",
-"nota": "Para pan, agua, fruta y lo que falte en el día"
+"n": "Merx Express Supermercado",
+"dir": "R. Dorvalina Carolina Florindo, 10",
+"barrio": "Barra da Lagoa",
+"tipo": "Súper chico (express)",
+"nota": "El más cerca: pan, agua, fruta y lo del día"
 },
 {
-"n": "Supermercado Brisa do Mar",
-"dir": "Av. Aroeira da Praia, 1626",
-"barrio": "Canto Grande",
-"tipo": "Supermercado de barrio",
-"nota": "El más cerca para una compra mediana"
+"n": "Supermercado Oliveira",
+"dir": "Barra da Lagoa (ver mapa)",
+"barrio": "Barra da Lagoa",
+"tipo": "Súper de barrio",
+"nota": "Alternativa en el barrio para una compra mediana"
 },
 {
-"n": "Supermercado Estrela do Mar",
-"dir": "Rua Geral Canto Grande, 2266",
-"barrio": "Canto Grande",
-"tipo": "Supermercado de barrio",
-"nota": "Alternativa a Brisa do Mar"
+"n": "Supermercado Landinho",
+"dir": "Barra da Lagoa (ver mapa)",
+"barrio": "Barra da Lagoa",
+"tipo": "Súper de barrio",
+"nota": "Otra opción en el barrio"
 },
 {
-"n": "Supermercado Edna",
-"dir": "Rua Jequitibá, 257",
-"barrio": "Canto Grande",
-"tipo": "Supermercado de barrio",
-"nota": "Sobre la calle que lleva al Morro do Macaco"
+"n": "Padaria Doce Gula",
+"dir": "R. Orlando Chaplin, 12",
+"barrio": "Barra da Lagoa",
+"tipo": "Panadería",
+"nota": "Pan fresco a la mañana"
 },
 {
-"n": "Mercado Thuany",
-"dir": "Av. Prof. João José da Cruz, 1003",
-"barrio": "Canto Grande",
-"tipo": "Mercado chico",
-"nota": "Misma avenida que Tatuíra"
-},
-{
-"n": "Comper Bombinhas",
-"dir": "Av. Vereador Manoel dos Santos, 854",
-"barrio": "Centro",
-"tipo": "Cadena grande (abrió dic. 2025)",
+"n": "Supermercado Imperatriz Lagoa",
+"dir": "R. Manoel Severino de Oliveira, 637",
+"barrio": "Lagoa da Conceição",
+"tipo": "Cadena grande (abrió en 2026)",
 "nota": "Recomendado para la compra grande: carnicería, pescadería, panadería y verdulería"
-},
-{
-"n": "Supermercado Schmit",
-"dir": "Av. Vereador Manuel José dos Santos, 388",
-"barrio": "Centro",
-"tipo": "Cadena regional",
-"nota": "Alternativa a Comper en el centro"
-},
-{
-"n": "Supermercado Veratoni",
-"dir": "Av. Vereador Manuel José dos Santos, 1100",
-"barrio": "Centro",
-"tipo": "Supermercado",
-"nota": "Otra opción en el centro"
-},
-{
-"n": "Supermercado Schmit",
-"dir": "Av. Leopoldo Zarling, 1200",
-"barrio": "Bombas",
-"tipo": "Cadena regional",
-"nota": "Te queda de paso el día de Bombas"
 }
 ],
 "compras": [
+{
+"p": "Café molido",
+"q": 1,
+"pu": 25,
+"u": "500 g"
+},
+{
+"p": "Leche",
+"q": 4,
+"pu": 6,
+"u": "1 L"
+},
 {
 "p": "Pan de molde integral",
 "q": 2,
@@ -1256,28 +1928,52 @@ window.D = {
 "u": "paquete 500 g"
 },
 {
-"p": "Rapdish / wraps de trigo",
+"p": "Manteca",
+"q": 1,
+"pu": 12,
+"u": "200 g"
+},
+{
+"p": "Queso en fetas (mozzarella o prato)",
 "q": 3,
 "pu": 12,
-"u": "paquete x10"
+"u": "200 g"
 },
 {
-"p": "Queso mozzarella o prato en fetas",
+"p": "Pechuga de pavo o jamón en fetas",
 "q": 2,
 "pu": 12,
-"u": "200 g (≈R$ 60/kg)"
-},
-{
-"p": "Pechuga de pavo o jamón cocido en fetas",
-"q": 2,
-"pu": 12,
-"u": "200 g (≈R$ 60/kg)"
+"u": "200 g"
 },
 {
 "p": "Huevos",
-"q": 1,
+"q": 2,
 "pu": 14,
 "u": "docena"
+},
+{
+"p": "Mermelada o dulce de guayaba",
+"q": 1,
+"pu": 12,
+"u": "frasco"
+},
+{
+"p": "Yogur bebible",
+"q": 2,
+"pu": 10,
+"u": "1 L"
+},
+{
+"p": "Granola",
+"q": 1,
+"pu": 20,
+"u": "500 g"
+},
+{
+"p": "Wraps de trigo (rap10)",
+"q": 2,
+"pu": 12,
+"u": "paquete x10"
 },
 {
 "p": "Tomate",
@@ -1340,14 +2036,8 @@ window.D = {
 "u": "bidón 5 L"
 },
 {
-"p": "Jugo o agua de coco",
+"p": "Agua de coco o jugo",
 "q": 3,
-"pu": 10,
-"u": "1 L"
-},
-{
-"p": "Yogur bebible",
-"q": 2,
 "pu": 10,
 "u": "1 L"
 },
@@ -1356,12 +2046,6 @@ window.D = {
 "q": 4,
 "pu": 9,
 "u": "lata 170 g"
-},
-{
-"p": "Queso crema (requeijão) o hummus",
-"q": 2,
-"pu": 9,
-"u": "pote 200 g"
 },
 {
 "p": "Pechuga de pollo",
@@ -1388,12 +2072,6 @@ window.D = {
 "u": "kg"
 },
 {
-"p": "Porotos negros (feijão preto)",
-"q": 1,
-"pu": 9,
-"u": "kg"
-},
-{
 "p": "Fideos",
 "q": 2,
 "pu": 6,
@@ -1404,6 +2082,12 @@ window.D = {
 "q": 2,
 "pu": 4,
 "u": "caja 300 g"
+},
+{
+"p": "Leche de coco",
+"q": 1,
+"pu": 6,
+"u": "200 ml"
 },
 {
 "p": "Aceite de oliva",
@@ -1418,18 +2102,6 @@ window.D = {
 "u": "surtido"
 },
 {
-"p": "Frutos secos o granola",
-"q": 1,
-"pu": 25,
-"u": "500 g"
-},
-{
-"p": "Barritas de cereal",
-"q": 1,
-"pu": 20,
-"u": "caja x10"
-},
-{
 "p": "Bolsas, servilletas, film",
 "q": 1,
 "pu": 10,
@@ -1438,19 +2110,20 @@ window.D = {
 ],
 "playas": [
 {
-"id": "mariscal",
-"nombre": "Praia do Mariscal",
+"id": "barra",
+"pid": "barra",
+"nombre": "Praia da Barra da Lagoa",
 "tipo": "Playa",
-"tiempo": "5-10 min a pie",
+"tiempo": "90 m a pie",
 "dif": "Fácil",
 "costo": "Gratis",
-"desc": "Es la playa de la casa: 4 km de arena clara y mar abierto con olas medias. Bandera de salvavidas en temporada. Es la mejor para caminar o correr temprano, y para el atardecer de todos los días.",
+"fq": "Barra da Lagoa Florianópolis",
+"desc": "La playa de la casa: pueblo de pescadores en la boca del canal que une la Lagoa da Conceição con el mar. Arena clara, olas medias, kioscos y guardavidas en temporada.",
 "tips": [
-"Caminata completa hasta Canto Grande: ~8 km ida y vuelta",
-"Olas medias: bañarse frente a los puestos de salvavidas",
-"Kioscos con agua de coco y açaí sobre la arena"
+"Bañarse frente al puesto de guardavidas",
+"Al atardecer, ver volver los barcos por el canal",
+"Hacia el norte se convierte en Moçambique"
 ],
-"dias": "Sáb 13, Sáb 20, Dom 21, Jue 25, Vie 26, Sáb 27",
 "scene": {
 "sky": "day",
 "sea": "#2b8fb3",
@@ -1461,1100 +2134,800 @@ window.D = {
 ]
 ],
 "wave": 3,
-"palm": true
+"palm": true,
+"boats": true
 },
-"pid": "mariscal",
-"fq": "Praia do Mariscal Bombinhas"
+"dias_sin": "Sáb 13, Mar 16, Jue 18, Vie 19, Sáb 20",
+"dias_auto": "Sáb 13, Sáb 20"
 },
 {
-"id": "quatro",
-"nombre": "Atalaia y Quatro Ilhas",
-"tipo": "Playa + trilha de 1 km",
-"tiempo": "30-40 min caminando / 5 min en auto",
+"id": "piscinas",
+"pid": "piscinas",
+"nombre": "Piscinas Naturais y Prainha da Barra",
+"tipo": "Trilha corta + piletas naturales",
+"tiempo": "20 min a pie",
 "dif": "Fácil",
 "costo": "Gratis",
-"desc": "Siguiendo Mariscal hacia el norte se llega a Atalaia, una playita chica, y por una trilha corta a Quatro Ilhas: mar de olas, buena para mirar surf, con vista a las cuatro islitas que le dan nombre.",
+"fq": "Piscinas naturais Barra da Lagoa",
+"desc": "Se cruza la Ponte Pênsil (puente colgante) sobre el canal, se pasa la Prainha y una trilha de ~600 m lleva a piletas de agua clara entre las rocas.",
 "tips": [
-"Trilha de ~30 min, sin dificultad",
-"Hay olas: mejor para mirar que para nadar lejos",
-"Llevar el picnic: hay pocos kioscos"
+"Con viento nordeste el mar se pica de golpe: no meterse",
+"No hay sombra ni guardavidas",
+"Máscara de snorkel: se ven peces"
 ],
-"dias": "Dom 14, Dom 21",
 "scene": {
 "sky": "day",
-"sea": "#1f7fa8",
+"sea": "#2b8fb3",
+"hills": [
+[
+0.2,
+0.32
+]
+],
+"wave": 1,
+"trail": true
+},
+"dias_sin": "Sáb 13, Vie 19",
+"dias_auto": "Sáb 13"
+},
+{
+"id": "mocambique",
+"pid": "mocambique",
+"nombre": "Praia do Moçambique",
+"tipo": "Playa",
+"tiempo": "5-10 min a pie",
+"dif": "Fácil",
+"costo": "Gratis",
+"fq": "Praia do Moçambique Florianópolis",
+"desc": "La playa más larga de la isla (12 km), dentro del Parque Estadual do Rio Vermelho: sin edificios, solo arena y restinga. Ideal para trotar o caminar al amanecer.",
+"tips": [
+"Mar abierto y fuerte: bañarse con cuidado",
+"No hay kioscos: llevar agua",
+"Arranca donde termina la Barra"
+],
+"scene": {
+"sky": "dawn",
+"sea": "#2b8fb3",
+"hills": [],
+"wave": 4
+},
+"dias_sin": "Lun 15, Vie 19",
+"dias_auto": "Vie 19"
+},
+{
+"id": "mole",
+"pid": "mole",
+"nombre": "Praia Mole y Galheta",
+"tipo": "Playa + trilha corta",
+"tiempo": "15 min en bus",
+"dif": "Fácil",
+"costo": "Gratis",
+"fq": "Praia Mole Florianópolis",
+"desc": "Mole es playa de arena gruesa y agua verde entre morros, con parapentes arriba. Desde la punta izquierda, una trilha de menos de 15 min lleva a la Galheta, playa naturista oficial (se puede ir con malla).",
+"tips": [
+"Olas fuertes en Mole",
+"Galheta no tiene servicios",
+"Llevar el picnic"
+],
+"scene": {
+"sky": "day",
+"sea": "#2b8fb3",
 "hills": [
 [
 0.15,
-0.3
-]
+0.38
 ],
-"islands": 4,
-"wave": 4,
-"trail": true
-},
-"pid": "quatro",
-"fq": "Quatro Ilhas Bombinhas"
-},
-{
-"id": "canto",
-"nombre": "Canto Grande y Mar de Dentro",
-"tipo": "Playa de agua calma",
-"tiempo": "5-10 min en auto",
-"dif": "Fácil",
-"costo": "Gratis (kayak R$ 80/h)",
-"desc": "La península de Canto Grande tiene dos caras: Mar de Fora, con olas, y Mar de Dentro, una bahía de agua quieta como pileta. Ahí se alquilan kayaks y tablas de SUP.",
-"tips": [
-"Mar de Dentro: ideal para nadar tranquilo",
-"Kayak doble o SUP ~R$ 80 la hora",
-"Al final de la playa sale la trilha del Morro do Macaco"
-],
-"dias": "Jue 18, Dom 21",
-"scene": {
-"sky": "day",
-"sea": "#3ab0b8",
-"hills": [
-[
-0.8,
-0.4
-],
-[
-0.1,
-0.22
-]
-],
-"wave": 1,
-"kayak": true
-},
-"pid": "canto",
-"fq": "Canto Grande Bombinhas"
-},
-{
-"id": "macaco",
-"nombre": "Morro do Macaco",
-"tipo": "Trilha de 1,2 km, dificultad media",
-"tiempo": "10 min en auto / ~1 h a pie",
-"dif": "Media",
-"costo": "Gratis",
-"desc": "El mirador más famoso de Bombinhas: 191 m de altura con vista 360° a Mariscal, Canto Grande, Zimbros y la isla de Porto Belo. Arranca al final de Canto Grande, por la Rua Jequitibá. Subida de 30-40 minutos.",
-"tips": [
-"Ir temprano o para el amanecer (Vie 26 a las 5:45)",
-"Zapatillas, agua y repelente: no hay kioscos",
-"Tramos de piedra resbaladizos si llovió"
-],
-"dias": "Jue 18, Vie 26",
-"scene": {
-"sky": "dawn",
-"sea": "#2a7fa0",
-"hills": [
-[
-0.5,
-0.62
-]
-],
-"wave": 1,
-"trail": true,
-"peak": true
-},
-"pid": "macaco",
-"fq": "Morro do Macaco Bombinhas"
-},
-{
-"id": "sepultura",
-"nombre": "Praia da Sepultura",
-"tipo": "Playa + trilha de 1,5 km",
-"tiempo": "~15 min en auto + 10 min a pie",
-"dif": "Fácil",
-"costo": "Gratis a pie (estacionamiento R$ 15)",
-"desc": "Una caleta chiquita entre rocas, con agua transparente y muchos peces: es la mejor de la zona para snorkel. El nombre viene de un viejo cementerio indígena hallado en la zona.",
-"tips": [
-"Llevar el kit de snorkel (se compra el Lun 15)",
-"Llegar antes de las 10: se llena",
-"Calzado de agua ayuda en las rocas"
-],
-"dias": "Lun 15, Mié 24",
-"scene": {
-"sky": "day",
-"sea": "#21b3b0",
-"hills": [
-[
-0.1,
-0.42
-],
-[
-0.9,
-0.42
-]
-],
-"wave": 0,
-"fish": true,
-"rocks": true
-},
-"pid": "sepultura",
-"fq": "Praia da Sepultura Bombinhas"
-},
-{
-"id": "lagoinha",
-"nombre": "Lagoinha y Praia de Bombinhas",
-"tipo": "Playa urbana",
-"tiempo": "~15 min en auto",
-"dif": "Fácil",
-"costo": "Gratis",
-"desc": "La playa del centro, con agua tranquila y restaurantes con los pies en la arena (como Mestre das Águas). En un costado está Lagoinha, chiquita y con buen snorkel.",
-"tips": [
-"Agua mansa: buena para nadar",
-"Combinar con el almuerzo en Mestre das Águas",
-"Más gente que en Mariscal"
-],
-"dias": "Lun 15, Mié 24",
-"scene": {
-"sky": "day",
-"sea": "#38a6c4",
-"hills": [
 [
 0.85,
 0.3
 ]
 ],
-"wave": 1,
-"umbrellas": true
+"wave": 3
 },
-"pid": "lagoinha",
-"fq": "Praia de Bombinhas"
+"dias_sin": "Lun 15",
+"dias_auto": "Vie 19"
 },
 {
-"id": "galheta",
-"nombre": "Bombas y Galheta",
-"tipo": "Playa + trilha de ~3,5 km",
-"tiempo": "~10 min en auto",
+"id": "boavista",
+"pid": "boavista",
+"nombre": "Pedra da Boa Vista",
+"tipo": "Trilha ~2 km",
+"tiempo": "Sale a pie desde la Barra",
 "dif": "Media",
 "costo": "Gratis",
-"desc": "Bombas es una playa larga y familiar. Desde su punta sale el sendero a Galheta, una playa salvaje sin construcciones a la que solo se llega caminando. Ida y vuelta ~3 h.",
+"fq": "Barra da Lagoa trilha",
+"desc": "Trilha con subida fuerte y monte cerrado desde la Barra hacia la Galheta. Arriba, una piedra con vista de Moçambique, la Barra y la Lagoa.",
 "tips": [
-"Salir temprano y con mucha agua",
-"Galheta no tiene servicios",
-"Merienda después en Café e Arte (Bombas)"
+"Calzado cerrado",
+"Ir temprano y con 1,5 L de agua por persona",
+"No ir después de lluvia fuerte"
 ],
-"dias": "Mar 16",
 "scene": {
 "sky": "day",
-"sea": "#2589b0",
+"sea": "#2b8fb3",
+"hills": [
+[
+0.4,
+0.5
+]
+],
+"wave": 2,
+"trail": true
+},
+"dias_sin": "Jue 18",
+"dias_auto": "Opcional"
+},
+{
+"id": "tamar",
+"pid": "tamar",
+"nombre": "Projeto TAMAR",
+"tipo": "Centro de visitantes",
+"tiempo": "2-5 min a pie",
+"dif": "Fácil",
+"costo": "Entrada (confirmar precio)",
+"fq": "Projeto Tamar Florianópolis",
+"desc": "Centro de las tortugas marinas sobre la misma calle de la casa, con tanques, tortugas en recuperación y charlas.",
+"tips": [
+"Abre de jueves a lunes por la tarde (confirmar)",
+"Buen plan para la siesta o si llueve"
+],
+"scene": {
+"sky": "day",
+"sea": "#2b8fb3",
+"hills": [],
+"wave": 1
+},
+"dias_sin": "Lun 15",
+"dias_auto": "Vie 19"
+},
+{
+"id": "costalagoa",
+"pid": "costalagoa",
+"nombre": "Costa da Lagoa",
+"tipo": "Trilha ~7 km + barco",
+"tiempo": "15 min en Uber al inicio",
+"dif": "Media",
+"costo": "Gratis (barco R$ 4,25 p/p)",
+"fq": "Costa da Lagoa Florianópolis",
+"desc": "Comunidad sin calles a la que se llega a pie o en barco. La trilha va entre el morro y la Lagoa, con cachoeira al final y restaurantes sobre el agua.",
+"tips": [
+"Larga pero sin subidas fuertes",
+"Volver en el barco colectivo (R$ 4,25)",
+"Restaurantes entre los puntos 15 y 23"
+],
+"scene": {
+"sky": "day",
+"sea": "#3a8f8a",
 "hills": [
 [
 0.3,
 0.45
 ],
 [
-0.7,
-0.3
+0.8,
+0.35
+]
+],
+"wave": 1,
+"boats": true
+},
+"dias_sin": "Dom 14",
+"dias_auto": "Jue 18"
+},
+{
+"id": "lagoa",
+"pid": "lagoa",
+"nombre": "Lagoa da Conceição",
+"tipo": "Laguna y centrinho",
+"tiempo": "25 min en bus",
+"dif": "Fácil",
+"costo": "Gratis",
+"fq": "Lagoa da Conceição",
+"desc": "La laguna del medio de la isla, con un centrito de bares, heladerías y buffets por kilo. Desde la Barra se puede llegar remando por el canal.",
+"tips": [
+"Buffet por kilo para almorzar liviano",
+"SUP o kayak con el agua quieta"
+],
+"scene": {
+"sky": "evening",
+"sea": "#3a8f8a",
+"hills": [
+[
+0.5,
+0.4
+]
+],
+"wave": 1,
+"kayak": true
+},
+"dias_sin": "Dom 14, Mar 16",
+"dias_auto": "Jue 18"
+},
+{
+"id": "joaquina",
+"pid": "dunas",
+"nombre": "Joaquina y sus dunas",
+"tipo": "Playa + dunas",
+"tiempo": "20 min en Uber o auto",
+"dif": "Media",
+"costo": "Gratis (sandboard ~R$ 50 la hora)",
+"fq": "Dunas da Joaquina",
+"desc": "Dunas altas de arena blanca para hacer sandboard, junto a una playa de surf famosa.",
+"tips": [
+"Ir temprano: la arena quema al mediodía",
+"Subir la duna cansa: agua y gorra",
+"Olas fuertes: guardavidas"
+],
+"scene": {
+"sky": "day",
+"sea": "#2b8fb3",
+"hills": [],
+"wave": 4,
+"dunes": true
+},
+"dias_sin": "Mar 16",
+"dias_auto": "Mié 17"
+},
+{
+"id": "centro",
+"pid": "ponte",
+"nombre": "Centro, Mercado Público y Ponte Hercílio Luz",
+"tipo": "Paseo urbano",
+"tiempo": "~1 h en bus / 35 min en auto",
+"dif": "Fácil",
+"costo": "Gratis",
+"fq": "Ponte Hercílio Luz",
+"desc": "El centro histórico: Praça XV con su higuera centenaria, la Catedral, el Mercado Público de 1899 y el puente colgante de 1926, que se cruza a pie.",
+"tips": [
+"Mejor de día",
+"Pastel de camarón en el Mercado",
+"Cruzar el puente al mediodía, con poca gente"
+],
+"scene": {
+"sky": "day",
+"sea": "#2b8fb3",
+"hills": [
+[
+0.85,
+0.25
+]
+],
+"wave": 1,
+"bridge": true
+},
+"dias_sin": "Mié 17",
+"dias_auto": "Mié 17"
+},
+{
+"id": "lagoinha",
+"pid": "lagoinha",
+"nombre": "Lagoinha do Leste",
+"tipo": "Trilha empinada ~1 h",
+"tiempo": "~50 min en auto al Pântano do Sul",
+"dif": "Media",
+"costo": "Gratis (estacionamiento)",
+"fq": "Lagoinha do Leste",
+"desc": "Para muchos, la playa más linda de la isla: sin calles, con una laguna de agua dulce detrás de la arena. Se llega solo caminando.",
+"tips": [
+"Solo con auto (o 2 buses largos)",
+"2 L de agua por persona",
+"Almuerzo en el Bar do Arante a la vuelta"
+],
+"scene": {
+"sky": "day",
+"sea": "#2b8fb3",
+"hills": [
+[
+0.15,
+0.45
+],
+[
+0.85,
+0.45
 ]
 ],
 "wave": 3,
 "trail": true
 },
-"pid": "galheta",
-"fq": "Bombas Bombinhas praia"
+"dias_sin": "Opcional",
+"dias_auto": "Dom 14"
 },
 {
-"id": "tainha",
-"nombre": "Tainha y Retiro dos Padres",
-"tipo": "Playas + trilha de 2 km",
-"tiempo": "15-20 min en auto",
-"dif": "Media",
-"costo": "Gratis",
-"desc": "Playas chicas y escondidas al sur de Bombinhas. Retiro dos Padres se alcanza por una trilha con tramos empinados y tiene agua muy clara. Tainha es la de acceso fácil.",
-"tips": [
-"Ir con cuidado en la bajada a Retiro",
-"Snorkel en las piedras",
-"Combinar con el Mirante 360"
-],
-"dias": "Mié 17",
-"scene": {
-"sky": "day",
-"sea": "#1fa3a8",
-"hills": [
-[
-0.2,
-0.5
-],
-[
-0.85,
-0.35
-]
-],
-"wave": 1,
-"rocks": true
-},
-"pid": "tainha",
-"fq": "Praia da Tainha Bombinhas"
-},
-{
-"id": "mirante",
-"nombre": "Mirante 360 y Museo Charles Darwin",
-"tipo": "Mirador",
-"tiempo": "15-20 min en auto",
+"id": "guarda",
+"pid": "guarda",
+"nombre": "Guarda do Embaú",
+"tipo": "Playa + río + trilha",
+"tiempo": "~1 h 30 en auto",
 "dif": "Fácil",
-"costo": "R$ 10 por persona",
-"desc": "El museo de ciencias naturales (entrada gratis) vende la pulsera para subir al mirador, con vista panorámica a toda la península.",
+"costo": "Gratis (peaje y estacionamiento)",
+"fq": "Guarda do Embaú",
+"desc": "Pueblito al sur de la isla donde un río verde desemboca en una playa de surf. Se cruza el río a pie y se sube a la Pedra do Urubu.",
 "tips": [
-"Pulsera R$ 10 por persona",
-"Ir a la mañana, con mejor luz",
-"Queda camino a Tainha"
+"Solo con auto",
+"Peaje de Palhoça R$ 5,70",
+"El río es ideal para flotar"
 ],
-"dias": "Mié 17",
 "scene": {
 "sky": "day",
-"sea": "#2a86ad",
+"sea": "#2b8fb3",
 "hills": [
 [
-0.5,
-0.5
+0.7,
+0.42
 ]
 ],
-"wave": 1,
-"tower": true
+"wave": 3
 },
-"pid": "mirante",
-"fq": "Bombinhas mirante"
-},
-{
-"id": "zimbros",
-"nombre": "Zimbros",
-"tipo": "Playa + travesía costera",
-"tiempo": "15 min en auto / 45 min en bici",
-"dif": "Fácil a media",
-"costo": "Gratis (bici ~R$ 60 c/u)",
-"desc": "Pueblo de pescadores del lado de la bahía, con barcos de colores y mar quieto. De ahí sale la travesía costera (de 1,4 a 17 km). A la noche, cena en Berro d'Água.",
-"tips": [
-"Ir en bici por Canto Grande (~10 km)",
-"Hacer solo un tramo corto de la travesía",
-"Vuelta nocturna en Uber"
-],
-"dias": "Mar 23",
-"scene": {
-"sky": "evening",
-"sea": "#2f7a9a",
-"hills": [
-[
-0.2,
-0.38
-],
-[
-0.75,
-0.28
-]
-],
-"wave": 0,
-"boats": true
-},
-"pid": "zimbros",
-"fq": "Zimbros Bombinhas"
+"dias_sin": "Opcional",
+"dias_auto": "Lun 15"
 },
 {
-"id": "portobelo",
-"nombre": "Ilha de Porto Belo",
-"tipo": "Excursión en lancha",
-"tiempo": "25-30 min en auto + lancha",
+"id": "naufragados",
+"pid": "naufragados",
+"nombre": "Naufragados y Ribeirão da Ilha",
+"tipo": "Trilha 45 min + pueblo",
+"tiempo": "~1 h 10 en auto",
 "dif": "Fácil",
-"costo": "Lancha + tasa ~R$ 90 p/p (confirmar)",
-"desc": "Una isla privada frente a Porto Belo con un sendero ecológico entre la mata atlántica, agua cristalina para snorkel y playa. Las lanchas salen del muelle de Porto Belo.",
+"costo": "Gratis (estacionamiento)",
+"fq": "Praia de Naufragados",
+"desc": "Naufragados está en la punta sur, con faro y cañones del siglo XVIII. A la vuelta, Ribeirão da Ilha: casas açorianas de colores y criaderos de ostras.",
 "tips": [
-"Confirmar precio de lancha y tasa",
-"Llevar picnic y kit de snorkel",
-"Volver a media tarde"
+"Solo con auto",
+"Volver de la playa antes de las 13 h",
+"Merienda frente al mar en Ribeirão"
 ],
-"dias": "Lun 22",
 "scene": {
 "sky": "day",
-"sea": "#1d9fb5",
-"hills": [],
-"islands": 1,
-"bigisland": true,
-"wave": 1,
-"boats": true
-},
-"pid": "ilha",
-"fq": "Ilha de Porto Belo"
-},
-{
-"id": "floripa",
-"nombre": "Florianópolis: Costa da Lagoa y Joaquina",
-"tipo": "Excursión del día",
-"tiempo": "Bus ~2 h 30 / auto ~1 h 45",
-"dif": "Media",
-"costo": "~R$ 286 los 2 (bus, barco, buses urbanos)",
-"desc": "Sendero de la Costa da Lagoa (~2 h) entre la laguna y el morro, vuelta en barco colectivo a Lagoa da Conceição, almuerzo por kilo y la tarde en las dunas y la playa de Joaquina.",
-"tips": [
-"Bus a las 6:30 a la Rodoviária Rita Maria",
-"Llevar efectivo para el barco",
-"Último bus de vuelta: confirmar horario"
-],
-"dias": "Vie 19",
-"scene": {
-"sky": "day",
-"sea": "#2384a8",
+"sea": "#2b8fb3",
 "hills": [
 [
-0.25,
+0.3,
 0.4
 ]
 ],
 "wave": 2,
-"dunes": true
+"lighthouse": true
 },
-"pid": "lagoa",
-"fq": "Lagoa da Conceição Florianópolis"
+"dias_sin": "Opcional",
+"dias_auto": "Mar 16"
+},
+{
+"id": "peri",
+"pid": "peri",
+"nombre": "Lagoa do Peri",
+"tipo": "Laguna de agua dulce",
+"tiempo": "~45 min en auto",
+"dif": "Fácil",
+"costo": "Gratis",
+"fq": "Lagoa do Peri",
+"desc": "Parque con una laguna grande de agua dulce y mansa, ideal para bañarse después de una trilha.",
+"tips": [
+"Solo con auto",
+"Queda de paso del Pântano do Sul"
+],
+"scene": {
+"sky": "day",
+"sea": "#3a7f9a",
+"hills": [
+[
+0.5,
+0.35
+]
+],
+"wave": 0
+},
+"dias_sin": "Opcional",
+"dias_auto": "Dom 14"
+},
+{
+"id": "campeche",
+"pid": "campeche",
+"nombre": "Ilha do Campeche (opcional)",
+"tipo": "Excursión en barco",
+"tiempo": "Barco desde la Barra (~1 h 30)",
+"dif": "Fácil",
+"costo": "R$ 350 p/p desde la Barra · R$ 200 desde Armação",
+"fq": "Ilha do Campeche",
+"desc": "El 'Caribe catarinense': agua turquesa y grabados rupestres. Cupo diario limitado y reserva obligatoria. Entra en el margen del plan sin auto.",
+"tips": [
+"Reservar con la asociación de barqueros de la Barra (ATBL)",
+"Se cierra con mal tiempo",
+"Llevar comida: no se vende nada"
+],
+"scene": {
+"sky": "day",
+"sea": "#1fa3b5",
+"hills": [],
+"islands": 1,
+"bigisland": true,
+"wave": 1
+},
+"dias_sin": "Opcional",
+"dias_auto": "Opcional"
 }
 ],
 "tiempos": [
 [
-"Praia do Mariscal",
+"Praia da Barra da Lagoa",
+"A pie",
+"2 min (90 m)"
+],
+[
+"Projeto TAMAR",
+"A pie",
+"2-5 min"
+],
+[
+"Praia do Moçambique",
 "A pie",
 "5-10 min"
 ],
 [
-"Atalaia y Quatro Ilhas",
-"A pie por la playa / auto",
-"30-40 min / 5 min"
+"Ponte Pênsil y canal",
+"A pie",
+"10 min"
 ],
 [
-"Canto Grande y Mar de Dentro",
-"Auto",
-"5-10 min"
+"Piscinas Naturais y Prainha",
+"A pie",
+"20 min"
 ],
 [
-"Morro do Macaco (fin de Canto Grande)",
-"Auto / a pie por la playa",
-"10 min / ~1 h"
+"Pedra da Boa Vista",
+"A pie (trilha)",
+"~1 h"
 ],
 [
-"Supermercados de Canto Grande",
-"Auto",
-"5-10 min"
+"Praia Mole y Galheta",
+"Bus / auto",
+"15 min / 10 min"
 ],
 [
-"Bombas y Café e Arte",
-"Auto",
-"~10 min"
+"Canto dos Araçás (inicio Costa da Lagoa)",
+"Uber / auto",
+"15 min / 15 min"
 ],
 [
-"Bombinhas centro, Sepultura, Lagoinha, Comper, Vila Rooftop",
-"Auto",
-"~15 min"
+"Centrinho da Lagoa e Imperatriz",
+"Bus / auto",
+"25 min / 20 min"
 ],
 [
-"Museo Charles Darwin, Tainha, Retiro dos Padres",
-"Auto",
-"15-20 min"
+"Joaquina y dunas",
+"Uber / auto",
+"20 min / 20 min"
 ],
 [
-"Zimbros y Berro d'Água",
-"Auto / bici",
-"~15 min / ~45 min"
+"Centro, Mercado Público y Ponte Hercílio Luz",
+"Bus / auto",
+"~1 h / 35 min"
 ],
 [
-"Porto Belo (lancha a la isla)",
-"Auto",
-"25-30 min"
-],
-[
-"Balneário Camboriú",
-"Auto",
+"Aeropuerto (FLN)",
+"Uber / auto",
 "~45 min"
 ],
 [
-"Aeropuerto de Navegantes",
+"Pântano do Sul (Lagoinha do Leste) y Lagoa do Peri",
+"Auto",
+"~50 min"
+],
+[
+"Ribeirão da Ilha",
 "Auto",
 "~1 h"
 ],
 [
-"Florianópolis (Lagoa da Conceição)",
-"Bus / auto",
-"~2 h 30 / ~1 h 45"
+"Caieira da Barra do Sul (Naufragados)",
+"Auto",
+"~1 h 10"
 ],
 [
-"Aeropuerto de Florianópolis",
+"Guarda do Embaú",
 "Auto",
-"~1 h 45"
+"~1 h 30"
 ]
 ],
 "rests": [
 {
-"id": "vila",
-"nombre": "Vila Rooftop",
-"para": "Desayuno y almuerzo ejecutivo",
-"dia": "Mié 24 (almuerzo)",
-"tiempo": "~15 min en auto",
-"mapa": "Vila Rooftop Rua Merluza 51 Bombinhas",
-"titulo": "1. Vila Rooftop (desayuno, Centro)",
+"id": "irmaos",
+"pid": "irmaos",
+"nombre": "2 Irmãos (Barra da Lagoa)",
+"para": "Sequência de camarão",
+"tiempo": "~5 min a pie",
+"mapa": "Restaurante 2 Irmãos Rua Amaro Coelho 157 Barra da Lagoa Florianópolis",
 "blocks": [
 {
 "t": "p",
-"x": "Rua Merluza, 51, Centro. Está arriba del Vila do Centro Apart Hotel, con vista al mar. Desayuno todos los días de 7:30 a 10 h, abierto al público aunque no estés alojado. Almuerzo de 12 a 15 h."
-},
-{
-"t": "p",
-"x": "Desayuno: es un buffet libre con panes de producción propia, huevos revueltos, hojaldres, tortas y café. El precio del buffet no está publicado en ningún lado: hay que preguntarlo al llegar o por WhatsApp (+55 47 99131-1886)."
+"x": "R. Amaro Coelho, 157, Barra da Lagoa. Gasto típico de R$ 60 a 100 por persona según reseñas de octubre de 2026. Es la cena de despedida del viernes 19 en las dos versiones del plan."
 },
 {
 "t": "h",
-"x": "Carta de almuerzo y cena (precios de su pedido online):"
+"x": "Qué pedir:"
 },
 {
 "t": "table",
 "cols": "Precio",
 "rows": [
 [
-"Executivo (menú del día)",
-"R$ 45",
-"Una proteína, arroz, porotos, ensalada, papas fritas, farofa (harina de mandioca tostada) y huevo"
+"Sequência de camarão (para 2)",
+"~R$ 180-230",
+"Camarón frito, al ajillo y empanado, bobó o casquinha, pescado frito, arroz, pirão y papas. Preguntar antes cuánto camarón trae."
 ],
 [
-"Executivo de Tainha Crocante",
-"R$ 55",
-"De entrada, tainha apenas ahumada con vinagreta sobre masa de pizza. De principal, tainha frita rebozada en harina de mandioca con ensalada, arroz, porotos, farofa y mandioca frita. Es la forma de probar la tainha que recomienda el reel"
+"Pescado del día a la plancha",
+"~R$ 70-100",
+"Con arroz, ensalada y pirão. La opción más barata para 2."
 ],
 [
-"Executivo Parmegiana",
-"R$ 55",
-"Milanesa a la parmesana (de carne o pollo), arroz, farofa y papas fritas"
-],
-[
-"Strogonoff de alcatra",
-"R$ 55",
-"Strogonoff de cuadril con crocante de batata, con arroz"
-],
-[
-"Camarão com Gnocchi ao Alfredo",
-"R$ 55",
-"Ñoquis con camarones en salsa blanca de crema y queso"
-],
-[
-"Dueto de Raviólis",
-"R$ 74",
-"Ravioles de cuatro quesos y de calabaza en salsa Alfredo con camarones a la plancha, más postre (bomba de chocolate blanco y maracuyá)"
-],
-[
-"Mignon Defumado",
-"R$ 69,90",
-"Lomo ahumado con puré de mandioquinha (una raíz parecida a la papa, más dulce) y salsa de champiñones"
-],
-[
-"Filé de Frango com pesto de tomilho",
-"R$ 62,90",
-"Pechuga de pollo con puré de mandioquinha y pesto de tomillo"
-],
-[
-"Risoto de Camarão com Burrata",
-"R$ 99",
-"Risotto de camarones con burrata encima"
-],
-[
-"Risoto de Salmão com Alho Poró",
-"R$ 76",
-"Risotto de salmón y puerro"
-],
-[
-"Camarão Soltinho (450 g)",
-"R$ 112",
-"Camarones apenas rebozados y fritos, para picar. Media porción (200 g): R$ 62"
-],
-[
-"Isca de Filé Mignon",
-"R$ 95",
-"Tiritas de lomo salteadas con pan y farofa"
-],
-[
-"Hamburguer Rooftop",
-"R$ 52",
-"Pan brioche, hamburguesa, mozzarella, lechuga, tomate y panceta, con papas"
-],
-[
-"Cerveza long neck (Heineken, Corona, Stella)",
-"R$ 16",
-""
+"Jugos naturales",
+"~R$ 12-18",
+"Maracujá, abacaxi con menta, limonada suíça."
 ]
 ]
-}
-],
-"pid": "vila"
 },
 {
-"id": "mestre",
-"nombre": "Mestre das Águas",
-"para": "Almuerzo frente al mar",
-"dia": "Lun 15 (almuerzo)",
-"tiempo": "~15 min en auto",
-"mapa": "Mestre das Águas Bombinhas",
-"titulo": "2. Mestre das Águas (almuerzo, frente al mar en el Centro)",
+"t": "p",
+"x": "Opiniones divididas sobre la calidad: si prefieren ir a lo seguro, O Timoneiro (R. Laurindo José de Souza 205, R$ 80-120 por persona) o Rancho de Canoa (n.º 188, R$ 100-140) están en la misma zona del canal."
+}
+],
+"dia_sin": "Vie 19 (19:30)",
+"dia_auto": "Vie 19 (19:30)"
+},
+{
+"id": "costa",
+"pid": "costalagoa",
+"nombre": "Restaurantes de la Costa da Lagoa",
+"para": "Almuerzo después de la trilha",
+"tiempo": "Al final de la trilha",
+"mapa": "Costa da Lagoa Florianópolis restaurante",
 "blocks": [
 {
 "t": "p",
-"x": "Playa de Bombinhas, con los pies en la arena. Era el rancho de pesca de la familia y hoy es restaurante con música en vivo a la noche. Esta es su carta 2026 oficial, la que publican en Instagram."
-},
-{
-"t": "p",
-"x": "Antes de las 18 h, las sillas y sombrillas de playa se cobran aparte. Los días que hay show cobran cubierto artístico por persona."
+"x": "Restaurantes sobre el agua entre los puntos 15 y 23 de la Costa, con muelle propio. No hay calles: se llega caminando o en barco."
 },
 {
 "t": "h",
-"x": "Petiscos (para picar, en porciones de 400 g o 600 g):"
+"x": "Qué pedir:"
 },
 {
 "t": "table",
-"cols": "400 g / 600 g",
+"cols": "Precio",
 "rows": [
 [
-"Camarão apimentado",
-"R$ 150 / 190",
-"Camarones enteros pelados con cabeza, un poco picantes"
+"Pescado frito o a la plancha para 2",
+"~R$ 120-170",
+"Tainha, anchova o linguado con arroz, ensalada, farofa y pirão."
 ],
 [
-"Camarão salteado",
-"R$ 150 / 190",
-"Camarones salteados con cebolla, aceite de sésamo y condimentos"
+"Porción de camarón",
+"~R$ 80-120",
+"Para picar entre 2 si no quieren plato completo."
 ],
 [
-"Camarão alho e óleo",
-"R$ 140 / 190",
-"Camarones fritos en ajo y aceite"
-],
-[
-"Camarão gratinado",
-"R$ 160 / 200",
-"Camarones gratinados con palmito, gorgonzola y catupiry (un queso crema brasileño)"
-],
-[
-"Camarão soltinho",
-"R$ 140 / 190",
-"Camarones apenas rebozados y fritos"
-],
-[
-"Lula à dorê / salteada / alho e óleo",
-"aprox. R$ 85 a 115",
-"Calamares rebozados y fritos, o salteados con miel, mostaza y salsa de soja, o al ajillo"
-],
-[
-"Peixe isca / frito ao jeito nativo",
-"aprox. R$ 55 a 90",
-"Bastoncitos de pescado rebozados, o pescado frito en postas con espinas \"al estilo nativo\""
-],
-[
-"Polvo gaules / alho e óleo / vinagrete",
-"R$ 190 / 220",
-"Pulpo salteado con morrón, al ajillo, o frío con cebolla, tomate y morrón"
-],
-[
-"Frutos do Mar do Chefe",
-"R$ 150 / 190",
-"Calamar, camarón y pulpo salteados con cebolla y sésamo"
-],
-[
-"Petisco do Mestre",
-"R$ 110 / 140",
-"Camarón, pescado y calamar rebozados y fritos"
-],
-[
-"Farofa de lula",
-"R$ 100 / 120",
-"La nueva especialidad: calamar con farofa, vinagreta y hojas verdes"
-],
-[
-"Bolinho de camarão (2 u.)",
-"R$ 35",
-"Croquetas de camarón"
-],
-[
-"Mandioca o papas fritas con queso (300 g)",
-"R$ 25",
+"Agua de coco o jugo",
+"~R$ 10-15",
 ""
 ]
 ]
 },
 {
 "t": "p",
-"x": "Ceviches (250 g): tradicional de salmón con limón, cebolla morada y cilantro (R$ 110). Tropical, con pescado blanco, camarón, salsa de coco y mango (R$ 100). Tiradito de salmón marinado en crema de limón, ajo y jengibre (R$ 80)."
-},
-{
-"t": "h",
-"x": "Platos principales (1 persona / 2 personas, con arroz y papas salteadas):"
-},
-{
-"t": "table",
-"cols": "Precio",
-"rows": [
-[
-"Moqueca Nativa",
-"R$ 150 / 220",
-"Guiso de pulpo, camarón y pescado en leche de coco y aceite de dendê (aceite de palma, le da color naranja y sabor bahiano)"
-],
-[
-"Polvo da Nana",
-"R$ 200 / 270",
-"El plato de la madre de la familia: pulpo con tomate, calabaza y condimentos"
-],
-[
-"Filé de peixe ao chutney de mangas e pistaches",
-"R$ 135 / 200",
-"Filet de pescado local con chutney de mango (salsa agridulce) y pistachos"
-],
-[
-"Filé de peixe ao pesto de amendoim",
-"R$ 135 / 200",
-"Pescado con pesto de maní y salsa agridulce picante de ananá"
-],
-[
-"Peixe assado com bananas e amendoim",
-"R$ 180",
-"Pescado al horno con banana y maní"
-],
-[
-"Salmão do Mestre",
-"R$ 150 / 225",
-"Salmón con bechamel, tomate a la plancha y pistachos"
-],
-[
-"Salmão Teriyaki",
-"R$ 150 / 225",
-"Salmón con salsa teriyaki (soja dulce), flambeado al coñac"
-],
-[
-"Camarão ao leite de côco e castanhas",
-"R$ 150 / 260",
-"Camarones en leche de coco con castañas"
-],
-[
-"Camarão grelhado com abacaxi ao mel e Cointreau",
-"R$ 150 / 260",
-"Camarones a la plancha con ananá a la miel y licor de naranja"
-],
-[
-"Risoto de camarão",
-"R$ 150 / 260",
-"Risotto de camarón con camarones a la plancha"
-],
-[
-"Lagosta grelhada",
-"R$ 250 / 400",
-"Langosta a la plancha con salsa de mostaza y alcaparras"
-],
-[
-"Pad thai / Chop suey",
-"R$ 70 a 130",
-"Fideos tailandeses o verduras salteadas al wok (vegetarianos)"
-]
-]
-},
-{
-"t": "p",
-"x": "Otros: pizzas a la piedra para 2 personas de R$ 100 a 120 (para 4: R$ 120 a 140). La \"La Pampa\" lleva costilla, chimichurri y provolone. Sándwiches en pan árabe recién hecho de R$ 35 a 70 (el choripán, R$ 50). Postres de R$ 30 a 40 (petit gâteau, banana flambeada, banoffee). Bowl de açaí con frutas y granola: R$ 45. Caipirinha: R$ 30. Cerveza Heineken long neck: R$ 16. Chopp artesanal Blauer Berg (400 ml): R$ 25."
+"x": "Para volver: barco colectivo de la Cooperbarco a la Lagoa, R$ 4,25 por persona (Pix, débito o efectivo)."
 }
 ],
-"pid": "mestre"
+"dia_sin": "Dom 14 (11:30)",
+"dia_auto": "Jue 18 (11:30)"
 },
 {
-"id": "cafe",
-"nombre": "Café e Arte",
-"para": "Merienda",
-"dia": "Mar 16 (merienda)",
-"tiempo": "~10 min en auto",
-"mapa": "Café e Arte Rua Siriri 530 Bombinhas",
-"titulo": "3. Café e Arte (merienda, Bombas)",
+"id": "arante",
+"pid": "arante",
+"nombre": "Bar do Arante (Pântano do Sul)",
+"para": "Almuerzo después de la Lagoinha do Leste",
+"tiempo": "~50 min en auto",
+"mapa": "Bar do Arante Pântano do Sul Florianópolis",
 "blocks": [
 {
 "t": "p",
-"x": "Rua Siriri, 530, Praia de Bombas. Abre de lunes a sábado de 10 a 19 h. Es una cafetería chica con artesanías, la preferida del que habla en el reel: \"tiene producción propia, es muy rica y está bastante escondida\"."
+"x": "R. Abelardo Otacílio Gomes, 254, Pântano do Sul. Un clásico de la isla desde los años 60, con miles de papelitos de los visitantes pegados en las paredes. Gasto típico R$ 80 a 140 por persona; puede haber espera larga los domingos. Solo en el plan con auto (domingo 14)."
 },
 {
-"t": "p",
-"x": "No tiene carta publicada en internet. Lo que se ve en su Instagram (@cafeeartebombinhas) son cafés de especialidad, capuchinos, tortas caseras, tartas saladas y masas. Si querés los precios antes de ir, podés pedírselos por WhatsApp (+55 47 99917-1776). Por lo que suele costar una cafetería así en la zona, calculá entre R$ 30 y 60 por persona para café y torta, pero es una estimación mía."
+"t": "h",
+"x": "Qué pedir:"
+},
+{
+"t": "table",
+"cols": "Precio",
+"rows": [
+[
+"Pescado frito con guarniciones (para 2)",
+"~R$ 150-200",
+"Con arroz, porotos, ensalada, pirão y farofa."
+],
+[
+"Sequência de camarão",
+"~R$ 250+",
+"La versión completa, para quien tenga hambre después de la trilha."
+],
+[
+"Postre de la casa",
+"~R$ 20",
+""
+]
+]
 }
 ],
-"pid": "cafe"
+"dia_sin": "Opcional",
+"dia_auto": "Dom 14 (14:15)"
 },
 {
-"id": "tatuira",
-"nombre": "Tatuíra Petisqueira",
-"para": "Atardecer y cena",
-"dia": "Jue 18 (cena)",
-"tiempo": "5-10 min en auto",
-"mapa": "Tatuíra Petisqueira Bombinhas",
-"titulo": "4. Tatuíra Petisqueira (atardecer, Canto Grande)",
+"id": "mercado",
+"pid": "mercado",
+"nombre": "Mercado Público (Centro)",
+"para": "Pastel de camarón al mediodía",
+"tiempo": "~1 h en bus / 35 min en auto",
+"mapa": "Mercado Público Municipal Florianópolis",
 "blocks": [
 {
 "t": "p",
-"x": "Av. Prof. João José da Cruz, 1700, Canto Grande. Abre de jueves a sábado de 11:30 a 22 h, y los domingos hasta las 20 h. De lunes a miércoles está cerrado. La gracia es el atardecer sobre el mar. Su carta online es oficial y está actualizada."
-},
-{
-"t": "p",
-"x": "Los platos principales son para 2 personas. Si se puede hacer media porción, cobran el 60% del precio."
+"x": "El mercado de 1899 en el centro histórico, con boxes de comida y pescaderías. El Box 32 es el más famoso (pastel de camarón y ostras) y es caro; los otros boxes tienen pastéis más baratos."
 },
 {
 "t": "h",
-"x": "Para picar:"
+"x": "Qué pedir:"
 },
 {
 "t": "table",
 "cols": "Precio",
 "rows": [
 [
-"Camarão à Tatuíra",
-"R$ 264",
-"Langostinos grandes pelados, salteados en aceite de oliva, ajo y ají dedo de moça (un ají rojo suave)"
+"Pastel de camarón",
+"~R$ 15-25",
+"Frito, grande, con mucho camarón."
 ],
 [
-"Camarão à Paulista",
-"R$ 125",
-"Camarones con cáscara salteados con aceite de oliva, ajo y jengibre. Es la opción más barata de camarón"
-],
-[
-"Camarão empanado",
-"R$ 162",
-"Camarones rebozados con coco rallado y panko, con mermelada casera y crema ácida"
-],
-[
-"Polvo à Feira",
-"R$ 172",
-"Pulpo a la gallega: en rodajas con aceite de oliva, sal Maldon y pimentón picante"
-],
-[
-"Lula do Loy",
-"R$ 142",
-"Calamares salteados con cebolla, ajo y albahaca"
-],
-[
-"Ostras frescas / ao bafo / gratinadas (6 u.)",
-"R$ 48 / 52 / 66",
-"Crudas, al vapor con manteca de hierbas, o gratinadas con salsa de queso y parmesano"
-],
-[
-"Mariscos com fritas",
-"R$ 78",
-"Mejillones a la belga, con manteca y vino blanco, acompañados de papas fritas"
-],
-[
-"Casquinha de siri",
-"R$ 20 c/u",
-"Pasta de cangrejo condimentada, servida y frita en su caparazón"
-],
-[
-"Bolinho de bacalhau (8 u.)",
-"R$ 86",
-"Buñuelos portugueses de papa y bacalao"
-]
-]
-},
-{
-"t": "h",
-"x": "Platos principales (para 2):"
-},
-{
-"t": "table",
-"cols": "Precio",
-"rows": [
-[
-"Caldeirada de frutos do mar",
-"R$ 344",
-"Guiso en olla de hierro con pescado, calamar, pulpo y camarón, en leche de coco y dendê. Viene con arroz y pirão (una crema espesa de harina de mandioca con caldo de pescado)"
-],
-[
-"Caçarola de camarões",
-"R$ 285",
-"Capas de tomate, cebolla, camarón y calabaza con pimentón y queso cremoso, con arroz"
-],
-[
-"Garoupalhau",
-"R$ 264",
-"Mero preparado como bacalao a la portuguesa, con papas, cebolla y aceitunas"
-],
-[
-"Camarão à moda da casa",
-"R$ 278",
-"Camarones a la plancha con manteca de hierbas, arroz, papas salteadas y verduras"
-],
-[
-"Camarões à Cacimba",
-"R$ 288",
-"Camarones a la plancha sobre arroz con charqui (carne seca), con crema de parmesano"
-],
-[
-"Peixe do dia grelhado",
-"R$ 210",
-"Pescado del día a la plancha con manteca de alcaparras, papas, verduras y arroz"
-],
-[
-"Peixe à milanesa",
-"R$ 158",
-"Filet de pescado empanado con arroz, papas fritas y verduras. Es el principal más barato"
-],
-[
-"Frutos da Costa",
-"R$ 322",
-"Pulpo, calamar y camarón flambeados al Cointreau, con arroz cremoso de coco"
-],
-[
-"Massa Frutos do Mar",
-"R$ 302",
-"Pasta artesanal con calamar, pulpo y camarón"
-],
-[
-"Massa Oliver",
-"R$ 264",
-"Bife de chorizo Angus de 500 g con salsa de gorgonzola al malbec y pasta con rúcula (homenaje a un resto de Cachi, Salta)"
-],
-[
-"Mignon ao molho Dijon",
-"R$ 254",
-"Medallones de lomo con panceta y salsa de mostaza Dijon"
-]
-]
-},
-{
-"t": "p",
-"x": "Postres: fondant de chocolate con helado (R$ 44), copa banoffee (R$ 38), helado con brigadeiro y maní de Bombinhas (R$ 38). Bebidas: caipirinha desde R$ 26, mojito R$ 38, jugo natural R$ 17, gaseosa R$ 10."
-}
-],
-"pid": "tatuira"
-},
-{
-"id": "berro",
-"nombre": "Berro d'Água",
-"para": "Cena con música en vivo",
-"dia": "Mar 23 (cena)",
-"tiempo": "~15 min en auto",
-"mapa": "Berro d'Água Zimbros Bombinhas",
-"titulo": "5. Berro d'Água (cena con música en vivo, Zimbros)",
-"blocks": [
-{
-"t": "p",
-"x": "R. Rio Juquiá, 578, Zimbros. Abre todos los días de 10 a 23:30 h. Es el #1 en mariscos de Bombinhas en Restaurant Guru, y en TripAdvisor tiene 4,6 con más de 2.200 opiniones. Un comentario de TripAdvisor calcula unos R$ 150 por persona con una botella de vino."
-},
-{
-"t": "p",
-"x": "Ojo: esta carta es el \"Menú de Verano\" que subió el propio restaurante hace más o menos un año. Su carta online de ahora está vacía, así que los precios de esta temporada pueden ser algo más altos. Los platos principales son para 2."
-},
-{
-"t": "h",
-"x": "Entradas y pasteles:"
-},
-{
-"t": "table",
-"cols": "Precio",
-"rows": [
-[
-"Casquinha de siri",
-"R$ 29,60 c/u",
-"Pasta de cangrejo en su caparazón"
-],
-[
-"Bolinho de bacalhau (6 u.)",
-"R$ 82,90",
-"Buñuelos de bacalao y papa con mermelada picante de manzana"
-],
-[
-"Camarão crocante (6 u.)",
-"R$ 149,90",
-"Camarones rosados empanados en panko con mermelada picante de manzana"
-],
-[
-"Camarão ao alho e óleo",
-"R$ 136,80",
-"Camarones pelados al ajillo"
-],
-[
-"Lula à dorê / na manteiga de ervas",
-"R$ 114,90",
-"Calamares rebozados, o en manteca de hierbas"
-],
-[
-"Tentáculos de polvo ao alho e óleo",
-"R$ 139,90",
-"Pulpo salteado con láminas de ajo en aceite de oliva"
-],
-[
-"Ostras (naturales, gratinadas, al vapor, al roquefort)",
-"R$ 74,90 a 88,90",
+"Bolinho de bacalhau o de siri",
+"~R$ 8-12 c/u",
 ""
 ],
 [
-"Polvo no pão de brioche (4 u.)",
-"R$ 69,90",
-"Mini sándwiches de pulpo con tomate y cebolla confitados, alioli de pimentón ahumado y rúcula"
-],
-[
-"Dadinhos de tapioca",
-"R$ 54,80",
-"Cubitos fritos de tapioca y queso coalho (un queso firme del nordeste) con mermelada picante"
-],
-[
-"Pastel de camarão / polvo / siri",
-"R$ 34,90 a 42,90",
-"Empanadas fritas grandes rellenas de camarón, pulpo o cangrejo"
+"Caldo de cana o jugo",
+"~R$ 10-15",
+"Jugo de caña de azúcar, recién exprimido."
 ]
 ]
+}
+],
+"dia_sin": "Mié 17 (11:30)",
+"dia_auto": "Mié 17 (11:45)"
+},
+{
+"id": "umarosa",
+"pid": "lagoa",
+"nombre": "Uma Rosa (Lagoa da Conceição)",
+"para": "Almuerzo liviano por kilo",
+"tiempo": "~25 min en bus",
+"mapa": "Uma Rosa Avenida Afonso Delambert Neto 315 Lagoa da Conceição",
+"blocks": [
+{
+"t": "p",
+"x": "Av. Afonso Delambert Neto, 315, Centrinho da Lagoa. Buffet por kilo al mediodía (12 a 15 h) con ensaladas orgánicas, opciones vegetarianas, pastas y jugos. Es el almuerzo del martes 16 en el plan sin auto."
 },
 {
 "t": "h",
-"x": "Platos principales (para 2):"
+"x": "Qué pedir:"
 },
 {
 "t": "table",
 "cols": "Precio",
 "rows": [
 [
-"Camarão à Bombinhas",
-"R$ 284,60",
-"Camarones grandes enteros (con cabeza y cola) salteados en manteca, con arroz a la griega (con verduritas) y papas al horno aplastadas"
+"Plato por kilo",
+"~R$ 45-60 p/p",
+"Se sirven y se pesa el plato. Precio del kilo a confirmar en el lugar."
 ],
 [
-"Camarão à Zimbros",
-"R$ 279,80",
-"Camarones en bechamel con curry y leche de coco, con arroz y papas salteadas"
-],
-[
-"Camarão Catupiry",
-"R$ 269,80",
-"Camarones en salsa rosada con catupiry, gratinados, con arroz y papas fritas"
-],
-[
-"Camarão à Champagne",
-"R$ 278,70",
-"Camarones en bechamel con champagne y azúcar caramelizada"
-],
-[
-"Moqueca de camarão",
-"R$ 319,90",
-"Camarones en leche de coco, dendê, cebolla, tomate y morrón, con arroz y farofa de dendê"
-],
-[
-"Moqueca mista / do Chef",
-"R$ 309,80 / 289,80",
-"Lo mismo, pero con congrio (un pescado blanco) y camarón"
-],
-[
-"Paella de frutos do mar",
-"R$ 367,90",
-"Arroz con azafrán, pulpo, calamar, camarón, mejillón y pescado"
-],
-[
-"Caldeirada de frutos do mar",
-"R$ 298,90",
-"Guiso de calamar, pulpo, camarón, pescado y mejillón"
-],
-[
-"Polvo do Chef",
-"R$ 349,60",
-"Pulpo salteado en chimichurri con verduras y arroz"
-],
-[
-"Linguado à Belle Meunière",
-"R$ 258,90",
-"Lenguado a la plancha con salsa de alcaparras, champiñones, aceitunas y camarones en manteca"
-],
-[
-"Congrio à Berro d'Água",
-"R$ 263,90",
-"El plato de la casa: congrio con salsa de azafrán, palmito, bechamel y panceta, banana grillada, arroz con castañas y papas"
-],
-[
-"Anchova grelhada",
-"R$ 154,80",
-"Anchoa (pescado azul local) a la plancha con arroz, papas y pirão de camarón. Es el principal más barato"
-],
-[
-"Risotos (camarón, salmón, lomo, vegano)",
-"R$ 119,80 a 129,80",
-"Porción individual"
-],
-[
-"Espaguete di Mare",
-"R$ 139,80",
-"Fideos con camarones en manteca, tomate cherry y salsa de ostras"
+"Jugo natural",
+"~R$ 12-15",
+""
 ]
 ]
 },
 {
 "t": "p",
-"x": "Postres: petit gâteau R$ 34,90, banana flambeada R$ 38,80, creme de papaia com cassis R$ 34,90 (crema de papaya batida con helado y licor de grosella, un clásico brasileño). Bebidas: caipirinha R$ 27,90, chopp 300 ml R$ 18,50, Heineken long neck R$ 18,90, Aperol Spritz R$ 42,90."
+"x": "En la misma calle hay heladerías (Gelateria do Max) y açaí para el postre."
 }
 ],
-"pid": "berro"
+"dia_sin": "Dom 14 (14:00) · Mar 16 (13:15)",
+"dia_auto": "Jue 18 (14:00)"
 }
 ],
 "glosario": [
 [
-"Moqueca",
-"guiso de pescado y/o mariscos en leche de coco y aceite de dendê."
+"Sequência de camarão",
+"menú de camarón en varias preparaciones, para compartir."
 ],
 [
 "Pirão",
-"crema espesa de harina de mandioca cocida en caldo de pescado o camarón. Se come con el plato."
+"crema espesa de harina de mandioca con caldo de pescado."
 ],
 [
 "Farofa",
-"harina de mandioca tostada con manteca y condimentos, para espolvorear."
+"harina de mandioca tostada con manteca."
 ],
 [
-"Catupiry",
-"queso crema muy cremoso, típico de Brasil."
+"Moqueca",
+"guiso de pescado en leche de coco."
 ],
 [
-"À dorê / à milanesa",
-"rebozado y frito."
-],
-[
-"Alho e óleo",
-"al ajillo."
+"Por quilo",
+"buffet que se paga por peso del plato."
 ],
 [
 "Tainha",
-"lisa, el pescado típico de Santa Catarina. La temporada de pesca es en invierno (mayo a julio)."
+"lisa, el pescado típico de Santa Catarina."
+],
+[
+"Taxa de serviço",
+"10% de servicio que se suma a la cuenta (es opcional)."
 ]
 ],
 "notas_rest": [
-"Los 5 lugares del reel de @veraoembombinhas, con la carta de cada uno, los precios en reales (R$) y qué lleva cada plato. Están en el orden del recorrido que proponen: desayuno, almuerzo, merienda, atardecer y cena.",
-"Para tener en cuenta en todos: casi todos cobran 10% de servicio aparte (en Mestre das Águas podés pedir que no te lo cobren si avisás al principio). Las porciones de mariscos suelen ser para compartir entre 2."
+"Lugares elegidos para el plan, cerca de cada actividad.",
+"No encontré cartas online actualizadas de estos lugares: los precios por plato son estimados a partir del gasto típico por persona en reseñas de octubre de 2026. Confirmen en la carta. Casi todos suman 10% de servicio."
 ],
 "fuentes": [
 [
-"Guia Telefone: supermercados de Bombinhas",
-"https://www.guiatelefone.com/empresas/bombinhas-sc/mercados-e-supermercados/supermercados"
+"NSC Total: barco a la Costa da Lagoa, precios 2026",
+"https://www.nsctotal.com.br/cotidiano/como-e-e-quanto-custa-o-transporte-de-barco-para-a-costa-da-lagoa-em-florianopolis"
 ],
 [
-"SuperVarejo: Comper abre en el centro de Bombinhas (dic. 2025)",
-"https://supervarejo.com.br/varejo/supermercados-comper-inaugura-quarta-loja-em-bombinhas-sc"
+"NSC Total: cuánto cuesta ir a la Ilha do Campeche (dic. 2025)",
+"https://www.nsctotal.com.br/noticias/ilha-do-campeche-quanto-custa-visitar-o-destino-conhecido-como-o-caribe-catarinense"
 ],
 [
-"DIEESE: canasta básica octubre 2026 (Florianópolis R$ 927,82)",
-"https://www.dieese.org.br/analisecestabasica/2026/202610cestabasica.pdf"
+"NSC Total: peajes en SC (Palhoça R$ 5,70)",
+"https://www.nsctotal.com.br/noticias/pedagios-nas-rodovias-de-sc-onde-ficam-quanto-custam-e-como-pagar"
 ],
 [
-"Uber: Bombinhas - Florianópolis (promedio R$ 149-158)",
-"https://www.uber.com/global/en/r/routes/bombinhas-sc-br-to-florianopolis-sc-br"
+"NSC Total: Imperatriz abre en la Lagoa",
+"https://www.nsctotal.com.br/?p=7339065"
 ],
 [
-"CheckMyBus: buses Bombinhas - Florianópolis",
-"https://www.checkmybus.com/bombinhas-sc/florianopolis"
+"Diário do Transporte: bus de Floripa R$ 7,70 con Pix (2026)",
+"https://diariodotransporte.com.br/2026/03/30/florianopolis-sc-adota-pagamento-por-pix-diretamente-na-catraca-dos-onibus/"
 ],
 [
-"Viagens e Caminhos: playas y trilhas de Bombinhas",
-"https://www.viagensecaminhos.com/bombinhas-sc/"
+"Brasil 61: nafta en Florianópolis R$ 6,78 (ANP, ene. 2026)",
+"https://brasil61.com/n/preco-da-gasolina-e-diesel-em-florianopolis-sc-veja-os-valores-medios-bras2615685"
 ],
 [
-"Viagens e Caminhos: Morro do Macaco",
-"https://www.viagensecaminhos.com/trilha-do-morro-do-macaco-bombinhas/"
+"Kayak: Movida aeropuerto de Florianópolis (desde R$ 108-115 por día)",
+"https://www.kayak.com.br/MOVIDA--Aluguel-de-carros-Florianopolis.FLN.AMOVIDA.cla.ksp"
 ],
 [
-"Melhores Destinos: Morro do Macaco",
-"https://guia.melhoresdestinos.com.br/morro-do-macaco-bombinhas.html"
+"ExploraAí: sequência de camarão en Florianópolis (oct. 2026)",
+"https://www.exploraai.com.br/blog/posts/sequencia-de-camarao-em-florianopolis/"
 ],
 [
-"Civitatis: snorkel en Sepultura (desde US$ 39)",
-"https://www.civitatis.com/br/bombinhas/snorkel-praia-sepultura/"
+"Quanto Custa Viajar: Piscinas Naturais da Barra da Lagoa",
+"https://quantocustaviajar.com/blog/piscinas-naturais-da-barra-da-lagoa-florianopolis-sc"
 ],
 [
-"Dónde comer en Bombinhas (documento del proyecto)",
-"https://claude.ai/artifact/WUNUAFn5cFVQDnm3eEq19X"
+"Quero Viajar Mais: trilhas de Florianópolis",
+"https://www.queroviajarmais.com/trilhas-em-florianopolis/"
+],
+[
+"Pousada Crisana: dicas de Barra da Lagoa por un vecino",
+"https://pousadacrisana.com.br/praia-da-barra-da-lagoa/"
+],
+[
+"CEP 88061-160: Rua Prof. Ademir Francisco, Barra da Lagoa",
+"https://www.cepmais.com.br/sc/florianopolis/barra-da-lagoa/rua-professor-ademir-francisco/88061160"
+],
+[
+"Agora Litoral: dólar cierra arriba de R$ 5,70 (6 dic. 2026)",
+"https://agoralitoral.com.br/2026/12/06/dolar-fecha-acima-de-r-570-e-sobe-35-na-semana"
 ]
 ]
 };

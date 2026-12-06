@@ -1,5 +1,5 @@
 // Guarda la app para usarla sin señal en la playa. Las fotos, mapas y cotizaciones se guardan a medida que se ven.
-const V = 'bomb-v2';
+const V = 'flori-v1';
 const CORE = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/data.js', 'js/content.js', 'manifest.webmanifest', 'img/icon.svg', 'img/icon-192.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });

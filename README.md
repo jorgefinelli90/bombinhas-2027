@@ -1,14 +1,13 @@
-# Bombinhas 2027
+# Floripa 2027
 
-Webapp del viaje a Bombinhas (SC, Brasil), del 13 al 27 de febrero de 2027.
+Webapp del viaje a Florianópolis (SC, Brasil), del viernes 12 al sábado 20 de febrero de 2027. Base: chalé en Barra da Lagoa.
 
+- **Dos versiones del plan**: sin auto (bus, barco y Uber) y con auto de Movida del 12 al 17. Se cambia desde Inicio o Ajustes.
 - **Calendario** con vistas Día, Semana, Lista y Mes. Se pueden pasar actividades de un día a otro.
 - **Mapa** con el recorrido de cada día desde la casa, zonas para caminar y zonas de precaución.
 - **Playas y lugares** con fotos de Wikimedia Commons, tips y tiempos de viaje.
-- **Restaurantes** con las cartas y precios.
-- **Súper**: dónde comprar y lista de compras.
-- **Plan B**: lluvia, cansancio, calor, mar picado y recetas típicas.
-- **Gastos**, **Conversor** de reales, pesos y dólares, y **Ajustes**.
+- **Restaurantes**, **Súper** (dónde comprar y lista), **Plan B** (lluvia, cansancio, calor, viento, si sobra plata) y recetas.
+- **Gastos** con presupuesto de US$ 750, **Conversor** de reales, pesos y dólares, y **Ajustes**.
 
 Es un sitio estático (HTML, CSS y JS, sin build). Los datos que se cargan se guardan en el navegador de cada teléfono; desde Ajustes se pueden compartir con un link.
 

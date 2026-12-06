@@ -1,93 +1,578 @@
-// Contenido escrito a mano: lugares para el mapa, zonas, plan B y recetas.
-// Las coordenadas "aprox" son de respaldo; la app las mejora sola buscando cada lugar en OpenStreetMap
-// la primera vez que se abre el mapa (y las guarda en el teléfono).
+// Contenido: lugares para el mapa, zonas, plan B y recetas.
+// Las coordenadas "aprox" son de respaldo; la app las mejora buscando cada lugar en OpenStreetMap la primera vez.
 window.PLACES = {
-  casa:      { n: "Casa (R. Moldavina 111)", q: "Rua Moldavina, Bombinhas", aprox: [-27.1905, -48.5030], tipo: "casa" },
-  mariscal:  { n: "Praia do Mariscal", q: "Praia do Mariscal, Bombinhas", aprox: [-27.1860, -48.4990], tipo: "playa" },
-  quatro:    { n: "Praia de Quatro Ilhas", q: "Praia de Quatro Ilhas, Bombinhas", aprox: [-27.1620, -48.4880], tipo: "playa" },
-  atalaia:   { n: "Praia de Atalaia", q: "Praia da Atalaia, Bombinhas", aprox: [-27.1700, -48.4920], tipo: "playa" },
-  canto:     { n: "Canto Grande (Mar de Dentro)", q: "Canto Grande, Bombinhas", aprox: [-27.2050, -48.5150], tipo: "playa" },
-  macaco:    { n: "Morro do Macaco", q: "Morro do Macaco, Bombinhas", aprox: [-27.2150, -48.4990], tipo: "trilha" },
-  sepultura: { n: "Praia da Sepultura", q: "Praia da Sepultura, Bombinhas", aprox: [-27.1370, -48.4870], tipo: "playa" },
-  lagoinha:  { n: "Praia da Lagoinha", q: "Praia da Lagoinha, Bombinhas", aprox: [-27.1320, -48.4920], tipo: "playa" },
-  bombinhas: { n: "Praia de Bombinhas (centro)", q: "Praia de Bombinhas, Bombinhas", aprox: [-27.1370, -48.5100], tipo: "playa" },
-  mestre:    { n: "Mestre das Águas", q: "Praia de Bombinhas, Bombinhas", aprox: [-27.1375, -48.5080], tipo: "comida" },
-  bombas:    { n: "Praia de Bombas", q: "Praia de Bombas, Bombinhas", aprox: [-27.1400, -48.5250], tipo: "playa" },
-  cafe:      { n: "Café e Arte", q: "Rua Siriri, Bombinhas", aprox: [-27.1420, -48.5260], tipo: "comida" },
-  galheta:   { n: "Praia da Galheta", q: "Praia da Galheta, Bombinhas", aprox: [-27.1330, -48.5400], tipo: "playa" },
-  tainha:    { n: "Praia da Tainha", q: "Praia da Tainha, Bombinhas", aprox: [-27.1500, -48.4800], tipo: "playa" },
-  retiro:    { n: "Retiro dos Padres", q: "Praia Retiro dos Padres, Bombinhas", aprox: [-27.1450, -48.4780], tipo: "playa" },
-  mirante:   { n: "Museu Charles Darwin / Mirante 360", q: "Museu Charles Darwin, Bombinhas", aprox: [-27.1470, -48.4860], tipo: "mirador" },
-  zimbros:   { n: "Zimbros", q: "Praia de Zimbros, Bombinhas", aprox: [-27.2000, -48.5300], tipo: "playa" },
-  berro:     { n: "Berro d'Água", q: "Rua Rio Juquiá, Bombinhas", aprox: [-27.2010, -48.5320], tipo: "comida" },
-  tatuira:   { n: "Tatuíra Petisqueira", q: "Avenida Professor João José da Cruz, Bombinhas", aprox: [-27.2030, -48.5120], tipo: "comida" },
-  vila:      { n: "Vila Rooftop", q: "Rua Merluza, Bombinhas", aprox: [-27.1385, -48.5120], tipo: "comida" },
-  comper:    { n: "Comper Bombinhas", q: "Comper, Bombinhas", aprox: [-27.1400, -48.5150], tipo: "super" },
-  brisa:     { n: "Súper Brisa do Mar", q: "Avenida Aroeira da Praia, Bombinhas", aprox: [-27.1980, -48.5080], tipo: "super" },
-  rodoviaria:{ n: "Rodoviária de Bombinhas", q: "Rodoviária, Bombinhas", aprox: [-27.1420, -48.5180], tipo: "transporte" },
-  portobelo: { n: "Porto Belo (muelle)", q: "Porto Belo, Santa Catarina", aprox: [-27.1578, -48.5531], tipo: "transporte" },
-  ilha:      { n: "Ilha de Porto Belo", q: "Ilha de Porto Belo", aprox: [-27.1480, -48.5330], tipo: "playa" },
-  ritamaria: { n: "Rodoviária Rita Maria (Floripa)", q: "Terminal Rodoviário Rita Maria, Florianópolis", aprox: [-27.5930, -48.5560], tipo: "transporte", floripa: true },
-  lagoa:     { n: "Lagoa da Conceição", q: "Lagoa da Conceição, Florianópolis", aprox: [-27.6030, -48.4690], tipo: "playa", floripa: true },
-  costalagoa:{ n: "Costa da Lagoa", q: "Costa da Lagoa, Florianópolis", aprox: [-27.5680, -48.4650], tipo: "trilha", floripa: true },
-  joaquina:  { n: "Praia da Joaquina", q: "Praia da Joaquina, Florianópolis", aprox: [-27.6290, -48.4490], tipo: "playa", floripa: true },
+ "casa": {
+  "n": "Casa (R. Prof. Ademir Francisco 168)",
+  "q": "Rua Professor Ademir Francisco, Barra da Lagoa, Florianópolis",
+  "aprox": [
+   -27.5755,
+   -48.4235
+  ],
+  "tipo": "casa"
+ },
+ "barra": {
+  "n": "Praia da Barra da Lagoa",
+  "q": "Praia da Barra da Lagoa, Florianópolis",
+  "aprox": [
+   -27.573,
+   -48.4215
+  ],
+  "tipo": "playa"
+ },
+ "canal": {
+  "n": "Canal da Barra y Ponte Pênsil",
+  "q": "Ponte Pênsil, Barra da Lagoa, Florianópolis",
+  "aprox": [
+   -27.5765,
+   -48.425
+  ],
+  "tipo": "mirador"
+ },
+ "piscinas": {
+  "n": "Piscinas Naturais",
+  "q": "Piscinas Naturais, Barra da Lagoa, Florianópolis",
+  "aprox": [
+   -27.581,
+   -48.419
+  ],
+  "tipo": "playa"
+ },
+ "mocambique": {
+  "n": "Praia do Moçambique",
+  "q": "Praia do Moçambique, Florianópolis",
+  "aprox": [
+   -27.545,
+   -48.412
+  ],
+  "tipo": "playa"
+ },
+ "tamar": {
+  "n": "Projeto TAMAR",
+  "q": "Projeto Tamar, Barra da Lagoa, Florianópolis",
+  "aprox": [
+   -27.5748,
+   -48.424
+  ],
+  "tipo": "mirador"
+ },
+ "boavista": {
+  "n": "Pedra da Boa Vista",
+  "q": "Barra da Lagoa, Florianópolis",
+  "aprox": [
+   -27.586,
+   -48.423
+  ],
+  "tipo": "trilha"
+ },
+ "merx": {
+  "n": "Merx Express (súper)",
+  "q": "Rua Dorvalina Carolina Florindo, Barra da Lagoa, Florianópolis",
+  "aprox": [
+   -27.576,
+   -48.427
+  ],
+  "tipo": "super"
+ },
+ "c4": {
+  "n": "C4 Stand Up (SUP y kayak)",
+  "q": "Rodovia Jornalista Manoel de Menezes, Barra da Lagoa, Florianópolis",
+  "aprox": [
+   -27.577,
+   -48.43
+  ],
+  "tipo": "mirador"
+ },
+ "irmaos": {
+  "n": "Restaurante 2 Irmãos",
+  "q": "Rua Amaro Coelho, Barra da Lagoa, Florianópolis",
+  "aprox": [
+   -27.577,
+   -48.4255
+  ],
+  "tipo": "comida"
+ },
+ "imperatriz": {
+  "n": "Imperatriz Lagoa (súper)",
+  "q": "Rua Manoel Severino de Oliveira, Lagoa da Conceição, Florianópolis",
+  "aprox": [
+   -27.601,
+   -48.47
+  ],
+  "tipo": "super"
+ },
+ "lagoa": {
+  "n": "Centrinho da Lagoa",
+  "q": "Lagoa da Conceição, Florianópolis",
+  "aprox": [
+   -27.603,
+   -48.469
+  ],
+  "tipo": "playa"
+ },
+ "aracas": {
+  "n": "Canto dos Araçás",
+  "q": "Canto dos Araçás, Florianópolis",
+  "aprox": [
+   -27.588,
+   -48.464
+  ],
+  "tipo": "trilha"
+ },
+ "costalagoa": {
+  "n": "Costa da Lagoa",
+  "q": "Costa da Lagoa, Florianópolis",
+  "aprox": [
+   -27.565,
+   -48.464
+  ],
+  "tipo": "trilha"
+ },
+ "mole": {
+  "n": "Praia Mole",
+  "q": "Praia Mole, Florianópolis",
+  "aprox": [
+   -27.602,
+   -48.433
+  ],
+  "tipo": "playa"
+ },
+ "joaquina": {
+  "n": "Praia da Joaquina",
+  "q": "Praia da Joaquina, Florianópolis",
+  "aprox": [
+   -27.629,
+   -48.449
+  ],
+  "tipo": "playa"
+ },
+ "dunas": {
+  "n": "Dunas da Joaquina",
+  "q": "Dunas da Joaquina, Florianópolis",
+  "aprox": [
+   -27.625,
+   -48.456
+  ],
+  "tipo": "trilha"
+ },
+ "ticen": {
+  "n": "Terminal TICEN",
+  "q": "Terminal de Integração do Centro, Florianópolis",
+  "aprox": [
+   -27.599,
+   -48.553
+  ],
+  "tipo": "transporte"
+ },
+ "centro": {
+  "n": "Praça XV de Novembro",
+  "q": "Praça XV de Novembro, Florianópolis",
+  "aprox": [
+   -27.5969,
+   -48.5495
+  ],
+  "tipo": "mirador"
+ },
+ "mercado": {
+  "n": "Mercado Público",
+  "q": "Mercado Público Municipal, Florianópolis",
+  "aprox": [
+   -27.5978,
+   -48.5527
+  ],
+  "tipo": "comida"
+ },
+ "ponte": {
+  "n": "Ponte Hercílio Luz",
+  "q": "Ponte Hercílio Luz, Florianópolis",
+  "aprox": [
+   -27.5935,
+   -48.5655
+  ],
+  "tipo": "mirador"
+ },
+ "aeropuerto": {
+  "n": "Aeropuerto FLN / Movida",
+  "q": "Aeroporto Internacional de Florianópolis",
+  "aprox": [
+   -27.6703,
+   -48.5525
+  ],
+  "tipo": "transporte"
+ },
+ "pantano": {
+  "n": "Pântano do Sul",
+  "q": "Pântano do Sul, Florianópolis",
+  "aprox": [
+   -27.78,
+   -48.508
+  ],
+  "tipo": "playa"
+ },
+ "lagoinha": {
+  "n": "Lagoinha do Leste",
+  "q": "Praia da Lagoinha do Leste, Florianópolis",
+  "aprox": [
+   -27.772,
+   -48.487
+  ],
+  "tipo": "playa"
+ },
+ "arante": {
+  "n": "Bar do Arante",
+  "q": "Bar do Arante, Pântano do Sul, Florianópolis",
+  "aprox": [
+   -27.779,
+   -48.5085
+  ],
+  "tipo": "comida"
+ },
+ "peri": {
+  "n": "Lagoa do Peri",
+  "q": "Lagoa do Peri, Florianópolis",
+  "aprox": [
+   -27.73,
+   -48.515
+  ],
+  "tipo": "playa"
+ },
+ "guarda": {
+  "n": "Guarda do Embaú",
+  "q": "Guarda do Embaú, Palhoça",
+  "aprox": [
+   -27.905,
+   -48.592
+  ],
+  "tipo": "playa"
+ },
+ "caieira": {
+  "n": "Caieira da Barra do Sul",
+  "q": "Caieira da Barra do Sul, Florianópolis",
+  "aprox": [
+   -27.818,
+   -48.565
+  ],
+  "tipo": "trilha"
+ },
+ "naufragados": {
+  "n": "Praia de Naufragados",
+  "q": "Praia de Naufragados, Florianópolis",
+  "aprox": [
+   -27.833,
+   -48.562
+  ],
+  "tipo": "playa"
+ },
+ "ribeirao": {
+  "n": "Ribeirão da Ilha",
+  "q": "Ribeirão da Ilha, Florianópolis",
+  "aprox": [
+   -27.718,
+   -48.564
+  ],
+  "tipo": "mirador"
+ },
+ "campeche": {
+  "n": "Ilha do Campeche",
+  "q": "Ilha do Campeche, Florianópolis",
+  "aprox": [
+   -27.696,
+   -48.465
+  ],
+  "tipo": "playa"
+ }
 };
 
-// Qué lugar corresponde a cada actividad (por texto del campo "lugar")
-window.PLACE_MATCH = [
-  ["R. Moldavina", "casa"], ["Comper", "comper"], ["Brisa do Mar", "brisa"], ["Mestre das Águas", "mestre"],
-  ["Café e Arte", "cafe"], ["Tatuíra", "tatuira"], ["Berro d'Água", "berro"], ["Vila Rooftop", "vila"],
-  ["Museu Charles Darwin", "mirante"], ["Morro do Macaco", "macaco"], ["Quatro Ilhas", "quatro"], ["Atalaia", "atalaia"],
-  ["Mariscal", "mariscal"], ["Sepultura", "sepultura"], ["Lagoinha", "lagoinha"], ["Bombas", "bombas"], ["Galheta", "galheta"],
-  ["Retiro dos Padres", "retiro"], ["Tainha", "tainha"], ["Canto Grande", "canto"], ["Rodoviária de Bombinhas", "rodoviaria"],
-  ["Costa da Lagoa", "costalagoa"], ["Lagoa da Conceição", "lagoa"], ["Joaquina", "joaquina"], ["Rita Maria", "ritamaria"],
-  ["Ilha de Porto Belo", "ilha"], ["Porto Belo", "portobelo"], ["Zimbros", "zimbros"], ["Bombinhas - SC", "bombinhas"],
-];
-
-// Zonas para el mapa: centro = lugar, radio en metros
 window.ZONES = [
-  { tipo: "caminar", at: "bombinhas", r: 600, n: "Centro de Bombinhas", d: "La zona más movida: orla de Praia de Bombinhas, restaurantes, heladerías, farmacias y feria de artesanías a la noche. Buena para caminar de día y de noche." },
-  { tipo: "caminar", at: "mariscal", r: 700, n: "Orla de Mariscal", d: "La playa de la casa. Se camina por la arena o por las calles paralelas; kioscos y almacenes cerca." },
-  { tipo: "caminar", at: "canto", r: 500, n: "Vila de Canto Grande", d: "Pueblito de pescadores con restaurantes (Tatuíra) y el Mar de Dentro. Lindo al atardecer." },
-  { tipo: "caminar", at: "bombas", r: 500, n: "Orla de Bombas", d: "Playa familiar con restaurantes y el Café e Arte. Tranquila para caminar." },
-  { tipo: "caminar", at: "portobelo", r: 500, n: "Centro de Porto Belo", d: "Centro histórico chico, iglesia y muelle de las lanchas a la isla." },
-  { tipo: "caminar", at: "lagoa", r: 600, n: "Centrinho da Lagoa (Floripa)", d: "Zona peatonal con bares, buffets por kilo y el muelle de los barcos a Costa da Lagoa." },
-  { tipo: "evitar", at: "macaco", r: 350, n: "Trilha del Morro do Macaco", d: "Precaución: piedras resbaladizas si llovió. Subir solo de día o al amanecer con linterna, con agua y calzado cerrado." },
-  { tipo: "evitar", at: "retiro", r: 300, n: "Bajada a Retiro dos Padres", d: "Precaución: tramo empinado y con piedras. No ir después de lluvia fuerte." },
-  { tipo: "evitar", at: "quatro", r: 400, n: "Mar de Quatro Ilhas", d: "Precaución: olas y corrientes. Bañarse cerca de los guardavidas y no meterse lejos." },
-  { tipo: "evitar", at: "galheta", r: 350, n: "Galheta (playa salvaje)", d: "Precaución: sin servicios ni guardavidas. Ir con agua, de día y volver antes del atardecer." },
-  { tipo: "evitar", line: ["portobelo", "bombinhas"], n: "Ruta SC-412 (Porto Belo – Bombinhas)", d: "Evitar caminarla o ir en bici de noche: tránsito rápido y banquina angosta. Para estos tramos, Uber o bus." },
+ {
+  "tipo": "caminar",
+  "at": "canal",
+  "r": 450,
+  "n": "Canal y vila de la Barra",
+  "d": "Calles de pescadores, puente colgante, restaurantes sobre el canal. Lindo de día y de noche."
+ },
+ {
+  "tipo": "caminar",
+  "at": "mocambique",
+  "r": 900,
+  "n": "Moçambique",
+  "d": "Kilómetros de playa sin edificios para caminar o trotar temprano."
+ },
+ {
+  "tipo": "caminar",
+  "at": "lagoa",
+  "r": 600,
+  "n": "Centrinho da Lagoa",
+  "d": "Zona de bares, heladerías y buffets, y el muelle de los barcos a la Costa da Lagoa."
+ },
+ {
+  "tipo": "caminar",
+  "at": "centro",
+  "r": 600,
+  "n": "Centro histórico",
+  "d": "Praça XV, Mercado Público y la Catedral. Mejor de día."
+ },
+ {
+  "tipo": "caminar",
+  "at": "ribeirao",
+  "r": 500,
+  "n": "Ribeirão da Ilha",
+  "d": "Pueblo açoriano frente a la bahía, tranquilo para caminar."
+ },
+ {
+  "tipo": "evitar",
+  "at": "piscinas",
+  "r": 250,
+  "n": "Piscinas Naturais con viento nordeste",
+  "d": "Precaución: con nordeste el mar se pica de golpe y no hay guardavidas. Si cambia el mar, salir del agua."
+ },
+ {
+  "tipo": "evitar",
+  "at": "boavista",
+  "r": 350,
+  "n": "Trilha de la Boa Vista",
+  "d": "Precaución: subida fuerte, monte cerrado y piedras resbaladizas si llovió. Solo de día."
+ },
+ {
+  "tipo": "evitar",
+  "at": "joaquina",
+  "r": 500,
+  "n": "Mar de Joaquina y Mole",
+  "d": "Precaución: olas fuertes y corrientes. Bañarse frente a guardavidas."
+ },
+ {
+  "tipo": "evitar",
+  "at": "ticen",
+  "r": 400,
+  "n": "Centro de noche",
+  "d": "De noche, la zona de las terminales queda vacía: volver en Uber."
+ }
 ];
 
-// Plan B
 window.PLANB = {
-  lluvia: { t: "¿Llueve?", emo: "🌧️", intro: "En febrero suelen ser chaparrones de tarde. Si es un día entero de lluvia, estas son las mejores opciones.", ops: [
-    { n: "Balneário Camboriú: Parque Unipraias", d: "Teleférico que cruza el morro hasta Laranjeiras. Con lluvia fina igual se disfruta la vista. Después, caminar la Av. Atlântica.", t: "~45 min en auto", c: "Entrada aprox. R$ 100-150 p/p (confirmar)", tag: ["salida"] },
-    { n: "Shopping en Balneário Camboriú o Itapema", d: "Cine, patio de comidas y aire acondicionado. Balneário Shopping tiene cine.", t: "35-45 min en auto", c: "Cine ~R$ 30-40 p/p", tag: ["salida"] },
-    { n: "Centro histórico de Porto Belo", d: "Paseo corto por la iglesia y el centro, café y feria. Ideal si llueve a ratos.", t: "~25 min en auto", c: "Gratis", tag: ["corto"] },
-    { n: "Museu Charles Darwin", d: "Museo de ciencias naturales en Bombinhas. Entrada gratis; si para de llover, subir al Mirante 360.", t: "15-20 min en auto", c: "Gratis (mirante R$ 10 p/p)", tag: ["corto"] },
-    { n: "Día de cocina en casa", d: "Hacer una moqueca o camarão na moranga (ver Recetas) comprando pescado fresco en la pescadería.", t: "En casa", c: "~R$ 120 de ingredientes", tag: ["casa"] },
-    { n: "Playa con lluvia fina", d: "Si es llovizna y no hay tormenta eléctrica, Mar de Dentro en Canto Grande queda quieto y casi vacío.", t: "5-10 min", c: "Gratis", tag: ["corto"] },
-  ]},
-  cansados: { t: "¿Cansados?", emo: "😴", intro: "Días para recargar sin perder la playa.", ops: [
-    { n: "Mañana de reposera en Mariscal", d: "Sombrilla, libro y agua de coco. Cero traslados.", t: "5 min a pie", c: "Gratis", tag: ["casa"] },
-    { n: "Mar de Dentro", d: "Agua quieta como pileta para flotar. Ideal para piernas cansadas después de una trilha.", t: "5-10 min en auto", c: "Gratis", tag: ["corto"] },
-    { n: "Siesta y atardecer", d: "Siesta larga y salir solo para ver el atardecer en Canto Grande.", t: "5-10 min", c: "Gratis", tag: ["corto"] },
-    { n: "Merienda tranquila", d: "Café e Arte en Bombas (lun a sáb, 10 a 19 h).", t: "~10 min en auto", c: "R$ 30-60 p/p", tag: ["corto"] },
-    { n: "Estiramiento en la playa al amanecer", d: "20 minutos de elongación en la arena antes del calor.", t: "5 min a pie", c: "Gratis", tag: ["casa"] },
-  ]},
-  calor: { t: "¿Mucho calor?", emo: "🥵", intro: "En febrero puede pasar los 32 °C. Mejor moverse temprano.", ops: [
-    { n: "Trilhas solo antes de las 9", d: "Morro do Macaco o Galheta al amanecer y volver antes del mediodía.", t: "Varía", c: "Gratis", tag: ["temprano"] },
-    { n: "Snorkel en Sepultura", d: "El agua fresca y la sombra de las piedras ayudan. Llegar antes de las 10.", t: "~15 min en auto", c: "Gratis", tag: ["agua"] },
-    { n: "Açaí y siesta", d: "Mediodía adentro con ventilador, açaí o helado, y playa desde las 16.", t: "En casa", c: "~R$ 20-30", tag: ["casa"] },
-    { n: "Kayak en Mar de Dentro", d: "Remar con el agua quieta a última hora de la tarde.", t: "5-10 min", c: "~R$ 80 la hora", tag: ["agua"] },
-  ]},
-  viento: { t: "¿Mar picado o viento sur?", emo: "🌊", intro: "Cuando entra viento sur, el lado abierto se pone bravo. Conviene ir a las playas del lado de la bahía.", ops: [
-    { n: "Zimbros", d: "Mira a la bahía de Porto Belo: casi siempre está calma.", t: "~15 min en auto", c: "Gratis", tag: ["calma"] },
-    { n: "Mar de Dentro (Canto Grande)", d: "El lado de adentro de Canto Grande, protegido.", t: "5-10 min", c: "Gratis", tag: ["calma"] },
-    { n: "Praia de Bombinhas / Lagoinha", d: "Playas del centro, mansas con viento sur.", t: "~15 min en auto", c: "Gratis", tag: ["calma"] },
-    { n: "Evitar", d: "Quatro Ilhas y la punta de Mariscal: olas fuertes y corrientes. Mirar siempre la bandera de los guardavidas.", t: "-", c: "-", tag: ["ojo"] },
-  ]},
+ "lluvia": {
+  "t": "¿Llueve?",
+  "emo": "🌧️",
+  "intro": "En febrero suelen ser chaparrones de tarde. Si llueve todo el día, estas son las mejores opciones.",
+  "ops": [
+   {
+    "n": "Projeto TAMAR",
+    "d": "Tortugas marinas a pasos de la casa. Abre por la tarde de jueves a lunes.",
+    "t": "2-5 min a pie",
+    "c": "Entrada (confirmar)",
+    "tag": [
+     "corto"
+    ]
+   },
+   {
+    "n": "Centro histórico y Mercado Público",
+    "d": "Museu Histórico en el Palácio Cruz e Sousa, la Catedral y el mercado techado.",
+    "t": "~1 h en bus",
+    "c": "Gratis o barato",
+    "tag": [
+     "salida"
+    ]
+   },
+   {
+    "n": "Shopping con cine",
+    "d": "Beiramar Shopping o Shopping Iguatemi: cine, patio de comidas y aire acondicionado.",
+    "t": "~40 min en Uber",
+    "c": "Cine ~R$ 30-40 p/p",
+    "tag": [
+     "salida"
+    ]
+   },
+   {
+    "n": "Santo Antônio de Lisboa",
+    "d": "Pueblo açoriano en la bahía norte, lindo con lluvia fina y para el atardecer si para.",
+    "t": "~40 min en auto",
+    "c": "Gratis",
+    "tag": [
+     "salida"
+    ]
+   },
+   {
+    "n": "Día de cocina en casa",
+    "d": "Moqueca o camarão na moranga (ver Recetas) con pescado fresco de los pescadores de la Barra.",
+    "t": "En casa",
+    "c": "~R$ 120 de ingredientes",
+    "tag": [
+     "casa"
+    ]
+   }
+  ]
+ },
+ "cansados": {
+  "t": "¿Cansados?",
+  "emo": "😴",
+  "intro": "Días para recargar sin perder la playa.",
+  "ops": [
+   {
+    "n": "Reposera en la Barra",
+    "d": "Sombrilla, libro y agua de coco a 90 m de la casa.",
+    "t": "A pie",
+    "c": "Gratis",
+    "tag": [
+     "casa"
+    ]
+   },
+   {
+    "n": "Flotar en el canal",
+    "d": "El agua del canal es más quieta que el mar: ideal para piernas cansadas.",
+    "t": "10 min a pie",
+    "c": "Gratis",
+    "tag": [
+     "corto"
+    ]
+   },
+   {
+    "n": "Siesta y atardecer en el canal",
+    "d": "Salir solo a ver volver los barcos de pesca.",
+    "t": "A pie",
+    "c": "Gratis",
+    "tag": [
+     "corto"
+    ]
+   },
+   {
+    "n": "Paseo lento por la Lagoa",
+    "d": "Helado en el centrinho y vuelta en bus.",
+    "t": "25 min en bus",
+    "c": "~R$ 50",
+    "tag": [
+     "corto"
+    ]
+   }
+  ]
+ },
+ "calor": {
+  "t": "¿Mucho calor?",
+  "emo": "🥵",
+  "intro": "En febrero puede pasar los 32 °C. Moverse temprano.",
+  "ops": [
+   {
+    "n": "Trilhas antes de las 9",
+    "d": "Boa Vista, Lagoinha do Leste o dunas al amanecer.",
+    "t": "Varía",
+    "c": "Gratis",
+    "tag": [
+     "temprano"
+    ]
+   },
+   {
+    "n": "Snorkel en las Piscinas Naturais",
+    "d": "Agua fresca entre las rocas. Ir con el mar calmo.",
+    "t": "20 min a pie",
+    "c": "Gratis",
+    "tag": [
+     "agua"
+    ]
+   },
+   {
+    "n": "Lagoa do Peri (con auto)",
+    "d": "Agua dulce y árboles con sombra.",
+    "t": "~45 min en auto",
+    "c": "Gratis",
+    "tag": [
+     "agua"
+    ]
+   },
+   {
+    "n": "Açaí y siesta",
+    "d": "Mediodía adentro y playa desde las 16.",
+    "t": "En casa",
+    "c": "~R$ 20-30",
+    "tag": [
+     "casa"
+    ]
+   }
+  ]
+ },
+ "viento": {
+  "t": "¿Mar picado o viento?",
+  "emo": "🌊",
+  "intro": "Con viento nordeste se pican las playas del este (Barra, Moçambique, Mole). Con viento sur, el sur de la isla.",
+  "ops": [
+   {
+    "n": "Con nordeste: Lagoa da Conceição",
+    "d": "La laguna queda mansa: SUP, kayak o la trilha de la Costa.",
+    "t": "25 min",
+    "c": "Gratis",
+    "tag": [
+     "calma"
+    ]
+   },
+   {
+    "n": "Con nordeste: canal de la Barra",
+    "d": "El canal queda protegido para bañarse.",
+    "t": "A pie",
+    "c": "Gratis",
+    "tag": [
+     "calma"
+    ]
+   },
+   {
+    "n": "Con viento sur: playas del norte",
+    "d": "Jurerê o Daniela, del lado de la bahía, quedan planchadas.",
+    "t": "~50 min en auto/Uber",
+    "c": "Uber ~R$ 60 por tramo",
+    "tag": [
+     "calma"
+    ]
+   },
+   {
+    "n": "Evitar",
+    "d": "Piscinas Naturais, Joaquina y Mole con mar picado. Mirar siempre la bandera de los guardavidas.",
+    "t": "-",
+    "c": "-",
+    "tag": [
+     "ojo"
+    ]
+   }
+  ]
+ },
+ "plata": {
+  "t": "¿Sobra plata?",
+  "emo": "💸",
+  "intro": "El plan sin auto deja un margen grande. Estas son las mejores formas de usarlo.",
+  "ops": [
+   {
+    "n": "Ilha do Campeche",
+    "d": "Barco desde la Barra (ATBL), R$ 350 por persona ida y vuelta, con reserva. Desde Armação sale R$ 200 p/p pero hay que llegar (~45 min en Uber).",
+    "t": "~1 h 30 en barco",
+    "c": "R$ 400-700 los 2",
+    "tag": [
+     "salida"
+    ]
+   },
+   {
+    "n": "Paseo en barco por la Lagoa",
+    "d": "Barco turístico a la Costa da Lagoa (R$ 15 p/p) o lancha privada al atardecer.",
+    "t": "25 min",
+    "c": "R$ 30-300",
+    "tag": [
+     "salida"
+    ]
+   },
+   {
+    "n": "Clase de surf en la Barra",
+    "d": "Las escuelas de la playa dan clases grupales con tabla y lycra.",
+    "t": "A pie",
+    "c": "~R$ 120-150 p/p (estimado)",
+    "tag": [
+     "agua"
+    ]
+   },
+   {
+    "n": "Alquilar auto un solo día",
+    "d": "Si no alquilan los 5 días, uno solo para la Lagoinha do Leste o la Guarda do Embaú.",
+    "t": "-",
+    "c": "~R$ 150 + nafta",
+    "tag": [
+     "salida"
+    ]
+   }
+  ]
+ }
 };
 
 window.RECETAS = [

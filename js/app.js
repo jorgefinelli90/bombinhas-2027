@@ -1,4 +1,4 @@
-/* Bombinhas 2027 — webapp del viaje. Todo se guarda en el teléfono (localStorage). */
+/* Floripa 2027 — webapp del viaje. Todo se guarda en el teléfono (localStorage). */
 (function () {
 'use strict';
 const $ = (s, el = document) => el.querySelector(s);
@@ -9,32 +9,37 @@ const R = n => 'R$ ' + fmt(n);
 const R2 = n => 'R$ ' + fmt(n, 2);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('bomb.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('bomb.' + k, JSON.stringify(v)); } catch (e) {} },
-  del(k) { try { localStorage.removeItem('bomb.' + k); } catch (e) {} },
+  get(k, d) { try { const v = localStorage.getItem('flori.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('flori.' + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem('flori.' + k); } catch (e) {} },
 };
 const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2200); };
 const CC = ['var(--c0)', 'var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)'];
 const catColor = c => CC[D.cats.indexOf(c)] || 'var(--muted)';
 const gmaps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
-const TRIP0 = '2027-02-13', TRIP1 = '2027-02-27';
+const TRIP0 = '2027-02-12', TRIP1 = '2027-02-20';
 const todayISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const dLabel = iso => { const d = new Date(iso + 'T12:00:00'); const s = d.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' }); return s[0].toUpperCase() + s.slice(1); };
 const WD = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
 /* ---------------- estado ---------------- */
 const S = {
-  settings: Object.assign({ showBudget: false, names: ['Shorsh', 'Pareja'], theme: 'auto' }, store.get('settings', {})),
-  plan: store.get('plan', null),
+  settings: Object.assign({ showBudget: false, names: ['Shorsh', 'Pareja'], theme: 'auto', auto: false }, store.get('settings', {})),
+  plan: null,
   gastos: store.get('gastos', []),
-  rates: store.get('rates', { brlUsd: 0.18, arsUsd: { oficial: 1100, tarjeta: 1430, mep: 1250, blue: 1280 }, at: null, manual: false }),
+  rates: store.get('rates', { brlUsd: 1 / D.usd_brl, arsUsd: { oficial: 1100, tarjeta: 1430, mep: 1250, blue: 1280 }, at: null, manual: false }),
   compras: store.get('compras', {}),
   extraCompras: store.get('extraCompras', []),
   geo: store.get('geo', {}),
 };
+// Variante del plan: sin auto o con auto del 12 al 17
+const VAR = S.settings.auto ? 'auto' : 'sin';
+D.days = D.variants[VAR].days; D.totals = D.variants[VAR].totals;
+S.plan = store.get('plan_' + VAR, null);
+const setVariant = auto => { S.settings.auto = auto; store.set('settings', S.settings); location.hash = '#inicio'; location.reload(); };
 function basePlan() { return D.days.map(d => ({ fecha: d.fecha, label: d.label, titulo: d.titulo, acts: d.acts.map(a => Object.assign({}, a, { from: d.fecha })) })); }
 if (!S.plan || S.plan.length !== D.days.length) S.plan = basePlan();
-const save = k => store.set(k, S[k]);
+const save = k => store.set(k === 'plan' ? 'plan_' + VAR : k, S[k]);
 const sortActs = day => day.acts.sort((a, b) => a.ini.localeCompare(b.ini));
 const dayIdx = iso => S.plan.findIndex(d => d.fecha === iso);
 const actCost = a => a.items.reduce((s, x) => s + x.m, 0);
@@ -72,6 +77,9 @@ function scene(sc, u) {
   s += `<rect y="${hz}" width="${W}" height="${H - hz}" fill="url(#w${u})"/>`;
   for (let k = 0; k < (sc.wave ?? 2) + 1; k++) { const y = hz + 14 + k * 14; s += `<path d="M0 ${y} q20 -5 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#fff" stroke-opacity="${.45 - k * .08}" stroke-width="1.6" fill="none"/>`; }
   if (sc.boats) [[90, 128, '#e24d3a'], [230, 134, '#f2c14e']].forEach(([x, y, c]) => { s += `<path d="M${x} ${y} h28 l-5 7 h-18z" fill="${c}"/><line x1="${x + 14}" y1="${y}" x2="${x + 14}" y2="${y - 16}" stroke="#444"/><path d="M${x + 15} ${y - 15} l10 13 h-10z" fill="#fff"/>`; });
+  if (sc.dunes) s += `<path d="M0 ${hz + 2} C60 ${hz - 40} 130 ${hz - 52} 190 ${hz - 18} C230 ${hz - 34} 280 ${hz - 30} ${W} ${hz - 6} V${hz + 2}Z" fill="#f1dfb4"/><path d="M60 ${hz - 30} q40 10 70 -8" stroke="#d9c08a" stroke-width="2" fill="none"/>`;
+  if (sc.bridge) { s += `<path d="M30 ${hz - 6} H290" stroke="#c9d3d8" stroke-width="4"/><rect x="108" y="${hz - 62}" width="6" height="58" fill="#c9d3d8"/><rect x="206" y="${hz - 62}" width="6" height="58" fill="#c9d3d8"/><path d="M30 ${hz - 8} Q70 ${hz - 20} 111 ${hz - 62} Q160 ${hz - 14} 209 ${hz - 62} Q250 ${hz - 20} 290 ${hz - 8}" stroke="#e8eef0" stroke-width="2.5" fill="none"/>`; for (let x = 125; x < 200; x += 12) s += `<line x1="${x}" y1="${hz - 6}" x2="${x}" y2="${hz - 6 - Math.max(4, 48 - Math.abs(x - 160) * .9)}" stroke="#e8eef0" stroke-width="1"/>`; }
+  if (sc.lighthouse) s += `<rect x="62" y="${hz - 58}" width="12" height="40" fill="#fff"/><rect x="62" y="${hz - 46}" width="12" height="8" fill="#d4573b"/><path d="M59 ${hz - 58} h18 l-9 -9z" fill="#d4573b"/>`;
   if (sc.kayak) s += `<path d="M120 140 q30 8 60 0 q-30 -4 -60 0z" fill="#e24d3a"/>`;
   s += `<path d="M0 ${H - 18} C90 ${H - 30} 220 ${H - 28} ${W} ${H - 16} V${H} H0Z" fill="#ecd6a6"/>`;
   return s + '</svg>';
@@ -102,7 +110,7 @@ function mountPhotos(el, q) {
 }
 
 /* ---------------- geolocalización de lugares (OpenStreetMap, en el navegador) ---------------- */
-const BOX_BOMB = '-48.62,-27.08,-48.44,-27.26', BOX_FLORI = '-48.62,-27.45,-48.35,-27.80';
+const BOX = '-48.75,-27.40,-48.35,-27.95';
 const coord = pid => { const g = S.geo[pid]; if (g) return g; const p = PLACES[pid]; return p ? p.aprox : null; };
 let geoRunning = false;
 async function geocodeAll(onEach) {
@@ -111,7 +119,7 @@ async function geocodeAll(onEach) {
   for (const k of todo) {
     const p = PLACES[k];
     try {
-      const u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&bounded=1&accept-language=es&viewbox=' + (p.floripa ? BOX_FLORI : BOX_BOMB) + '&q=' + encodeURIComponent(p.q);
+      const u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&bounded=1&accept-language=es&viewbox=' + BOX + '&q=' + encodeURIComponent(p.q);
       const r = await fetch(u, { headers: { 'Accept': 'application/json' } });
       const j = await r.json();
       if (j[0]) { S.geo[k] = [+(+j[0].lat).toFixed(5), +(+j[0].lon).toFixed(5)]; } else S.geo['_no_' + k] = 1;
@@ -123,7 +131,7 @@ async function geocodeAll(onEach) {
 }
 
 /* =============== CLIMA (Open-Meteo, sin clave) =============== */
-const WX_LL = [-27.14, -48.51];
+const WX_LL = [-27.574, -48.423];
 const WMO = { 0: ['☀️', 'Despejado'], 1: ['🌤️', 'Mayormente despejado'], 2: ['⛅', 'Parcialmente nublado'], 3: ['☁️', 'Nublado'], 45: ['🌫️', 'Niebla'], 48: ['🌫️', 'Niebla'],
   51: ['🌦️', 'Llovizna débil'], 53: ['🌦️', 'Llovizna'], 55: ['🌧️', 'Llovizna intensa'], 56: ['🌧️', 'Llovizna helada'], 57: ['🌧️', 'Llovizna helada'],
   61: ['🌦️', 'Lluvia débil'], 63: ['🌧️', 'Lluvia'], 65: ['🌧️', 'Lluvia fuerte'], 66: ['🌧️', 'Lluvia helada'], 67: ['🌧️', 'Lluvia helada'],
@@ -140,7 +148,7 @@ async function fetchWeather(force) {
     const j = await fetch(u).then(r => r.json());
     if (!j.daily) throw new Error('wx');
     let waves = null;
-    try { const m = await fetch('https://marine-api.open-meteo.com/v1/marine?latitude=-27.19&longitude=-48.47&timezone=America%2FSao_Paulo&forecast_days=8&daily=wave_height_max').then(r => r.json()); if (m.daily) waves = m.daily; } catch (e) {}
+    try { const m = await fetch('https://marine-api.open-meteo.com/v1/marine?latitude=-27.57&longitude=-48.40&timezone=America%2FSao_Paulo&forecast_days=8&daily=wave_height_max').then(r => r.json()); if (m.daily) waves = m.daily; } catch (e) {}
     const days = {}; j.daily.time.forEach((t, i) => { days[t] = { code: j.daily.weather_code[i], max: j.daily.temperature_2m_max[i], min: j.daily.temperature_2m_min[i], prob: j.daily.precipitation_probability_max[i] ?? 0, mm: j.daily.precipitation_sum[i] ?? 0, uv: j.daily.uv_index_max[i], wind: j.daily.wind_speed_10m_max[i], sunrise: (j.daily.sunrise[i] || '').slice(11), sunset: (j.daily.sunset[i] || '').slice(11), hours: [] }; });
     j.hourly.time.forEach((t, i) => { const d = days[t.slice(0, 10)]; if (d) d.hours.push([+t.slice(11, 13), j.hourly.precipitation_probability[i] ?? 0, j.hourly.precipitation[i] ?? 0]); });
     if (waves) waves.time.forEach((t, i) => { if (days[t]) days[t].wave = waves.wave_height_max[i]; });
@@ -161,7 +169,7 @@ function rainOf(d) {
 const wxDay = iso => WX && WX.days[iso];
 const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 const hourRain = (iso, ini, fin) => { const d = wxDay(iso); if (!d) return 0; const a = +ini.slice(0, 2), b = +fin.slice(0, 2); return Math.max(0, ...d.hours.filter(h => h[0] >= a && h[0] <= b).map(h => h[1])); };
-const OUTDOOR = new Set(['casa', 'comper', 'brisa', 'rodoviaria', 'ritamaria']);
+const OUTDOOR = new Set(['casa', 'imperatriz', 'merx', 'ticen', 'aeropuerto']);
 function wxColumn(iso, label) {
   const d = wxDay(iso); if (!d) return `<div class="wxd"><div class="sub">${label}</div><p class="sub">Sin pronóstico todavía</p></div>`;
   const [e, txt] = wmo(d.code); const r = rainOf(d);
@@ -171,14 +179,14 @@ function wxColumn(iso, label) {
 }
 function weatherCard() {
   const t = todayISO();
-  if (!WX) return `<div class="card wx"><div class="sub">Clima en Bombinhas</div><p class="sub" style="margin:6px 0 0">Cargando pronóstico…</p></div>`;
+  if (!WX) return `<div class="card wx"><div class="sub">Clima en Barra da Lagoa</div><p class="sub" style="margin:6px 0 0">Cargando pronóstico…</p></div>`;
   const tm = addDays(t, 1); const c = WX.cur || {};
   const alerts = [[t, 'Hoy'], [tm, 'Mañana']].map(([iso, l]) => [iso, l, rainOf(wxDay(iso))]).filter(x => x[2]);
   const k = dayIdx(alerts[0] ? alerts[0][0] : '');
   const alert = alerts.length ? `<div class="wxalert ${alerts.some(a => a[2].level === 'si') ? 'si' : ''}"><span>${alerts.some(a => a[2].storm) ? '⛈️' : '🌧️'}</span><span>${alerts.map(([, l, r]) => `<b>${l}:</b> ${r.level === 'si' ? 'lluvia probable' : 'puede llover'}${r.when ? ' ' + r.when : ''}`).join(' · ')}.
      <span class="btns" style="margin-top:6px"><a class="btn sm" href="#planb" data-pbrain>Ideas para lluvia</a>${k >= 0 ? `<button class="btn sm" data-goday="${k}">Reacomodar el día</button>` : ''}</span></span></div>` : '';
   const ago = Math.round((Date.now() - WX.at) / 60000);
-  return `<div class="card wx"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h3 style="margin:0">Clima en Bombinhas</h3>
+  return `<div class="card wx"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h3 style="margin:0">Clima en Barra da Lagoa</h3>
      <span class="sub">${c.temperature_2m != null ? `Ahora ${wmo(c.weather_code)[0]} ${Math.round(c.temperature_2m)}° (sensación ${Math.round(c.apparent_temperature)}°) · ` : ''}${ago < 2 ? 'recién actualizado' : 'hace ' + (ago < 60 ? ago + ' min' : Math.round(ago / 60) + ' h')}</span></div>
      <div class="wxgrid">${wxColumn(t, 'Hoy')}${wxColumn(tm, 'Mañana')}</div>${alert}
      ${wxDay(t) && wxDay(t).sunset ? `<p class="sub" style="margin:10px 0 0">🌅 Sale el sol ${wxDay(t).sunrise} · atardecer ${wxDay(t).sunset}</p>` : ''}</div>`;
@@ -202,7 +210,7 @@ renderers.inicio = function () {
   let top = '';
   if (t < TRIP0) {
     const days = Math.ceil((new Date(TRIP0 + 'T00:00:00') - new Date(t + 'T00:00:00')) / 864e5);
-    top = `<div class="card"><h3>Faltan</h3><div class="count"><div><b>${days}</b><span class="sub">días</span></div><div><b>${Math.floor(days / 7)}</b><span class="sub">semanas</span></div></div><p class="sub" style="margin:10px 0 0">Llegamos el sábado 13 de febrero de 2027. Mientras tanto, podés mover actividades en el Calendario y ver el recorrido de cada día en el Mapa.</p></div>`;
+    top = `<div class="card"><h3>Faltan</h3><div class="count"><div><b>${days}</b><span class="sub">días</span></div><div><b>${Math.floor(days / 7)}</b><span class="sub">semanas</span></div></div><p class="sub" style="margin:10px 0 0">Llegamos el viernes 12 de febrero de 2027 a las 21 h. Mientras tanto, podés mover actividades en el Calendario y ver el recorrido de cada día en el Mapa.</p></div>`;
   } else if (i >= 0) {
     const d = S.plan[i]; const now = new Date().toTimeString().slice(0, 5);
     const nx = d.acts.find(a => a.fin > now);
@@ -210,12 +218,14 @@ renderers.inicio = function () {
       ${nx ? `<p style="margin:0 0 8px"><b>Ahora o lo próximo:</b> ${nx.emo} ${esc(nx.tit)} · ${nx.ini} a ${nx.fin}<br><span class="sub">🚗 ${esc(nx.viaje)}</span></p>` : '<p class="sub" style="margin:0 0 8px">No queda nada más por hoy. ¡A descansar!</p>'}
       <div class="btns"><button class="btn pri" data-goday="${i}">Ver el día</button><button class="btn" data-gomap="${i}">Ver en el mapa</button></div></div>`;
   } else {
-    top = `<div class="card"><h3>¡Qué buen viaje!</h3><p class="sub" style="margin:0">El viaje terminó el 27 de febrero. Todo lo que cargaron sigue guardado acá.</p></div>`;
+    top = `<div class="card"><h3>¡Qué buen viaje!</h3><p class="sub" style="margin:0">El viaje terminó el 20 de febrero. Todo lo que cargaron sigue guardado acá.</p></div>`;
   }
   const spent = S.gastos.reduce((s, g) => s + g.brl, 0);
-  $('#t-inicio').innerHTML = `<div class="stack">${top}${weatherCard()}
+  const varCard = `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h3 style="margin:0">Versión del plan</h3><p class="sub" style="margin:2px 0 0">${VAR === 'auto' ? 'Con auto de Movida del vie 12 al mié 17: Lagoinha do Leste, Guarda do Embaú y Naufragados.' : 'Sin auto: bus, barco y Uber. Si confirman el alquiler, cambien acá.'}</p></div>
+      <div class="seg" style="margin:0;max-width:300px"><button data-var="sin" aria-pressed="${VAR === 'sin'}">🚌 Sin auto</button><button data-var="auto" aria-pressed="${VAR === 'auto'}">🚗 Con auto</button></div></div></div>`;
+  $('#t-inicio').innerHTML = `<div class="stack">${top}${varCard}${weatherCard()}
     <div class="tiles">
-      <a class="tile" href="#calendario"><span>🗓️</span><b>Calendario</b><small>15 días, ${S.plan.reduce((s, d) => s + d.acts.length, 0)} actividades</small></a>
+      <a class="tile" href="#calendario"><span>🗓️</span><b>Calendario</b><small>${S.plan.length} días, ${S.plan.reduce((s, d) => s + d.acts.length, 0)} actividades</small></a>
       <a class="tile" href="#mapa"><span>🗺️</span><b>Mapa del día</b><small>Recorrido desde la casa</small></a>
       <a class="tile" href="#lugares"><span>🏖️</span><b>Playas y lugares</b><small>Fotos, tips y tiempos</small></a>
       <a class="tile" href="#planb"><span>🌧️</span><b>Plan B</b><small>Lluvia, cansancio, recetas</small></a>
@@ -225,13 +235,16 @@ renderers.inicio = function () {
       <a class="tile" href="#super"><span>🛒</span><b>Súper</b><small>Dónde comprar y lista</small></a>
     </div>
     <div class="card"><h3>Datos útiles</h3><div style="display:grid;gap:8px;font-size:14px">
-      <div>🏠 Casa: R. Moldavina 111, Mariscal. A 5-10 min a pie de la playa.</div>
-      <div>🚕 Uber o 99 dentro de Bombinhas: ~R$ 20-25 por viaje.</div>
+      <div>🏠 Casa: Rua Prof. Ademir Francisco 168, Barra da Lagoa. A 90 m de la playa. Reserva Booking 5980344313.</div>
+      <div>✈️ Ida: vie 12, Aerolíneas AEP 19:00 → FLN 21:00. Vuelta: sáb 20, GOL FLN 15:30 → AEP 17:40.</div>
+      ${VAR === 'auto' ? '<div>🚗 Auto: Movida en el aeropuerto, retiro vie 12 y devolución mié 17. Si no diste el número de vuelo: +55 11 2377-8686 (bus de cortesía).</div>' : ''}
+      <div>🚌 Bus: R$ 7,70 por persona, con Pix en el molinete (no aceptan efectivo). Uber o 99: ~R$ 20-35 por tramo dentro del este de la isla.</div>
       <div>🚨 Emergencias en Brasil: <a href="tel:192">192</a> ambulancia (SAMU), <a href="tel:193">193</a> bomberos y guardavidas, <a href="tel:190">190</a> policía.</div>
-      <div>🌤️ Pronóstico: <a href="https://www.windguru.cz/" target="_blank" rel="noopener">Windguru</a> y <a href="https://www.climatempo.com.br/previsao-do-tempo/cidade/4398/bombinhas-sc" target="_blank" rel="noopener">Climatempo Bombinhas</a>.</div>
+      <div>🌤️ Pronóstico: <a href="https://www.windguru.cz/" target="_blank" rel="noopener">Windguru</a> y <a href="https://www.climatempo.com.br/previsao-do-tempo/cidade/377/florianopolis-sc" target="_blank" rel="noopener">Climatempo Florianópolis</a>.</div>
     </div></div></div>`;
 };
 $('#t-inicio').addEventListener('click', e => {
+  const vb = e.target.closest('[data-var]'); if (vb) { if (vb.dataset.var !== VAR) setVariant(vb.dataset.var === 'auto'); return; }
   if (e.target.closest('[data-pbrain]')) pbState.k = 'lluvia';
   const a = e.target.closest('[data-goday]'); if (a) { calState.day = +a.dataset.goday; calState.view = 'dia'; go('calendario'); }
   const m = e.target.closest('[data-gomap]'); if (m) { mapState.day = +m.dataset.gomap; go('mapa'); }
@@ -251,7 +264,7 @@ function actCard(a, i) {
   const moved = a.from !== S.plan[i].fecha;
   return `<div class="act ${moved ? 'moved' : ''}"><div class="time">${a.ini}<small>${a.fin}</small></div><span class="dot"></span>
     <div class="card"><h4><span aria-hidden="true">${a.emo}</span><span>${esc(a.tit)}</span></h4>
-    <div class="lugar">${casa ? '🏠 En casa' : `📍 <a href="${gmaps(a.lugar)}" target="_blank" rel="noopener">${esc(a.lugar.replace(/, (Bombinhas|Florianópolis|Porto Belo) - SC$/, ''))}</a>`}</div>
+    <div class="lugar">${casa ? '🏠 En casa' : `📍 <a href="${gmaps(a.lugar)}" target="_blank" rel="noopener">${esc(a.lugar.replace(/, (Florianópolis|Palhoça) - SC$/, ''))}</a>`}</div>
     <div class="meta"><span class="chip">🚗 ${esc(a.viaje)}</span>${(() => { const p = OUTDOOR.has(a.pid) ? 0 : hourRain(S.plan[i].fecha, a.ini, a.fin); return p >= 50 ? `<span class="chip coral">🌧️ ${p}% de lluvia a esa hora</span>` : ''; })()}${costChip(a)}${moved ? `<span class="chip plain">Movida desde el ${esc(S.plan[dayIdx(a.from)]?.label || '')}</span>` : ''}</div>
     <p>${esc(a.det)}</p>${items}
     <div class="tools"><select data-move="${a.id}" aria-label="Pasar a otro día" style="width:auto;max-width:100%;padding:5px 8px;font-size:13px;border-radius:999px"><option value="">↪ Pasar a otro día…</option>${opts}</select>
@@ -282,12 +295,12 @@ function bringList(k) {
   return d.acts.map(a => `<div class="row"><span>${a.ini} ${a.emo} ${esc(a.tit)}</span><button class="btn sm pri" data-bringact="${a.id}">Traer</button></div>`).join('');
 }
 function calWeek() {
-  const weeks = [['2027-02-13', '2027-02-19'], ['2027-02-20', '2027-02-26'], ['2027-02-27', '2027-02-27']];
-  const w = calState.week ?? Math.min(2, Math.floor(calState.day / 7));
+  const weeks = [['2027-02-12', '2027-02-15'], ['2027-02-16', '2027-02-20']];
+  const w = calState.week ?? Math.min(1, Math.floor(calState.day / 4));
   calState.week = w;
   const [a, b] = weeks[w];
   const cols = S.plan.map((d, k) => [d, k]).filter(([d]) => d.fecha >= a && d.fecha <= b);
-  return `<div class="seg" style="max-width:420px">${['13 al 19', '20 al 26', 'Sáb 27'].map((l, k) => `<button data-week="${k}" aria-pressed="${k === w}">${l}</button>`).join('')}</div>
+  return `<div class="seg" style="max-width:420px">${['Vie 12 al lun 15', 'Mar 16 al sáb 20'].map((l, k) => `<button data-week="${k}" aria-pressed="${k === w}">${l}</button>`).join('')}</div>
    <p class="sub" style="margin-top:-6px">En la compu podés arrastrar una actividad a otra columna. En el celu, tocala y usá “Pasar a otro día”.</p>
    <div class="week">${cols.map(([d, k]) => `<div class="wcol" data-drop="${k}"><h5><span>${esc(d.label)}</span><button data-open="${k}">Abrir</button></h5>
      ${d.acts.map(x => `<div class="wact" draggable="true" data-drag="${x.id}" data-open="${k}"><b>${x.ini}</b>${x.emo} ${esc(x.tit)}</div>`).join('')}</div>`).join('')}</div>`;
@@ -348,7 +361,7 @@ function addActDialog() {
     if (dlg.returnValue === 'ok') {
       const f = new FormData($('form', dlg)); const pid = f.get('pid'); const P = PLACES[pid];
       const d = S.plan[calState.day];
-      d.acts.push({ id: 'c' + uid(), ini: f.get('ini'), fin: f.get('fin'), emo: '⭐', tit: f.get('tit'), lugar: P.n + (P.floripa ? ', Florianópolis - SC' : ', Bombinhas - SC'), pid, viaje: 'Ver Tiempos de viaje', det: f.get('det') || '', items: [], from: d.fecha, custom: true });
+      d.acts.push({ id: 'c' + uid(), ini: f.get('ini'), fin: f.get('fin'), emo: '⭐', tit: f.get('tit'), lugar: P.n + ', Florianópolis - SC', pid, viaje: 'Ver Tiempos de viaje', det: f.get('det') || '', items: [], from: d.fecha, custom: true });
       sortActs(d); save('plan'); renderers.calendario(); toast('Actividad agregada');
     }
     dlg.remove();
@@ -387,7 +400,7 @@ function drawMap() {
   });
   // casa
   lyr.base = L.layerGroup().addTo(map);
-  L.marker(coord('casa'), { icon: icon('home', '🏠'), zIndexOffset: 1000 }).bindPopup('<b>Casa</b><br>R. Moldavina 111, Mariscal. Punto de partida.').addTo(lyr.base);
+  L.marker(coord('casa'), { icon: icon('home', '🏠'), zIndexOffset: 1000 }).bindPopup('<b>Casa</b><br>Rua Prof. Ademir Francisco 168, Barra da Lagoa. Punto de partida.').addTo(lyr.base);
   const bounds = [coord('casa')];
   if (mapState.all) {
     const seen = new Set();
@@ -451,8 +464,8 @@ renderers.lugares = function () {
       <div class="body"><h3>${esc(p.nombre)}</h3>
       <div class="chips"><span class="chip">🚗 ${esc(p.tiempo)}</span><span class="chip plain">${esc(p.tipo)}</span><span class="chip ${p.dif === 'Media' ? 'coral' : 'plain'}">Dificultad: ${esc(p.dif)}</span></div>
       <p>${esc(p.desc)}</p><ul>${p.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      <div class="sub"><b>Costo:</b> ${esc(p.costo)}<br><b>En el plan:</b> ${esc(p.dias)}</div>
-      <div class="links"><button data-showmap="${esc(p.pid)}">Ver en el mapa</button><a href="${gmaps(PLACES[p.pid].q)}" target="_blank" rel="noopener">Google Maps ↗</a><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.nombre + ' Bombinhas')}" target="_blank" rel="noopener">Más fotos ↗</a></div></div></article>`).join('')}</div>
+      <div class="sub"><b>Costo:</b> ${esc(p.costo)}<br><b>En el plan:</b> ${esc(p['dias_' + VAR])}</div>
+      <div class="links"><button data-showmap="${esc(p.pid)}">Ver en el mapa</button><a href="${gmaps(PLACES[p.pid].q)}" target="_blank" rel="noopener">Google Maps ↗</a><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.nombre + ' Florianópolis')}" target="_blank" rel="noopener">Más fotos ↗</a></div></div></article>`).join('')}</div>
     <div class="sec-h" style="margin-top:28px"><h2>Tiempos de viaje desde la casa</h2><span class="sub">Aproximados, sin tráfico. En febrero sumá 10-20 min en horas pico.</span></div>
     <div class="card">${rows.map(r => `<div class="trow"><div class="top"><b>${esc(r.d)}</b><span class="money">${esc(r.first)}</span></div><div class="tb"><i style="width:${Math.max(4, r.m / max * 100)}%"></i></div><div class="how">${esc(r.how)}</div></div>`).join('')}</div>`;
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); mountPhotos(e.target, e.target.dataset.fq); } }), { rootMargin: '200px' }) : null;
@@ -466,10 +479,10 @@ renderers.comer = function () {
   const r = D.rests[curRest] || D.rests[0];
   const body = r.blocks.map(b => b.t === 'h' ? `<h4>${esc(b.x.replace(/:$/, ''))}</h4>` : b.t === 'p' ? `<p>${esc(b.x)}</p>` :
     `<div>${b.cols !== 'Precio' ? `<div class="sub" style="text-align:right">${esc(b.cols)}</div>` : ''}${b.rows.map(([n, p, d]) => `<div class="dish"><b>${esc(n)}</b><span class="p">${esc(p)}</span>${d ? `<small>${esc(d)}</small>` : ''}</div>`).join('')}</div>`).join('');
-  $('#t-comer').innerHTML = `<div class="sec-h"><h2>Restaurantes y cartas</h2><span class="sub">Precios en R$ · casi todos cobran 10% de servicio</span></div>
+  $('#t-comer').innerHTML = `<div class="sec-h"><h2>Dónde comer</h2><span class="sub">Precios en R$ · casi todos cobran 10% de servicio</span></div>
     <p class="note">${esc(D.notas_rest[1])}</p>
     <div class="rpick">${D.rests.map((x, i) => `<button data-r="${i}" aria-pressed="${x === r}">${esc(x.nombre)}</button>`).join('')}</div>
-    <div class="card menu"><h3>${esc(r.nombre)}</h3><div class="chips" style="margin-bottom:6px"><span class="chip">🚗 ${esc(r.tiempo)}</span><span class="chip plain">${esc(r.para)}</span><span class="chip coral">En el plan: ${esc(r.dia)}</span></div>
+    <div class="card menu"><h3>${esc(r.nombre)}</h3><div class="chips" style="margin-bottom:6px"><span class="chip">🚗 ${esc(r.tiempo)}</span><span class="chip plain">${esc(r.para)}</span><span class="chip coral">En el plan: ${esc(r['dia_' + VAR])}</span></div>
     ${body}<p class="btns" style="margin-top:14px"><a class="btn sm" href="${gmaps(r.mapa)}" target="_blank" rel="noopener">Google Maps ↗</a><button class="btn sm" data-showmap="${r.pid}">Ver en el mapa</button><button class="btn sm" data-conv>💱 Convertir precios</button></p></div>
     <div class="card" style="margin-top:14px"><h3>Glosario rápido</h3><div class="gloss">${D.glosario.map(([a, b]) => `<div><b>${esc(a)}:</b> ${esc(b || '')}</div>`).join('')}</div></div>`;
 };
@@ -480,7 +493,7 @@ $('#t-comer').addEventListener('click', e => {
 });
 
 /* =============== SÚPER =============== */
-const supTime = b => b === 'Mariscal' ? '5 min a pie' : b === 'Canto Grande' ? '5-10 min en auto' : b === 'Bombas' ? '~10 min en auto' : '~15 min en auto';
+const supTime = b => b === 'Barra da Lagoa' ? '5 min a pie' : '~20 min en auto o Uber';
 renderers.super = function () {
   const all = D.compras.map((c, i) => ({ k: 'b' + i, p: c.p, sub: `${c.q} × ${c.u} · ref. ${R(c.pu)} c/u`, m: c.q * c.pu })).concat(S.extraCompras.map(x => ({ k: x.k, p: x.p, sub: x.from ? 'Para: ' + x.from : 'Agregado', m: 0, extra: true })));
   const left = all.filter(x => !S.compras[x.k]).length;
@@ -492,7 +505,7 @@ renderers.super = function () {
       <div class="btns" style="margin-top:10px"><button class="btn sm" data-clear>Destildar todo</button></div></div>
     <div class="card"><h3>Dónde comprar</h3><div style="display:grid;gap:14px">${D.supers.map(s => `<div class="sup"><h4>${esc(s.n)}</h4><div class="d">${esc(s.dir)} · ${esc(s.barrio)}</div>
       <div class="chips"><span class="chip">🚗 ${supTime(s.barrio)}</span><span class="chip plain">${esc(s.tipo)}</span></div>
-      <div style="font-size:14px">${esc(s.nota)} · <a href="${gmaps(s.n + ' ' + s.dir + ' Bombinhas')}" target="_blank" rel="noopener">Mapa ↗</a></div></div>`).join('')}</div></div></div>`;
+      <div style="font-size:14px">${esc(s.nota)} · <a href="${gmaps(s.n + ' ' + s.dir + ' ' + s.barrio + ' Florianópolis')}" target="_blank" rel="noopener">Mapa ↗</a></div></div>`).join('')}</div></div></div>`;
 };
 $('#t-super').addEventListener('change', e => { const c = e.target.closest('[data-c]'); if (c) { S.compras[c.dataset.c] = c.checked; save('compras'); renderers.super(); } });
 $('#t-super').addEventListener('submit', e => { e.preventDefault(); const v = e.target.p.value.trim(); if (v) { S.extraCompras.push({ k: 'x' + uid(), p: v }); save('extraCompras'); renderers.super(); } });
@@ -566,23 +579,23 @@ $('#t-conversor').addEventListener('change', e => { if (e.target.id === 'cvFrom'
 $('#t-conversor').addEventListener('click', e => { const q = e.target.closest('[data-q]'); if (q) { conv.amt = q.dataset.q; renderers.conversor(); } if (e.target.closest('[data-refresh]')) { S.rates.manual = false; fetchRates(true); } });
 
 /* =============== GASTOS =============== */
-const GCATS = ['Supermercado', 'Comidas afuera', 'Excursiones', 'Actividades', 'Transporte local', 'Extras e imprevistos'];
+const GCATS = D.cats;
 const gState = { edit: null };
 renderers.gastos = function () {
   const tot = S.gastos.reduce((s, g) => s + g.brl, 0); const B = D.budget; const left = B - tot;
-  const t = todayISO(); const remDays = t < TRIP0 ? 15 : t > TRIP1 ? 0 : S.plan.length - Math.max(0, dayIdx(t));
+  const t = todayISO(); const remDays = t < TRIP0 ? S.plan.length : t > TRIP1 ? 0 : S.plan.length - Math.max(0, dayIdx(t));
   const byCat = GCATS.map(c => [c, S.gastos.filter(g => g.cat === c).reduce((s, g) => s + g.brl, 0)]);
   const byWho = S.settings.names.map(n => [n, S.gastos.filter(g => g.quien === n).reduce((s, g) => s + g.brl, 0)]);
   const maxC = Math.max(1, ...byCat.map(x => x[1]));
   const groups = {}; S.gastos.slice().sort((a, b) => b.fecha.localeCompare(a.fecha) || b.ts - a.ts).forEach(g => (groups[g.fecha] = groups[g.fecha] || []).push(g));
   const defDate = t < TRIP0 || t > TRIP1 ? TRIP0 : t;
-  $('#t-gastos').innerHTML = `<div class="sec-h"><h2>Control de gastos</h2><span class="sub">Presupuesto ${R(B)} para los dos</span></div>
+  $('#t-gastos').innerHTML = `<div class="sec-h"><h2>Control de gastos</h2><span class="sub">Presupuesto ${R(B)} (US$ ${D.budget_usd}) para los dos</span></div>
    <div class="two"><div class="stack">
      <div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:10px"><div><div class="sub">Gastado</div><div class="big">${R(tot)}</div></div><div style="text-align:right"><div class="sub">Queda</div><div class="big" style="font-size:26px;color:${left < 0 ? 'var(--coral)' : 'var(--green)'}">${R(left)}</div></div></div>
        <div class="meter">${byCat.map(([c, v]) => `<i style="width:${v / B * 100}%;background:${catColor(c)}"></i>`).join('')}</div>
        <p class="sub" style="margin:10px 0 0">${remDays ? `Para ${remDays} día${remDays > 1 ? 's' : ''} que quedan: <b>${R(Math.max(0, left) / remDays)} por día</b>.` : 'Viaje terminado.'}</p></div>
      <div class="card"><h3>${gState.edit ? 'Editar gasto' : 'Anotar un gasto'}</h3><form id="gForm" class="form">
-       <label class="f full">Concepto<input name="concepto" required placeholder="Ej.: Almuerzo Mestre das Águas"></label>
+       <label class="f full">Concepto<input name="concepto" required placeholder="Ej.: Almuerzo en la Costa da Lagoa"></label>
        <label class="f">Monto<input name="monto" type="number" inputmode="decimal" step="any" min="0" required></label>
        <label class="f">Moneda<select name="moneda"><option value="BRL">R$ reales</option><option value="ARS">$ pesos</option><option value="USD">US$ dólares</option></select></label>
        <label class="f">Categoría<select name="cat">${GCATS.map(c => `<option>${c}</option>`).join('')}</select></label>
@@ -612,7 +625,7 @@ $('#t-gastos').addEventListener('click', e => {
   if (e.target.closest('[data-csv]')) {
     const rows = [['Fecha', 'Concepto', 'Categoría', 'Pagó', 'Medio', 'Moneda', 'Monto', 'Monto R$']].concat(S.gastos.map(g => [g.fecha, g.concepto, g.cat, g.quien, g.medio, g.moneda, g.monto, g.brl]));
     const csv = rows.map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(';')).join('\n');
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = 'gastos-bombinhas.csv'; a.click();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = 'gastos-floripa.csv'; a.click();
   }
 });
 function confirmInline(btn) { if (btn.dataset.sure) return true; btn.dataset.sure = 1; btn.textContent = '¿Seguro?'; setTimeout(() => { if (btn.isConnected) { delete btn.dataset.sure; btn.textContent = '🗑'; } }, 2500); return false; }
@@ -635,6 +648,7 @@ renderers.ajustes = function () {
   const maxd = Math.max(...S.plan.map(dayCost));
   $('#t-ajustes').innerHTML = `<div class="sec-h"><h2>Ajustes</h2></div><div class="stack">
    <div class="card">
+     <div class="setting"><span><b>Plan con auto (12 al 17)</b><small>Cambia el calendario, el mapa y el presupuesto a la versión con el alquiler de Movida.</small></span><label class="switch"><input type="checkbox" id="setAuto" ${st.auto ? 'checked' : ''}><i></i></label></div>
      <div class="setting"><span><b>Mostrar el gasto estimado</b><small>Agrega los montos estimados en el calendario y el presupuesto de abajo.</small></span><label class="switch"><input type="checkbox" id="setBudget" ${st.showBudget ? 'checked' : ''}><i></i></label></div>
      <div class="setting"><span><b>Nombres</b><small>Para anotar quién pagó cada gasto.</small></span><span style="display:flex;gap:6px;max-width:260px"><input id="n0" value="${esc(st.names[0])}" aria-label="Nombre 1"><input id="n1" value="${esc(st.names[1])}" aria-label="Nombre 2"></span></div>
      <div class="setting"><span><b>Tema</b></span><select id="setTheme" style="width:auto">${[['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Oscuro']].map(([k, l]) => `<option value="${k}" ${st.theme === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
@@ -643,7 +657,7 @@ renderers.ajustes = function () {
      <div class="meter">${D.cats.map(c => `<i style="width:${D.totals[c] / D.budget * 100}%;background:${catColor(c)}"></i>`).join('')}</div>
      <div class="legend">${D.cats.map(c => `<div class="row"><span class="sw" style="background:${catColor(c)}"></span><span>${esc(c)}</span><span class="money">${R(D.totals[c])}</span></div>`).join('')}</div>
      <h3 style="margin-top:18px">Por día (con los cambios que hicieron)</h3><div class="daylist">${S.plan.map(d => `<div class="row"><b>${esc(d.label)}</b><span>${esc(d.titulo)}<div style="height:6px;border-radius:999px;background:var(--accent);opacity:.7;margin-top:4px;width:${Math.max(3, dayCost(d) / maxd * 100)}%"></div></span><span class="money">${R(dayCost(d))}</span></div>`).join('')}</div>
-     <p class="sub" style="margin:12px 0 0">Incluye protector solar (R$ 65) y R$ 300 de imprevistos. Precios de súper estimados (±15%).</p></div>` : ''}
+     <p class="sub" style="margin:12px 0 0">Presupuesto US$ ${D.budget_usd} a R$ ${fmt(D.usd_brl, 2)} por dólar. Incluye protector solar (R$ 70) y R$ 350 de imprevistos. Precios de súper estimados (±15%).${VAR === 'auto' ? ' El alquiler del auto es estimado: reemplazalo por tu cotización.' : ''}</p></div>` : ''}
    <div class="card"><h3>Compartir con tu pareja</h3><p class="sub" style="margin:0 0 10px">Todo se guarda en cada teléfono. Para pasar los cambios del calendario, los gastos y la lista, mandale este link: al abrirlo se suman en su teléfono.</p>
      <div class="btns"><button class="btn pri sm" data-share>📤 Compartir mis datos</button><button class="btn sm" data-copy>Copiar código</button></div>
      <label class="f" style="margin-top:12px">Pegar un código recibido<textarea id="impCode" placeholder="Pegá acá el código"></textarea></label>
@@ -657,13 +671,14 @@ renderers.ajustes = function () {
 };
 $('#t-ajustes').addEventListener('change', e => {
   const st = S.settings;
+  if (e.target.id === 'setAuto') { setVariant(e.target.checked); return; }
   if (e.target.id === 'setBudget') { st.showBudget = e.target.checked; save('settings'); renderers.ajustes(); }
   if (e.target.id === 'setTheme') { st.theme = e.target.value; save('settings'); applyTheme(); }
   if (e.target.id === 'n0' || e.target.id === 'n1') { st.names = [$('#n0').value.trim() || 'Persona 1', $('#n1').value.trim() || 'Persona 2']; save('settings'); toast('Nombres guardados'); }
 });
 $('#t-ajustes').addEventListener('click', async e => {
   const t = e.target;
-  if (t.closest('[data-share]')) { const url = location.origin + location.pathname + '#import=' + exportCode(); if (navigator.share) { try { await navigator.share({ title: 'Bombinhas 2027', text: 'Mis cambios del viaje', url }); } catch (er) {} } else { try { await navigator.clipboard.writeText(url); toast('Link copiado'); } catch (er) { prompt('Copiá este link', url); } } }
+  if (t.closest('[data-share]')) { const url = location.origin + location.pathname + '#import=' + exportCode(); if (navigator.share) { try { await navigator.share({ title: 'Floripa 2027', text: 'Mis cambios del viaje', url }); } catch (er) {} } else { try { await navigator.clipboard.writeText(url); toast('Link copiado'); } catch (er) { prompt('Copiá este link', url); } } }
   if (t.closest('[data-copy]')) { try { await navigator.clipboard.writeText(exportCode()); toast('Código copiado'); } catch (er) { $('#impCode').value = exportCode(); toast('Código en el cuadro de abajo'); } }
   const im = t.closest('[data-imp]'); if (im) { try { importCode($('#impCode').value, im.dataset.imp); toast('Importado'); renderers.ajustes(); } catch (er) { toast('Código inválido'); } }
   if (t.closest('[data-saverates]')) { const b = +$('#rBrl').value; if (b > 0) S.rates.brlUsd = 1 / b; $$('[data-rk]').forEach(i => { if (+i.value > 0) S.rates.arsUsd[i.dataset.rk] = +i.value; }); S.rates.manual = true; S.rates.at = Date.now(); save('rates'); toast('Cotizaciones guardadas'); }
