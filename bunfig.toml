@@ -1,0 +1,19 @@
+[lint.globals]
+# Scripts clásicos: cada archivo deja su global para los que cargan después.
+L = "readonly" # Leaflet, desde unpkg
+D = "readonly" # js/data.js
+FOTOS = "readonly" # js/fotos.js
+SLIDES = "readonly" # js/slides.js
+PLACES = "readonly" # js/content.js
+ZONES = "readonly"
+PLANB = "readonly"
+RECETAS = "readonly"
+ic = "readonly" # js/icons.js
+
+[fmt]
+singleQuote = true
+printWidth = 120
+ignorePatterns = ["js/data.js"] # generado
+
+[lint.rules]
+no-empty = ["warn", { allowEmptyCatch = true }]

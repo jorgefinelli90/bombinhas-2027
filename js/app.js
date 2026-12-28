@@ -1,7 +1,9 @@
 /* Floripa 2027 — webapp del viaje. Todo se guarda en el teléfono (localStorage). */
 (function () {
 'use strict';
+/** @type {(s: string, el?: any) => any} */
 const $ = (s, el = document) => el.querySelector(s);
+/** @type {(s: string, el?: any) => any[]} */
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (n, d = 0) => Number(n || 0).toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -12,11 +14,12 @@ const ICO = {}; Object.values(D.variants).forEach(v => v.days.forEach(d => d.act
 const aIco = a => ic(a.ico || ICO[a.tit] || 'estrella');
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('flori.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('flori.' + k, JSON.stringify(v)); } catch (e) {} },
-  del(k) { try { localStorage.removeItem('flori.' + k); } catch (e) {} },
+  get(k, d) { try { const v = localStorage.getItem('flori.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('flori.' + k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem('flori.' + k); } catch {} },
 };
-const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2200); };
+let toastTimer;
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2200); };
 const CC = ['var(--c0)', 'var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)'];
 const catColor = c => CC[D.cats.indexOf(c)] || 'var(--muted)';
 const gmaps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
@@ -79,7 +82,7 @@ function scene(sc, u) {
   for (let k = 0; k < (sc.islands && !sc.bigisland ? sc.islands : 0); k++) { const x = 150 + k * 38; s += `<path d="M${x - 16} ${hz + 1} Q${x} ${hz - 14} ${x + 16} ${hz + 1}Z" fill="#3c7a62"/>`; }
   s += `<rect y="${hz}" width="${W}" height="${H - hz}" fill="url(#w${u})"/>`;
   for (let k = 0; k < (sc.wave ?? 2) + 1; k++) { const y = hz + 14 + k * 14; s += `<path d="M0 ${y} q20 -5 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#fff" stroke-opacity="${.45 - k * .08}" stroke-width="1.6" fill="none"/>`; }
-  if (sc.boats) [[90, 128, '#e24d3a'], [230, 134, '#f2c14e']].forEach(([x, y, c]) => { s += `<path d="M${x} ${y} h28 l-5 7 h-18z" fill="${c}"/><line x1="${x + 14}" y1="${y}" x2="${x + 14}" y2="${y - 16}" stroke="#444"/><path d="M${x + 15} ${y - 15} l10 13 h-10z" fill="#fff"/>`; });
+  if (sc.boats) /** @type {[number, number, string][]} */ ([[90, 128, '#e24d3a'], [230, 134, '#f2c14e']]).forEach(([x, y, c]) => { s += `<path d="M${x} ${y} h28 l-5 7 h-18z" fill="${c}"/><line x1="${x + 14}" y1="${y}" x2="${x + 14}" y2="${y - 16}" stroke="#444"/><path d="M${x + 15} ${y - 15} l10 13 h-10z" fill="#fff"/>`; });
   if (sc.dunes) s += `<path d="M0 ${hz + 2} C60 ${hz - 40} 130 ${hz - 52} 190 ${hz - 18} C230 ${hz - 34} 280 ${hz - 30} ${W} ${hz - 6} V${hz + 2}Z" fill="#f1dfb4"/><path d="M60 ${hz - 30} q40 10 70 -8" stroke="#d9c08a" stroke-width="2" fill="none"/>`;
   if (sc.bridge) { s += `<path d="M30 ${hz - 6} H290" stroke="#c9d3d8" stroke-width="4"/><rect x="108" y="${hz - 62}" width="6" height="58" fill="#c9d3d8"/><rect x="206" y="${hz - 62}" width="6" height="58" fill="#c9d3d8"/><path d="M30 ${hz - 8} Q70 ${hz - 20} 111 ${hz - 62} Q160 ${hz - 14} 209 ${hz - 62} Q250 ${hz - 20} 290 ${hz - 8}" stroke="#e8eef0" stroke-width="2.5" fill="none"/>`; for (let x = 125; x < 200; x += 12) s += `<line x1="${x}" y1="${hz - 6}" x2="${x}" y2="${hz - 6 - Math.max(4, 48 - Math.abs(x - 160) * .9)}" stroke="#e8eef0" stroke-width="1"/>`; }
   if (sc.lighthouse) s += `<rect x="62" y="${hz - 58}" width="12" height="40" fill="#fff"/><rect x="62" y="${hz - 46}" width="12" height="8" fill="#d4573b"/><path d="M59 ${hz - 58} h18 l-9 -9z" fill="#d4573b"/>`;
@@ -150,10 +153,11 @@ function openSlides(idx) {
     dlg.addEventListener('cancel', e => { e.preventDefault(); shut(); });
     dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight' && cur < sl.length - 1) { e.preventDefault(); to(cur + 1); } if (e.key === 'ArrowLeft' && cur) { e.preventDefault(); to(cur - 1); } });
     dlg.addEventListener('click', e => {
-      if (e.target.closest('[data-slx]')) shut();
-      else if (e.target.closest('[data-slprev]')) to(cur - 1);
-      else if (e.target.closest('[data-slnext]')) { if (cur < sl.length - 1) to(cur + 1); else shut(() => openSlides((idx + 1) % D.playas.length)); }
-      else if (e.target.closest('[data-slmap]')) shut(() => showOnMap(p.pid));
+      const t = /** @type {Element} */ (e.target);
+      if (t.closest('[data-slx]')) shut();
+      else if (t.closest('[data-slprev]')) to(cur - 1);
+      else if (t.closest('[data-slnext]')) { if (cur < sl.length - 1) to(cur + 1); else shut(() => openSlides((idx + 1) % D.playas.length)); }
+      else if (t.closest('[data-slmap]')) shut(() => showOnMap(p.pid));
     });
     paint(); tr.focus({ preventScroll: true });
   });
@@ -174,7 +178,7 @@ async function geocodeAll(onEach) {
       const j = await r.json();
       if (j[0]) { S.geo[k] = [+(+j[0].lat).toFixed(5), +(+j[0].lon).toFixed(5)]; } else S.geo['_no_' + k] = 1;
       save('geo'); onEach && onEach(k);
-    } catch (e) { break; }
+    } catch { break; }
     await new Promise(r => setTimeout(r, 1100));
   }
   geoRunning = false;
@@ -198,13 +202,13 @@ async function fetchWeather(force) {
     const j = await fetch(u).then(r => r.json());
     if (!j.daily) throw new Error('wx');
     let waves = null;
-    try { const m = await fetch('https://marine-api.open-meteo.com/v1/marine?latitude=-27.57&longitude=-48.40&timezone=America%2FSao_Paulo&forecast_days=8&daily=wave_height_max').then(r => r.json()); if (m.daily) waves = m.daily; } catch (e) {}
+    try { const m = await fetch('https://marine-api.open-meteo.com/v1/marine?latitude=-27.57&longitude=-48.40&timezone=America%2FSao_Paulo&forecast_days=8&daily=wave_height_max').then(r => r.json()); if (m.daily) waves = m.daily; } catch {}
     const days = {}; j.daily.time.forEach((t, i) => { days[t] = { code: j.daily.weather_code[i], max: j.daily.temperature_2m_max[i], min: j.daily.temperature_2m_min[i], prob: j.daily.precipitation_probability_max[i] ?? 0, mm: j.daily.precipitation_sum[i] ?? 0, uv: j.daily.uv_index_max[i], wind: j.daily.wind_speed_10m_max[i], sunrise: (j.daily.sunrise[i] || '').slice(11), sunset: (j.daily.sunset[i] || '').slice(11), hours: [] }; });
     j.hourly.time.forEach((t, i) => { const d = days[t.slice(0, 10)]; if (d) d.hours.push([+t.slice(11, 13), j.hourly.precipitation_probability[i] ?? 0, j.hourly.precipitation[i] ?? 0]); });
     if (waves) waves.time.forEach((t, i) => { if (days[t]) days[t].wave = waves.wave_height_max[i]; });
     WX = { at: Date.now(), cur: j.current, days }; store.set('wx', WX);
     onWeather(); return WX;
-  } catch (e) { return WX; }
+  } catch { return WX; }
 }
 // lluvia: 'si' (probable), 'quizas' (posible) o null, con la franja horaria
 function rainOf(d) {
@@ -231,6 +235,7 @@ function weatherCard() {
   const t = todayISO();
   if (!WX) return `<div class="card wx"><div class="sub">Clima en Barra da Lagoa</div><p class="sub" style="margin:6px 0 0">Cargando pronóstico…</p></div>`;
   const tm = addDays(t, 1); const c = WX.cur || {};
+  /** @type {any[][]} */
   const alerts = [[t, 'Hoy'], [tm, 'Mañana']].map(([iso, l]) => [iso, l, rainOf(wxDay(iso))]).filter(x => x[2]);
   const k = dayIdx(alerts[0] ? alerts[0][0] : '');
   const alert = alerts.length ? `<div class="wxalert ${alerts.some(a => a[2].level === 'si') ? 'si' : ''}"><span>${alerts.some(a => a[2].storm) ? ic('tormenta') : ic('lluvia')}</span><span>${alerts.map(([, l, r]) => `<b>${l}:</b> ${r.level === 'si' ? 'lluvia probable' : 'puede llover'}${r.when ? ' ' + r.when : ''}`).join('. ')}.
@@ -257,9 +262,9 @@ function onWeather() { heroPill(); if (current === 'inicio') renderers.inicio();
 /* =============== INICIO =============== */
 renderers.inicio = function () {
   const t = todayISO(); const i = dayIdx(t);
-  let top = '';
+  let top;
   if (t < TRIP0) {
-    const days = Math.ceil((new Date(TRIP0 + 'T00:00:00') - new Date(t + 'T00:00:00')) / 864e5);
+    const days = Math.ceil((new Date(TRIP0 + 'T00:00:00').getTime() - new Date(t + 'T00:00:00').getTime()) / 864e5);
     top = `<div class="card"><h3>Faltan</h3><div class="count"><div><b>${days}</b><span class="sub">días</span></div><div><b>${Math.floor(days / 7)}</b><span class="sub">semanas</span></div></div><p class="sub" style="margin:10px 0 0">Llegamos el viernes 12 de febrero de 2027 a las 21 h. Mientras tanto, podés mover actividades en el Calendario y ver el recorrido de cada día en el Mapa.</p></div>`;
   } else if (i >= 0) {
     const d = S.plan[i]; const now = new Date().toTimeString().slice(0, 5);
@@ -409,7 +414,7 @@ function addActDialog() {
   document.body.appendChild(dlg); dlg.showModal();
   dlg.addEventListener('close', () => {
     if (dlg.returnValue === 'ok') {
-      const f = new FormData($('form', dlg)); const pid = f.get('pid'); const P = PLACES[pid];
+      const f = new FormData($('form', dlg)); const pid = f.get('pid'); const P = PLACES[String(pid)];
       const d = S.plan[calState.day];
       d.acts.push({ id: 'c' + uid(), ini: f.get('ini'), fin: f.get('fin'), ico: 'estrella', tit: f.get('tit'), lugar: P.n + ', Florianópolis - SC', pid, viaje: 'Ver Tiempos de viaje', det: f.get('det') || '', items: [], from: d.fecha, custom: true });
       sortActs(d); save('plan'); renderers.calendario(); toast('Actividad agregada');
@@ -465,7 +470,7 @@ function drawMap() {
     lyr.ruta = L.layerGroup();
     const fallback = L.polyline(pts, { color: '#14539a', weight: 4, opacity: .75, dashArray: '6 8' }).addTo(lyr.ruta);
     if (mapState.layers.ruta) lyr.ruta.addTo(map);
-    const legs = []; const dedup = pts.filter((p, k) => !k || p.join() !== pts[k - 1].join());
+    const dedup = pts.filter((p, k) => !k || p.join() !== pts[k - 1].join());
     if (dedup.length > 1) roadRoute(dedup).then(r => { if (!lyr.ruta) return; lyr.ruta.removeLayer(fallback); L.polyline(r.line, { color: '#14539a', weight: 5, opacity: .85 }).addTo(lyr.ruta); $('#routeinfo').textContent = `Recorrido en auto: ~${fmt(r.km, 1)} km en total (ida y vuelta).`; }).catch(() => {});
     $('#stops').innerHTML = `<div class="stop"><span class="num home">${ic('casa')}</span><span><b>Salida desde la casa</b></span><span></span></div>` +
       st.map((s, k) => `<div class="stop"><span class="num ${s.pid === 'casa' ? 'home' : ''}">${s.pid === 'casa' ? ic('casa') : k + 1}</span><span><b>${s.pid === 'casa' ? 'Vuelta a casa' : esc(PLACES[s.pid].n)}</b><br><span class="sub">${s.acts.map(a => `${a.ini} ${esc(a.tit)}`).join(', ')}${s.acts[0] ? `<br>${ic('ruta')} ${esc(s.acts[0].viaje)}` : ''}</span></span><span>${s.pid !== 'casa' ? `<a href="${gmaps(PLACES[s.pid].q)}" target="_blank" rel="noopener" class="btn sm">Ir ${ic('externo')}</a>` : ''}</span></div>`).join('') +
@@ -519,7 +524,7 @@ renderers.lugares = function () {
       <div class="links"><button data-showmap="${esc(p.pid)}">Ver en el mapa</button><a href="${gmaps(PLACES[p.pid].q)}" target="_blank" rel="noopener">Google Maps ${ic('externo')}</a><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.nombre + ' Florianópolis')}" target="_blank" rel="noopener">Más fotos ${ic('externo')}</a></div></div></article>`).join('')}</div>
     <div class="sec-h" style="margin-top:28px"><h2>Tiempos de viaje desde la casa</h2><span class="sub">Aproximados, sin tráfico. En febrero sumá 10-20 min en horas pico.</span></div>
     <div class="card">${rows.map(r => `<div class="trow"><div class="top"><b>${esc(r.d)}</b><span class="money">${esc(r.first)}</span></div><div class="tb"><i style="width:${Math.max(4, r.m / max * 100)}%"></i></div><div class="how">${esc(r.how)}</div></div>`).join('')}</div>`;
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); mountPhotos(e.target, D.playas[e.target.dataset.pi]); } }), { rootMargin: '200px' }) : null;
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); const el = /** @type {HTMLElement} */ (e.target); mountPhotos(el, D.playas[el.dataset.pi]); } }), { rootMargin: '200px' }) : null;
   $$('#t-lugares .ph').forEach(el => io ? io.observe(el) : mountPhotos(el, D.playas[el.dataset.pi]));
   $('#t-lugares').addEventListener('click', e => { const b = e.target.closest('[data-showmap]'); if (b) return showOnMap(b.dataset.showmap); const o = e.target.closest('[data-slides]') || (!e.target.closest('a') && e.target.closest('.ph')); if (o) openSlides(+(o.dataset.slides || o.dataset.pi)); });
 };
@@ -544,7 +549,7 @@ function comerBarra() {
   const l = D.barra.filter(r => (!f.tipo || r.tipo === f.tipo) && (!f.c26 || r.c26));
   // con muy pocos votos la nota dice poco: esos van después
   const pocos = r => r.nota[1] < 20 ? 1 : 0;
-  l.sort((a, b) => !!a.ojo - !!b.ojo || (f.orden === 'precio' ? a.niv - b.niv : 0) || pocos(a) - pocos(b) || b.nota[0] - a.nota[0]);
+  l.sort((a, b) => Number(!!a.ojo) - Number(!!b.ojo) || (f.orden === 'precio' ? a.niv - b.niv : 0) || pocos(a) - pocos(b) || b.nota[0] - a.nota[0]);
   return `<p class="note">${D.barra.length} lugares de Barra da Lagoa, ${D.barra.filter(r => r.c26).length} de ellos con críticas de 2026. En cada uno figura la fecha de la última crítica que pude leer. Casi no hay cartas publicadas, así que los precios llevan su fecha o son una referencia. Confirmen horarios antes de ir.</p>
     <div class="two rbw"><div>
     <div class="rfil"><label class="f">Tipo<select data-f="tipo"><option value="">Todos</option>${tipos.map(t => `<option ${t === f.tipo ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
@@ -649,7 +654,7 @@ async function fetchRates(force) {
     if (Array.isArray(b)) b.forEach(x => { const k = { oficial: 'oficial', tarjeta: 'tarjeta', bolsa: 'mep', blue: 'blue' }[x.casa]; if (k && x.venta) S.rates.arsUsd[k] = x.venta; });
     S.rates.at = Date.now(); S.rates.manual = false; save('rates');
     if (current === 'conversor') renderers.conversor();
-  } catch (e) { if (force) toast('Sin conexión: uso las últimas cotizaciones guardadas'); }
+  } catch { if (force) toast('Sin conexión: uso las últimas cotizaciones guardadas'); }
 }
 const conv = { amt: store.get('convAmt', 100), from: 'BRL', ars: store.get('convArs', 'tarjeta') };
 function toBRL(v, cur) { const usd = cur === 'USD' ? v : cur === 'BRL' ? v * S.rates.brlUsd : v / S.rates.arsUsd[conv.ars]; return usd / S.rates.brlUsd; }
@@ -675,7 +680,7 @@ renderers.conversor = function () {
      <div class="res">${[5, 10, 20, 50, 100, 150, 220, 350].map(n => `<div class="r"><span>R$ ${n}</span><span class="money">$ ${fmt(brlToArs(n))} o US$ ${fmt(n * S.rates.brlUsd, 0)}</span></div>`).join('')}</div>
      <div class="btns" style="margin-top:12px"><button class="btn sm" data-refresh>${ic('refrescar')} Actualizar cotizaciones</button><a class="btn sm" href="#ajustes">Cargar a mano</a></div></div></div>`;
 };
-$('#t-conversor').addEventListener('input', e => { if (e.target.id === 'cvAmt') { conv.amt = e.target.value; store.set('convAmt', conv.amt); const pos = e.target.selectionStart; renderers.conversor(); const i = $('#cvAmt'); i.focus(); try { i.setSelectionRange(pos, pos); } catch (er) {} } });
+$('#t-conversor').addEventListener('input', e => { if (e.target.id === 'cvAmt') { conv.amt = e.target.value; store.set('convAmt', conv.amt); const pos = e.target.selectionStart; renderers.conversor(); const i = $('#cvAmt'); i.focus(); try { i.setSelectionRange(pos, pos); } catch {} } });
 $('#t-conversor').addEventListener('change', e => { if (e.target.id === 'cvFrom') { conv.from = e.target.value; renderers.conversor(); } if (e.target.id === 'cvArs') { conv.ars = e.target.value; store.set('convArs', conv.ars); renderers.conversor(); } });
 $('#t-conversor').addEventListener('click', e => { const q = e.target.closest('[data-q]'); if (q) { conv.amt = q.dataset.q; renderers.conversor(); } if (e.target.closest('[data-refresh]')) { S.rates.manual = false; fetchRates(true); } });
 
@@ -714,7 +719,7 @@ renderers.gastos = function () {
 };
 $('#t-gastos').addEventListener('submit', e => {
   e.preventDefault(); const f = new FormData(e.target); const monto = +f.get('monto'); const moneda = f.get('moneda');
-  const g = { concepto: f.get('concepto').trim(), monto, moneda, brl: Math.round(toBRL(monto, moneda) * 100) / 100, cat: f.get('cat'), fecha: f.get('fecha'), quien: f.get('quien'), medio: f.get('medio') };
+  const g = { concepto: String(f.get('concepto')).trim(), monto, moneda, brl: Math.round(toBRL(monto, moneda) * 100) / 100, cat: f.get('cat'), fecha: f.get('fecha'), quien: f.get('quien'), medio: f.get('medio') };
   if (gState.edit) { Object.assign(S.gastos.find(x => x.id === gState.edit), g); gState.edit = null; toast('Gasto actualizado'); }
   else { S.gastos.push(Object.assign(g, { id: uid(), ts: Date.now() })); toast('Gasto anotado: ' + R2(g.brl)); }
   save('gastos'); renderers.gastos();
@@ -741,7 +746,7 @@ function importCode(code, mode) {
   save('plan'); save('gastos'); save('extraCompras');
 }
 function importFromHash(code) {
-  try { importCode(code); history.replaceState(null, '', location.pathname + '#inicio'); toast('Datos de tu pareja importados'); } catch (e) { toast('El link de importación no es válido'); history.replaceState(null, '', location.pathname + '#inicio'); }
+  try { importCode(code); history.replaceState(null, '', location.pathname + '#inicio'); toast('Datos de tu pareja importados'); } catch { toast('El link de importación no es válido'); history.replaceState(null, '', location.pathname + '#inicio'); }
   route();
 }
 renderers.ajustes = function () {
@@ -779,16 +784,16 @@ $('#t-ajustes').addEventListener('change', e => {
 });
 $('#t-ajustes').addEventListener('click', async e => {
   const t = e.target;
-  if (t.closest('[data-share]')) { const url = location.origin + location.pathname + '#import=' + exportCode(); if (navigator.share) { try { await navigator.share({ title: 'Floripa 2027', text: 'Mis cambios del viaje', url }); } catch (er) {} } else { try { await navigator.clipboard.writeText(url); toast('Link copiado'); } catch (er) { prompt('Copiá este link', url); } } }
-  if (t.closest('[data-copy]')) { try { await navigator.clipboard.writeText(exportCode()); toast('Código copiado'); } catch (er) { $('#impCode').value = exportCode(); toast('Código en el cuadro de abajo'); } }
-  const im = t.closest('[data-imp]'); if (im) { try { importCode($('#impCode').value, im.dataset.imp); toast('Importado'); renderers.ajustes(); } catch (er) { toast('Código inválido'); } }
+  if (t.closest('[data-share]')) { const url = location.origin + location.pathname + '#import=' + exportCode(); if (navigator.share) { try { await navigator.share({ title: 'Floripa 2027', text: 'Mis cambios del viaje', url }); } catch {} } else { try { await navigator.clipboard.writeText(url); toast('Link copiado'); } catch { prompt('Copiá este link', url); } } }
+  if (t.closest('[data-copy]')) { try { await navigator.clipboard.writeText(exportCode()); toast('Código copiado'); } catch { $('#impCode').value = exportCode(); toast('Código en el cuadro de abajo'); } }
+  const im = t.closest('[data-imp]'); if (im) { try { importCode($('#impCode').value, im.dataset.imp); toast('Importado'); renderers.ajustes(); } catch { toast('Código inválido'); } }
   if (t.closest('[data-saverates]')) { const b = +$('#rBrl').value; if (b > 0) S.rates.brlUsd = 1 / b; $$('[data-rk]').forEach(i => { if (+i.value > 0) S.rates.arsUsd[i.dataset.rk] = +i.value; }); S.rates.manual = true; S.rates.at = Date.now(); save('rates'); toast('Cotizaciones guardadas'); }
   if (t.closest('[data-autorates]')) { S.rates.manual = false; fetchRates(true).then(() => toast('Cotizaciones actualizadas')); }
   const rs = t.closest('[data-reset]'); if (rs) { if (!rs.dataset.sure) { rs.dataset.sure = 1; rs.textContent = 'Tocá de nuevo para confirmar'; return; } if (rs.dataset.reset === 'plan') { S.plan = basePlan(); save('plan'); toast('Plan original restaurado'); } else { S.gastos = []; save('gastos'); toast('Gastos borrados'); } renderers.ajustes(); }
 });
 
 /* ---------------- arranque ---------------- */
-document.addEventListener('click', e => { if (e.target.closest('[data-wxx]')) { store.set('wxDismiss', todayISO()); heroPill(); } });
+document.addEventListener('click', e => { if (/** @type {Element} */ (e.target).closest('[data-wxx]')) { store.set('wxDismiss', todayISO()); heroPill(); } });
 route();
 heroPill();
 fetchWeather();
