@@ -39,7 +39,7 @@ window.D = {
 "pid": "aeropuerto",
 "lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
 "viaje": "Estar en Aeroparque 17:00",
-"det": "Vuelo internacional: llegar 2 h antes. Tener a mano la reserva de Booking (5980344313) y la dirección de la casa para migraciones.",
+"det": "Vuelo internacional: llegar 2 h antes. Tener a mano la reserva de Booking y la dirección de la casa para migraciones.",
 "items": [],
 "id": "a1"
 },
@@ -944,7 +944,7 @@ window.D = {
 "pid": "aeropuerto",
 "lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
 "viaje": "Estar en Aeroparque 17:00",
-"det": "Vuelo internacional: llegar 2 h antes. Tener a mano la reserva de Booking (5980344313) y la dirección de la casa para migraciones.",
+"det": "Vuelo internacional: llegar 2 h antes. Tener a mano la reserva de Booking y la dirección de la casa para migraciones.",
 "items": [],
 "id": "a1"
 },

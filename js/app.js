@@ -243,7 +243,7 @@ renderers.inicio = function () {
       <a class="tile" href="#super">${ic('carrito')}<b>Súper</b><small>Dónde comprar y lista</small></a>
     </div>
     <div class="card"><h3>Datos útiles</h3><div style="display:grid;gap:8px;font-size:14px">
-      <div>${ic('casa')} Casa: Rua Prof. Ademir Francisco 168, Barra da Lagoa. A 90 m de la playa. Reserva Booking 5980344313.</div>
+      <div>${ic('casa')} Casa: Rua Prof. Ademir Francisco 168, Barra da Lagoa. A 90 m de la playa.</div>
       <div>${ic('avion')} Ida: vie 12, Aerolíneas AEP 19:00 → FLN 21:00. Vuelta: sáb 20, GOL FLN 15:30 → AEP 17:40.</div>
       ${VAR === 'auto' ? `<div>${ic('auto')} Auto: Movida en el aeropuerto, retiro vie 12 y devolución mié 17. Si no diste el número de vuelo: +55 11 2377-8686 (bus de cortesía).</div>` : ''}
       <div>${ic('bus')} Bus: R$ 7,70 por persona, con Pix en el molinete (no aceptan efectivo). Uber o 99: ~R$ 20-35 por tramo dentro del este de la isla.</div>
