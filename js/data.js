@@ -1873,39 +1873,160 @@ window.D = {
 },
 "supers": [
 {
-"n": "Merx Express Supermercado",
+"n": "Merx Express",
+"g": "cerca",
 "dir": "R. Dorvalina Carolina Florindo, 10",
 "barrio": "Barra da Lagoa",
-"tipo": "Súper chico (express)",
-"nota": "El más cerca: pan, agua, fruta y lo del día"
+"tiempo": "Unos 5 min a pie",
+"tel": "",
+"hor": "Sin horario publicado",
+"tipo": "Súper chico",
+"bien": "",
+"mal": "No encontré críticas propias de esta sucursal.",
+"tips": "El más cercano: pan, agua, fruta y lo del día."
 },
 {
 "n": "Supermercado Oliveira",
-"dir": "Barra da Lagoa (ver mapa)",
+"g": "cerca",
+"dir": "R. Altamiro Barcelos Dutra, 1243",
 "barrio": "Barra da Lagoa",
+"tiempo": "Unos 10 min a pie",
+"tel": "+55 48 3232-7556",
+"hor": "Todos los días de 7:30 a 22 h",
 "tipo": "Súper de barrio",
-"nota": "Alternativa en el barrio para una compra mediana"
+"bien": "Buena variedad y local limpio, según unas 700 reseñas.",
+"mal": "Precios altos, de zona turística, y algún producto de panadería viejo.",
+"tips": "El más completo del barrio para una compra mediana."
 },
 {
-"n": "Supermercado Landinho",
-"dir": "Barra da Lagoa (ver mapa)",
+"n": "Landinho",
+"g": "cerca",
+"dir": "R. Laurindo José de Souza, 508",
 "barrio": "Barra da Lagoa",
+"tiempo": "Camino a la Fortaleza da Barra",
+"tel": "+55 48 3337-5135",
+"hor": "Lunes a sábado de 7 a 22 h, domingo de 8 a 21 h",
 "tipo": "Súper de barrio",
-"nota": "Otra opción en el barrio"
+"bien": "Promedio de 4,2 con 702 votos en Cardapio.",
+"mal": "Opiniones divididas sobre los precios y quejas por productos vencidos o con moho.",
+"tips": "Revisar las fechas de vencimiento."
+},
+{
+"n": "Mercado e Padaria Inove",
+"g": "cerca",
+"dir": "Rod. Jorn. Manoel de Menezes, 3317",
+"barrio": "Barra da Lagoa",
+"tiempo": "Sobre la ruta: ver en el mapa",
+"tel": "",
+"hor": "Lunes a sábado de 7 a 20 h, domingo de 8 a 19 h",
+"tipo": "Mercado y panadería",
+"bien": "",
+"mal": "No encontré críticas.",
+"tips": "Alternativa para el pan y lo básico."
 },
 {
 "n": "Padaria Doce Gula",
+"g": "cerca",
 "dir": "R. Orlando Chaplin, 12",
 "barrio": "Barra da Lagoa",
+"tiempo": "Unos 5 min a pie",
+"tel": "+55 48 3233-5949",
+"hor": "Todos los días de 6:30 a 22 h, viernes hasta 21 h",
 "tipo": "Panadería",
-"nota": "Pan fresco a la mañana"
+"bien": "4,0 con 100 reseñas: gustan el pan, las tortas, la coxinha y los precios.",
+"mal": "Quejas por la atención en la caja y la limpieza. Una reseña dice que no toman crédito.",
+"tips": "Pan fresco a la mañana. Llevar débito o efectivo."
 },
 {
-"n": "Supermercado Imperatriz Lagoa",
+"n": "Imperatriz Lagoa",
+"g": "grande",
 "dir": "R. Manoel Severino de Oliveira, 637",
 "barrio": "Lagoa da Conceição",
-"tipo": "Cadena grande (abrió en 2026)",
-"nota": "Recomendado para la compra grande: carnicería, pescadería, panadería y verdulería"
+"tiempo": "Unos 20 min en auto, o en bus",
+"tel": "",
+"hor": "Todos los días de 7 a 23 h, también feriados",
+"tipo": "Cadena grande, abrió en 2026",
+"bien": "Panadería con café, comida preparada, sushi y pollo al spiedo.",
+"mal": "En la canasta de abajo sale casi 40% más que Fort.",
+"tips": "El súper grande más cercano. Acepta tarjeta y Pix."
+},
+{
+"n": "Merx Lagoa",
+"g": "grande",
+"dir": "Av. Pref. Acácio Garibaldi São Thiago, 55",
+"barrio": "Lagoa da Conceição",
+"tiempo": "Unos 20 min en auto, o en bus",
+"tel": "+55 48 3371-7155",
+"hor": "Todos los días de 7 a 22 h",
+"tipo": "Súper mediano",
+"bien": "Elogian la carne, la verdura y los vinos.",
+"mal": "Lo describen como caro.",
+"tips": "Sirve si ya están paseando por la Lagoa."
+},
+{
+"n": "Fort Atacadista Rio Tavares",
+"g": "grande",
+"dir": "Rod. Dr. Antônio Luiz Moura Gonzaga, 1616",
+"barrio": "Rio Tavares",
+"tiempo": "Unos 30 min en auto, más con tránsito",
+"tel": "+55 48 2108-6360",
+"hor": "De 6 a 24 h hasta el 14 de febrero. Después, confirmar",
+"tipo": "Mayorista",
+"bien": "El más barato en la mayoría de los productos que comparó Procon en diciembre de 2026.",
+"mal": "Está lejos: sin auto, el Uber se come el ahorro.",
+"tips": "Descuentos en verdura y carne martes y miércoles, y en carne los viernes."
+},
+{
+"n": "Fort Atacadista Campeche",
+"g": "grande",
+"dir": "Rod. Francisco Magno Vieira (SC-405)",
+"barrio": "Campeche",
+"tiempo": "Unos 35 min en auto, más con tránsito",
+"tel": "+55 48 4009-0615",
+"hor": "Las 24 horas hasta el 5 de marzo de 2027",
+"tipo": "Mayorista",
+"bien": "La misma cadena y abierto toda la noche.",
+"mal": "Queda lejos de la Barra.",
+"tips": "De paso desde el aeropuerto si alquilan auto."
+},
+{
+"n": "Brasil Atacadista",
+"g": "grande",
+"dir": "Rod. SC-405, 373",
+"barrio": "Rio Tavares",
+"tiempo": "Unos 30 min en auto, más con tránsito",
+"tel": "",
+"hor": "Sin horario verificado",
+"tipo": "Mayorista",
+"bien": "Buenos precios en pollo y porotos.",
+"mal": "Hay reclamos por la atención en Reclame Aqui.",
+"tips": "Compite con Fort, que está en la misma zona."
+},
+{
+"n": "Bistek Costeira",
+"g": "grande",
+"dir": "R. João Câncio Jaques, 49",
+"barrio": "Costeira do Pirajubaé",
+"tiempo": "Unos 35 min en auto, más con tránsito",
+"tel": "",
+"hor": "Sin horario verificado",
+"tipo": "Cadena grande",
+"bien": "Precios parecidos a los mayoristas en la canasta de abajo.",
+"mal": "No encontré críticas con fecha.",
+"tips": "Sirve si pasan por ahí de camino al centro."
+},
+{
+"n": "Angeloni Agronômica",
+"g": "grande",
+"dir": "Av. Gov. Irineu Bornhausen, 5288",
+"barrio": "Agronômica",
+"tiempo": "Unos 40 min en auto",
+"tel": "",
+"hor": "Sin horario verificado",
+"tipo": "Cadena grande",
+"bien": "Tiene mucha variedad.",
+"mal": "El más caro de los cinco que comparó Procon.",
+"tips": "No vale la pena ir a propósito."
 }
 ],
 "compras": [
@@ -2639,7 +2760,7 @@ window.D = {
 "blocks": [
 {
 "t": "p",
-"x": "R. Amaro Coelho, 157, Barra da Lagoa. Gasto típico de R$ 60 a 100 por persona según reseñas de octubre de 2026. Es la cena de despedida del viernes 19 en las dos versiones del plan."
+"x": "R. Amaro Coelho, 157, Barra da Lagoa. Gasto típico de R$ 50 a 120 por persona según una guía de 2026. Es la cena de despedida del viernes 19 en las dos versiones del plan."
 },
 {
 "t": "h",
@@ -2668,7 +2789,7 @@ window.D = {
 },
 {
 "t": "p",
-"x": "Opiniones divididas sobre la calidad: si prefieren ir a lo seguro, O Timoneiro (R. Laurindo José de Souza 205, R$ 80-120 por persona) o Rancho de Canoa (n.º 188, R$ 100-140) están en la misma zona del canal."
+"x": "Críticas de 2026 divididas: en febrero un plato para dos alcanzó para tres, y en mayo se quejaron de una sequência cara y con camarones chicos. Para ir a lo seguro, pidan pescado para compartir. O Timoneiro tiene mejor nota, pero es más caro y queda a 1,9 km."
 }
 ],
 "dia_sin": "Vie 19 (19:30)",
@@ -2928,6 +3049,738 @@ window.D = {
 [
 "Agora Litoral: dólar cierra arriba de R$ 5,70 (6 dic. 2026)",
 "https://agoralitoral.com.br/2026/12/06/dolar-fecha-acima-de-r-570-e-sobe-35-na-semana"
+],
+[
+"TripAdvisor: restaurantes cerca de la playa de Barra da Lagoa",
+"https://www.tripadvisor.com/RestaurantsNear-g303576-d312316-Barra_da_Lagoa_Beach-Florianopolis_State_of_Santa_Catarina.html"
+],
+[
+"Cardapio: restaurantes de Barra da Lagoa",
+"https://cardapio.menu/list/29377627/restaurantes-barra-da-lagoa"
+],
+[
+"Restaurant Guru: Oyama Sushi (nov. 2026)",
+"https://restaurantguru.com/Restaurante-Japones-OYAMA-SUSHI-Florianopolis"
+],
+[
+"Ouviram: dónde comer en Florianópolis (2026)",
+"https://ouviram.com.br/turismo/onde-comer-em-florianopolis"
+],
+[
+"Procon Florianópolis: canasta básica (feb. 2026)",
+"https://informefloripa.com/wp-content/uploads/2026/04/Pesquisa-de-Cesta-Basica-Procon-Floripa.pdf"
+],
+[
+"Fort Atacadista: sucursales y horarios",
+"https://www.fortatacadista.com.br/3036/nossas-lojas"
+],
+[
+"World Orgs: Padaria Doce Gula",
+"https://br.worldorgs.com/cat%C3%A1logo/florian%C3%B3polis/padaria/padaria-e-confeitaria-doce-gula"
+]
+],
+"procon": {
+"cols": [
+"Fort",
+"Brasil",
+"Bistek",
+"Imperatriz",
+"Angeloni"
+],
+"rows": [
+[
+"Arroz 1 kg",
+2.69,
+2.49,
+2.89,
+2.39,
+3.19
+],
+[
+"Porotos negros 1 kg",
+4.38,
+4.19,
+4.29,
+6.49,
+4.99
+],
+[
+"Azúcar 1 kg",
+3.25,
+2.99,
+3.78,
+3.49,
+3.69
+],
+[
+"Café 500 g",
+15.79,
+28.9,
+22.97,
+25.89,
+28.99
+],
+[
+"Fideos 500 g",
+2.39,
+2.48,
+2.59,
+3.49,
+3.59
+],
+[
+"Salsa de tomate 300 g",
+1.98,
+5.78,
+5.99,
+7.99,
+6.99
+],
+[
+"Aceite de soja 900 ml",
+7.28,
+7.28,
+7.47,
+8.39,
+7.99
+],
+[
+"Margarina 500 g",
+3.79,
+6.25,
+7.27,
+6.79,
+6.19
+],
+[
+"Leche 1 L",
+4.78,
+4.69,
+4.47,
+5.39,
+5.49
+],
+[
+"Galletitas de agua",
+3.69,
+5.59,
+4.59,
+7.29,
+7.99
+],
+[
+"Galletitas rellenas",
+2.49,
+2.59,
+3.27,
+2.79,
+3.99
+],
+[
+"Sardinas 125 g",
+4.99,
+6.59,
+5.97,
+6.79,
+6.29
+],
+[
+"Huevos colorados, 30",
+23.98,
+23.9,
+null,
+23.99,
+16.9
+],
+[
+"Pechuga de pollo, kg",
+22.97,
+12.99,
+16.98,
+26.59,
+25.59
+],
+[
+"Pollo entero, kg",
+14.97,
+7.98,
+10.98,
+null,
+17.5
+],
+[
+"Carne picada, kg",
+39.98,
+34.9,
+34.89,
+36.99,
+null
+]
+],
+"canasta": [
+81,
+86,
+86,
+113,
+114
+]
+},
+"barra": [
+{
+"n": "O Timoneiro",
+"tipo": "Mariscos",
+"niv": 3,
+"dir": "R. Laurindo José de Souza, 205",
+"tel": "+55 48 3204-4084",
+"hor": "Todos los días de 11 a 23 h",
+"lejos": "Fortaleza da Barra, a 1,9 km de la playa: 25 min a pie o Uber corto",
+"nota": [
+4.8,
+2047
+],
+"ult": "agosto de 2026",
+"c26": true,
+"res": "El mejor puntuado de la zona, con mesas sobre la laguna.",
+"bien": "Agosto y enero de 2026: elogian la vista al agua, el atardecer y las porciones grandes.",
+"mal": "Enero de 2026: una crítica de 1 estrella por comida sin sabor y otra por demora y camarones chicos. En diciembre de 2025 se quejan de la música alta y de casi 1 hora de espera.",
+"precio": "Caro. En noviembre de 2024 un plato de camarón para dos costaba casi R$ 300.",
+"tips": "Ir temprano para conseguir mesa del lado de la laguna. El 10% de servicio es opcional.",
+"url": "https://www.tripadvisor.com/Restaurant_Review-g303576-d12868617-Reviews-Restaurante_O_Timoneiro-Florianopolis_State_of_Santa_Catarina.html"
+},
+{
+"n": "El Padre Pizzas e Burgers",
+"tipo": "Pizza y hamburguesas",
+"niv": 2,
+"dir": "R. Altamiro Barcelos Dutra, 1275",
+"tel": "+55 48 3232-4341",
+"hor": "Domingo a jueves de 17:45 a 23:30, viernes y sábado hasta 23:45",
+"lejos": "A pie, a unos 500 m de la playa",
+"nota": [
+4.7,
+224
+],
+"ult": "enero de 2026",
+"c26": true,
+"res": "La opción más segura para cenar en el pueblo sin gastar en mariscos.",
+"bien": "Enero de 2026: hamburguesas muy jugosas y abundantes. Noviembre de 2025: “la mejor pizza”, a precio justo.",
+"mal": "El salón es algo oscuro y en septiembre de 2025 hubo una queja por demora en el delivery.",
+"precio": "Precio medio. No encontré la carta con precios.",
+"tips": "Tiene opciones vegetarianas y delivery.",
+"url": "https://www.tripadvisor.com/Restaurant_Review-g303576-d11965172-Reviews-El_Padre_Pizzas_e_Burgers-Florianopolis_State_of_Santa_Catarina.html"
+},
+{
+"n": "Pizzaria La Solana",
+"tipo": "Pizza y hamburguesas",
+"niv": 2,
+"dir": "R. Altamiro Barcelos Dutra, 1429",
+"tel": "+55 48 3232-7434",
+"hor": "Solo cena",
+"lejos": "A pie, a unos 500 m de la playa",
+"nota": [
+4.2,
+98
+],
+"ult": "diciembre de 2026",
+"c26": true,
+"res": "Pizza a la leña con masa de estilo argentino y mucho queso.",
+"bien": "Cuatro críticas de 5 estrellas en 2026 (abril, septiembre, octubre y diciembre).",
+"mal": "El estilo de la pizza divide opiniones entre las críticas más viejas.",
+"precio": "Precio medio. No encontré la carta con precios.",
+"tips": "Hace delivery y tiene opciones vegetarianas.",
+"url": "https://www.tripadvisor.com/Restaurant_Review-g303576-d4602773-Reviews-Pizzaria_La_Solana-Florianopolis_State_of_Santa_Catarina.html"
+},
+{
+"n": "Gabriel do Mar",
+"tipo": "Mariscos",
+"niv": 2,
+"dir": "R. Prof. Abelardo Souza, 23",
+"tel": "+55 48 99119-3812",
+"hor": "Lunes a jueves de 7 a 24 h. De viernes a domingo figura abierto las 24 h",
+"lejos": "A pie, a unos 150 m de la playa",
+"nota": [
+4.3,
+8
+],
+"ult": "diciembre de 2026",
+"c26": true,
+"res": "Pescado a la plancha a precio justo, cerca de la playa.",
+"bien": "Diciembre de 2026: anchova a la plancha, buen ambiente y precio justo. Agosto de 2026: atención muy dedicada.",
+"mal": "Tiene pocas críticas. En 2022 hubo una de 1 estrella por una pizza en mal estado.",
+"precio": "Precio medio, “justo” según las críticas.",
+"tips": "Sirve desayuno, almuerzo y cena. Confirmar el horario nocturno.",
+"url": "https://www.tripadvisor.com/Restaurant_Review-g303576-d21360424-Reviews-Restaurante_Bar_Gabriel_Do_Mar-Florianopolis_State_of_Santa_Catarina.html"
+},
+{
+"n": "Oyama Sushi",
+"tipo": "Sushi y asiática",
+"niv": 2,
+"dir": "R. Angelina Joaquina dos Santos, 58",
+"tel": "+55 48 99632-8013",
+"hor": "Lunes a sábado de 18 a 23 h. Domingo cerrado",
+"lejos": "A pie, en el pueblo",
+"nota": [
+4.7,
+4107,
+"Google"
+],
+"ult": "cerca de septiembre de 2026",
+"c26": true,
+"res": "El sushi mejor puntuado del pueblo, con más de 4.000 votos en Google.",
+"bien": "Tres críticas de 5 estrellas de mediados de 2026 por la comida y la atención. La fecha es aproximada: la página solo dice “hace 2 o 3 meses”.",
+"mal": "No vi quejas en las críticas que pude leer, que son pocas.",
+"precio": "R$ 60 a 120 por persona, según críticas de 2026.",
+"tips": "Reservar o ir a las 18 h. No cuenten con él para el domingo 14.",
+"url": "https://restaurantguru.com/Restaurante-Japones-OYAMA-SUSHI-Florianopolis"
+},
+{
+"n": "Rancho de Canoa",
+"tipo": "Mariscos",
+"niv": 3,
+"dir": "R. Laurindo José de Souza, 188",
+"tel": "+55 48 3232-3639",
+"hor": "Todos los días de 11 a 23 h",
+"lejos": "Fortaleza da Barra, a 1,9 km de la playa: 25 min a pie o Uber corto",
+"nota": [
+4.5,
+480
+],
+"ult": "julio de 2026",
+"c26": true,
+"res": "Vecino de O Timoneiro, con música en vivo.",
+"bien": "Mayo de 2026: 5 estrellas por el lenguado. Diciembre de 2025: muy buenos el siri y la moqueca.",
+"mal": "Marzo de 2026: camarones sin sabor y mal limpios. Julio de 2026: servicio desorganizado.",
+"precio": "Caro. En mayo de 2025 seis personas pagaron R$ 950, unos R$ 160 cada una.",
+"tips": "Los fines de semana cuesta conseguir mesa.",
+"url": "https://cardapio.menu/restaurants/florianopolis/rancho-de-canoa"
+},
+{
+"n": "Ponta das Caranhas",
+"tipo": "Mariscos",
+"niv": 3,
+"dir": "Rod. Jorn. Manoel de Menezes, 2377",
+"tel": "+55 48 3232-3076",
+"hor": "Lunes a sábado de 11 a 24 h, domingo hasta 23 h",
+"lejos": "A 2,4 km, camino a la Praia Mole: mejor en Uber o auto",
+"nota": [
+4.5,
+1372
+],
+"ult": "diciembre de 2026",
+"c26": true,
+"res": "Clásico sobre la laguna para una comida especial.",
+"bien": "Diciembre y marzo de 2026: 5 estrellas, buen pescado a la milanesa. Diciembre de 2025: “la mejor comida”, con ostras.",
+"mal": "Septiembre de 2026: 40 minutos de espera y plato tibio. Octubre de 2025: más caro que los vecinos.",
+"precio": "Caro. En 2024 la moqueca de camarón costaba R$ 252 y el pulpo R$ 198.",
+"tips": "Tiene estacionamiento.",
+"url": "https://cardapio.menu/restaurants/florianopolis/ponta-das-caranhas"
+},
+{
+"n": "2 Irmãos",
+"tipo": "Mariscos",
+"niv": 2,
+"dir": "R. Amaro Coelho, 157",
+"tel": "+55 48 3232-3106",
+"hor": "Domingo de 11 a 19 h, lunes a jueves de 11 a 21 h, viernes y sábado de 11 a 22 h",
+"lejos": "A pie, a unos 150 m de la playa",
+"nota": [
+4.2,
+661
+],
+"ult": "mayo de 2026",
+"c26": true,
+"res": "Abierto desde 1949, frente al mar. Es la cena del viernes 19 en el plan.",
+"bien": "Febrero de 2026: un plato para dos alcanzó para tres. Las porciones son enormes.",
+"mal": "Mayo de 2026: una crítica de 2 estrellas dice que la sequência de camarão es cara, mala y con camarones chicos.",
+"precio": "R$ 50 a 120 por persona, según una guía de 2026.",
+"tips": "Mejor un plato de pescado para compartir que la sequência. El domingo cierra a las 19 h.",
+"url": "https://www.tripadvisor.com/Restaurant_Review-g303576-d2626326-Reviews-Restaurante_Dois_Irmaos-Florianopolis_State_of_Santa_Catarina.html"
+},
+{
+"n": "Stack Restaurante",
+"tipo": "Buffet y comida casera",
+"niv": 1,
+"dir": "R. Prof. Abelardo Souza, 163",
+"tel": "+55 48 99122-2171",
+"hor": "Todos los días de 11 a 16 h",
+"lejos": "A pie, a unos 150 m de la playa",
+"nota": [
+3.3,
+21
+],
+"ult": "abril de 2026",
+"c26": true,
+"res": "Buffet de mediodía, a pasos de la playa.",
+"bien": "Abril de 2026: 5 estrellas y precio justo.",
+"mal": "La nota general es baja. En 2018 cobraron por kilo a alguien que esperaba el precio fijo.",
+"precio": "Económico. No encontré el precio actual.",
+"tips": "Preguntar antes de servirse si es por kilo o libre.",
+"url": "https://www.tripadvisor.com/Restaurant_Review-g1113399-d10250220-Reviews-Stack_Restaurante-Barra_da_Lagoa_Florianopolis_State_of_Santa_Catarina.html"
+},
+{
+"n": "Frango Assado do Tom",
+"tipo": "Al paso y para llevar",
+"niv": 1,
+"dir": "R. Altamiro Barcelos Dutra, 1294",
+"tel": "+55 48 99125-4515",
+"hor": "Sin horario publicado",
+"lejos": "A pie, a unos 500 m de la playa",
+"nota": [
+5.0,
+1
+],
+"ult": "marzo de 2026",
+"c26": true,
+"res": "Pollo al spiedo para llevar y resolver una comida en casa.",
+"bien": "Marzo de 2026: 5 estrellas para el pollo con papas y las costillas.",
+"mal": "Tiene una sola crítica, así que es un dato débil.",
+"precio": "Económico. No encontré precios.",
+"tips": "Escribir por WhatsApp antes de ir para saber qué días abre.",
+"url": "https://www.tripadvisor.com/Restaurant_Review-g303576-d27406468-Reviews-Frango_Assado_Do_Tom-Florianopolis_State_of_Santa_Catarina.html"
+},
+{
+"n": "Isola Bella Pizzaria",
+"tipo": "Pizza y hamburguesas",
+"niv": 1,
+"dir": "R. Orlando Chaplin, 53, Galeria Barra, local 11",
+"tel": "",
+"hor": "Sin horario publicado",
+"lejos": "A pie, a unos 150 m de la playa",
+"nota": [
+4.3,
+3
+],
+"ult": "mayo de 2026",
+"c26": true,
+"res": "Pizza de estilo napolitano y hamburguesas, económica.",
+"bien": "Septiembre de 2025: dos críticas de 5 estrellas para la pizza calabresa y la hamburguesa con panceta.",
+"mal": "Mayo de 2026: 3 estrellas por una masa fina y dura.",
+"precio": "Económico, según TripAdvisor.",
+"tips": "Si buscan algo más seguro, La Solana y El Padre tienen muchas más críticas.",
+"url": "https://www.tripadvisor.com/Restaurant_Review-g1113399-d29026191-Reviews-Isola_Bella_Pizzaria-Barra_da_Lagoa_Florianopolis_State_of_Santa_Catarina.html"
+},
+{
+"n": "Sombrero Bar",
+"tipo": "En la playa",
+"niv": 2,
+"dir": "Servidão João Januário do Nascimento, sobre la arena",
+"tel": "+55 48 99683-5238",
+"hor": "Todos los días de 8 a 19 h",
+"lejos": "A pie, sobre la playa",
+"nota": [
+3.8,
+22
+],
+"ult": "noviembre de 2026",
+"c26": true,
+"res": "Para comer algo sin irse de la playa.",
+"bien": "Febrero de 2025: buen lenguado y mozos que hablan español.",
+"mal": "Noviembre de 2026: 1 estrella por basura y moscas en la arena, aunque la comida y la atención fueron buenas. También se quejan del baño.",
+"precio": "Precio medio. No encontré la carta con precios.",
+"tips": "Tiene estacionamiento para clientes.",
+"url": "https://www.tripadvisor.com/Restaurant_Review-g303576-d10768016-Reviews-Sombrero_bar_e_restaurante-Florianopolis_State_of_Santa_Catarina.html"
+},
+{
+"n": "Pastelaria da Barra",
+"tipo": "Al paso y para llevar",
+"niv": 1,
+"dir": "R. Amaro Coelho, 133",
+"tel": "+55 48 3236-1262",
+"hor": "Sin horario publicado",
+"lejos": "A pie, al lado de la playa",
+"nota": [
+3.6,
+14
+],
+"ult": "febrero de 2026",
+"c26": true,
+"res": "Pastéis al paso.",
+"bien": "Las críticas anteriores la recomiendan para una comida rápida, sobre todo el de pollo.",
+"mal": "Febrero de 2026: 1 estrella por un pastel de camarón de unos R$ 30 con 3 o 4 camarones.",
+"precio": "R$ 25 por pastel de camarón en enero de 2024 y unos R$ 30 en 2026.",
+"tips": "Evitar el de camarón.",
+"url": "https://www.tripadvisor.com/Restaurant_Review-g303576-d8202575-Reviews-Pastelaria_Da_Barra-Florianopolis_State_of_Santa_Catarina.html"
+},
+{
+"n": "Sabor de Casa",
+"tipo": "Buffet y comida casera",
+"niv": 1,
+"dir": "R. Laurindo José de Souza, 445",
+"tel": "+55 48 9905-9001",
+"hor": "Todos los días de 12 a 16 h",
+"lejos": "Fortaleza da Barra, camino a O Timoneiro",
+"nota": [
+5.0,
+1
+],
+"ult": "diciembre de 2025",
+"c26": false,
+"res": "Almuerzo casero y económico, con opciones veganas.",
+"bien": "Diciembre de 2025: “el mejor almuerzo de la Fortaleza”, casero.",
+"mal": "Tiene una sola crítica en TripAdvisor.",
+"precio": "Económico, según la crítica.",
+"tips": "Pedir el Frango Boitatá, el plato que recomiendan.",
+"url": "https://wanderlog.com/place/details/3248699/restaurante-sabor-de-casa"
+},
+{
+"n": "Tamarutaca",
+"tipo": "Mariscos",
+"niv": 3,
+"dir": "R. Laurindo José de Souza, 663",
+"tel": "+55 48 3232-4035",
+"hor": "Todos los días de 11:30 a 23 h",
+"lejos": "Fortaleza da Barra, a 1,5 km",
+"nota": [
+4.5,
+206
+],
+"ult": "mayo de 2025",
+"c26": false,
+"res": "Alternativa a O Timoneiro, un poco más cerca.",
+"bien": "Mayo de 2025: 5 estrellas.",
+"mal": "La misma crítica avisa que no es barato.",
+"precio": "Caro. No encontré la carta con precios.",
+"tips": "Tiene estacionamiento. Reservar el fin de semana.",
+"url": "https://app.wanderlog.com/place/details/1448801"
+},
+{
+"n": "Faros Lanches",
+"tipo": "Al paso y para llevar",
+"niv": 1,
+"dir": "R. Altamiro Barcelos Dutra, 3318",
+"tel": "+55 48 99832-6672",
+"hor": "Todos los días de 18:30 a 2 h",
+"lejos": "Más lejos del centro: conviene pedir delivery",
+"nota": [
+4.2,
+32
+],
+"ult": "mayo de 2025",
+"c26": false,
+"res": "Xis y hot dogs baratos, abierto hasta tarde.",
+"bien": "Mayo de 2025: 5 estrellas. Suma más de 3.000 votos en Cardapio, con promedio 4,3.",
+"mal": "No encontré críticas de 2026.",
+"precio": "R$ 20 a 99 por persona, según Restaurant Guru.",
+"tips": "Se pide por WhatsApp o iFood.",
+"url": "https://cardapio.menu/restaurants/barra-da-lagoa/faros-lanches-dog"
+},
+{
+"n": "Bali Barra",
+"tipo": "Buffet y comida casera",
+"niv": 1,
+"dir": "Rod. João Gualberto Soares, 17293",
+"tel": "",
+"hor": "Solo almuerzo",
+"lejos": "Sobre la ruta de entrada: ver en el mapa",
+"nota": [
+4.3,
+18
+],
+"ult": "marzo de 2025",
+"c26": false,
+"res": "Buffet por kilo para un mediodía liviano.",
+"bien": "Buen promedio en TripAdvisor.",
+"mal": "No encontré críticas de 2026.",
+"precio": "Cerca de R$ 60 el kilo en marzo de 2025.",
+"tips": "Un plato de 500 g salía unos R$ 30.",
+"url": ""
+},
+{
+"n": "Maria & Maria",
+"tipo": "Mariscos",
+"niv": 2,
+"dir": "R. Raulino Hermógenes Coelho, 259",
+"tel": "+55 48 3232-7589",
+"hor": "Todos los días de 10 a 23:45",
+"lejos": "A pie, a unos 300 m de la playa",
+"nota": [
+4.5,
+61
+],
+"ult": "enero de 2024",
+"c26": false,
+"res": "Lindo lugar sobre el canal.",
+"bien": "Enero de 2024: 5 estrellas y precio justo. Recomiendan el siri gratinado.",
+"mal": "Las críticas que pude leer tienen casi tres años.",
+"precio": "Precio medio. No encontré la carta con precios.",
+"tips": "Mirar las críticas nuevas en Google Maps antes de ir.",
+"url": "https://www.tripadvisor.com/Restaurant_Review-g303576-d3730032-Reviews-Restaurante_Maria_Maria-Florianopolis_State_of_Santa_Catarina.html"
+},
+{
+"n": "Deck6",
+"tipo": "En la playa",
+"niv": 2,
+"dir": "Servidão João Januário do Nascimento, 52",
+"tel": "+55 48 99172-3561",
+"hor": "De 10 a 17 h, con cierre variable según el día",
+"lejos": "A pie, sobre la arena",
+"nota": [
+4.4,
+78
+],
+"ult": "enero de 2024",
+"c26": false,
+"res": "Mesas sobre la arena y buen puntaje: 4,6 en Google.",
+"bien": "Enero de 2024: anchova a la plancha y pastéis de camarón y siri.",
+"mal": "Diciembre de 2023: una turista que viajaba sola se sintió mal recibida.",
+"precio": "En enero de 2023 los camarones al ajillo costaban R$ 130.",
+"tips": "Solo sirve para almorzar.",
+"url": "https://www.tripadvisor.com/Restaurant_Review-g303576-d5390133-Reviews-Deck_6-Florianopolis_State_of_Santa_Catarina.html"
+},
+{
+"n": "Recantinho Bar",
+"tipo": "Mariscos",
+"niv": 2,
+"dir": "R. Amaro Coelho, junto al puente azul",
+"tel": "+55 48 3232-3755",
+"hor": "Todos los días de 11 a 24 h",
+"lejos": "A pie, a unos 150 m de la playa",
+"nota": [
+4.5,
+40
+],
+"ult": "diciembre de 2023",
+"c26": false,
+"res": "Mesas con vista al canal, junto al puente azul.",
+"bien": "Diciembre de 2023: 5 estrellas, precio honesto y buenos camarones en panko.",
+"mal": "No encontré críticas recientes.",
+"precio": "Precio medio. No encontré la carta con precios.",
+"tips": "Queda de paso al volver de las Piscinas Naturais.",
+"url": "https://www.tripadvisor.com/Restaurant_Review-g303576-d5750704-Reviews-Recantinho_Bar-Florianopolis_State_of_Santa_Catarina.html"
+},
+{
+"n": "Point da Barra",
+"tipo": "Pizza y hamburguesas",
+"niv": 2,
+"dir": "R. Orlando Chaplin, 207",
+"tel": "+55 48 3307-7477",
+"hor": "Todos los días de 17 a 24 h, sábado desde las 18 h",
+"lejos": "A pie, en el pueblo",
+"nota": [
+4.5,
+2451,
+"Cardapio"
+],
+"ult": "2023",
+"c26": false,
+"res": "Pizzería y hamburguesería con muchos votos.",
+"bien": "Promedio alto con 2.451 votos.",
+"mal": "No encontré críticas posteriores a 2023.",
+"precio": "Precio medio. No encontré la carta con precios.",
+"tips": "Otra opción si El Padre está lleno.",
+"url": "https://cardapio.menu/restaurants/barra-da-lagoa/point-da-barra-restaurante-e-pizzaria"
+},
+{
+"n": "Yashi Sushi Express",
+"tipo": "Sushi y asiática",
+"niv": 1,
+"dir": "R. Orlando Chaplin, 208, primer piso",
+"tel": "+55 48 99954-2800",
+"hor": "Todos los días de 18 a 23:30",
+"lejos": "A pie, a unos 150 m de la playa",
+"nota": [
+4.1,
+17
+],
+"ult": "sin fecha visible",
+"c26": false,
+"res": "Sushi económico, abierto también el domingo.",
+"bien": "Las críticas lo describen como una grata sorpresa.",
+"mal": "No encontré críticas de 2026.",
+"precio": "Económico, según TripAdvisor.",
+"tips": "Alternativa a Oyama para el domingo.",
+"url": "https://www.tripadvisor.com/Restaurant_Review-g303576-d12100411-Reviews-Yashi_Sushi_Bar_Express-Florianopolis_State_of_Santa_Catarina.html"
+},
+{
+"n": "Berny’s Thai",
+"tipo": "Sushi y asiática",
+"niv": 2,
+"dir": "R. Orlando Chaplin, 53",
+"tel": "+55 48 99634-7315",
+"hor": "De 17 a 22 h. Jueves cerrado",
+"lejos": "A pie, a unos 150 m de la playa",
+"nota": [
+5.0,
+1
+],
+"ult": "sin fecha visible",
+"c26": false,
+"res": "Comida tailandesa, la única del pueblo que encontré.",
+"bien": "Una crítica de 5 estrellas.",
+"mal": "Es una sola y no tiene fecha: confirmar que siga abierto.",
+"precio": "No encontré precios.",
+"tips": "Escribir por WhatsApp antes de ir.",
+"url": "https://www.tripadvisor.com/Restaurant_Review-g1113399-d23942293-Reviews-Berny_s_Thai-Barra_da_Lagoa_Florianopolis_State_of_Santa_Catarina.html"
+},
+{
+"n": "Fedoca do Canal",
+"tipo": "Mariscos",
+"niv": 3,
+"dir": "R. Laurindo José de Souza, 291",
+"tel": "+55 48 3232-0759",
+"hor": "Martes a jueves de 11 a 17 h, viernes a domingo hasta 18 h. Lunes cerrado",
+"lejos": "Fortaleza da Barra, cerca de O Timoneiro",
+"nota": [
+4.1,
+212
+],
+"ult": "julio de 2025",
+"c26": false,
+"res": "Clásico del canal que viene bajando.",
+"bien": "Mantiene 4,4 en Google con 1.066 votos.",
+"mal": "Abril de 2025: 2 horas de espera. Julio de 2025: 3 estrellas.",
+"precio": "Caro. No encontré la carta con precios.",
+"tips": "Solo almuerzo. O Timoneiro queda a pocos metros y tiene mejor nota.",
+"url": "https://cardapio.menu/restaurants/florianopolis/fedoca-do-canal",
+"ojo": "Quejas recientes"
+},
+{
+"n": "Vereda Tropical",
+"tipo": "En la playa",
+"niv": 2,
+"dir": "R. Angelina Joaquina dos Santos, 269",
+"tel": "+55 48 3232-4001",
+"hor": "Todos los días de 9 a 19 h",
+"lejos": "A pie, a unos 300 m de la playa",
+"nota": [
+3.1,
+218
+],
+"ult": "enero de 2025",
+"c26": false,
+"res": "Bien ubicado, pero con mala comida.",
+"bien": "La ubicación, cómoda para ir en familia.",
+"mal": "Enero de 2025: dos críticas de 1 estrella por maltrato y comida fría.",
+"precio": "Precio medio.",
+"tips": "Mejor elegir otro.",
+"url": "https://www.tripadvisor.com/Restaurant_Review-g303576-d2509358-Reviews-Vereda_Tropical-Florianopolis_State_of_Santa_Catarina.html",
+"ojo": "Mejor evitar"
+}
+],
+"barra_evitar": "También conviene evitar Gaúchos da Barra (2,9 en TripAdvisor), Beer Praia (3,3, con quejas por precios abusivos) y Massimo Beach Bar (3,4).",
+"barra_eleccion": [
+[
+"Cena rica sin gastar de más",
+"El Padre o La Solana"
+],
+[
+"Pescado a precio justo",
+"Gabriel do Mar"
+],
+[
+"Una comida especial con vista",
+"O Timoneiro, temprano y del lado de la laguna"
+],
+[
+"Sushi",
+"Oyama"
+],
+[
+"Almuerzo casero y barato",
+"Sabor de Casa o Stack"
+],
+[
+"Para llevar a casa",
+"Frango Assado do Tom"
 ]
 ]
 };

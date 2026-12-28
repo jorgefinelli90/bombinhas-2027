@@ -235,7 +235,7 @@ renderers.inicio = function () {
       <a class="tile" href="#planb">${ic('lluvia')}<b>Plan B</b><small>Lluvia, cansancio, recetas</small></a>
       <a class="tile" href="#gastos">${ic('billetes')}<b>Gastos</b><small>${spent ? 'Llevamos ' + R(spent) : 'Anotá lo que gastan'}</small></a>
       <a class="tile" href="#conversor">${ic('cambio')}<b>Conversor</b><small>Reales, pesos y dólares</small></a>
-      <a class="tile" href="#comer">${ic('plato')}<b>Restaurantes</b><small>Cartas con precios</small></a>
+      <a class="tile" href="#comer">${ic('plato')}<b>Restaurantes</b><small>${D.barra.length} en la Barra, con críticas</small></a>
       <a class="tile" href="#super">${ic('carrito')}<b>Súper</b><small>Dónde comprar y lista</small></a>
     </div>
     <div class="card"><h3>Datos útiles</h3><div style="display:grid;gap:8px;font-size:14px">
@@ -479,41 +479,90 @@ renderers.lugares = function () {
 
 /* =============== RESTAURANTES =============== */
 let curRest = store.get('rest', 0);
-renderers.comer = function () {
+const comerState = { v: 'barra', tipo: '', orden: 'nota', c26: false };
+const NIVEL = ['', 'Económico', 'Medio', 'Caro'];
+const num1 = n => n.toFixed(1).replace('.', ',');
+const buscar = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
+const tel = t => t ? `<a href="tel:${t.replace(/[^+\d]/g, '')}">${esc(t)}</a>` : 'Sin teléfono publicado';
+const segs = (attr, sel, ops) => `<div class="seg">${ops.map(([k, l]) => `<button data-${attr}="${k}" aria-pressed="${k === sel}">${l}</button>`).join('')}</div>`;
+function restBarra(r) {
+  const [nota, votos, fuente] = r.nota;
+  return `<details class="rb"><summary><b>${esc(r.n)}</b><span class="nota">${num1(nota)}</span><small>${esc(r.tipo)}, ${NIVEL[r.niv].toLowerCase()}. Última crítica: ${esc(r.ult)}</small><small class="res">${esc(r.res)}</small>${r.ojo ? `<span class="chip coral">${esc(r.ojo)}</span>` : ''}</summary>
+    <dl><dt>A favor</dt><dd>${esc(r.bien)}</dd><dt>En contra</dt><dd>${esc(r.mal)}</dd><dt>Precio</dt><dd>${esc(r.precio)}</dd><dt>Consejo</dt><dd>${esc(r.tips)}</dd><dt>Horario</dt><dd>${esc(r.hor)}</dd><dt>Dónde</dt><dd>${esc(r.dir)}. ${esc(r.lejos)}</dd><dt>Teléfono</dt><dd>${tel(r.tel)}</dd><dt>Nota</dt><dd>${num1(nota)} en ${fuente || 'TripAdvisor'}, ${votos === 1 ? '1 voto' : fmt(votos) + ' votos'}. Última crítica con texto: ${esc(r.ult)}</dd></dl>
+    <p class="btns"><a class="btn sm" href="${gmaps(`${r.n} ${r.dir} Barra da Lagoa Florianópolis`)}" target="_blank" rel="noopener">Google Maps ${ic('externo')}</a><a class="btn sm" href="${r.url ? esc(r.url) : buscar(`${r.n} Barra da Lagoa críticas`)}" target="_blank" rel="noopener">${r.url ? 'Ver ficha' : 'Buscar críticas'} ${ic('externo')}</a></p></details>`;
+}
+function comerBarra() {
+  const f = comerState, tipos = [...new Set(D.barra.map(r => r.tipo))];
+  const l = D.barra.filter(r => (!f.tipo || r.tipo === f.tipo) && (!f.c26 || r.c26));
+  // con muy pocos votos la nota dice poco: esos van después
+  const pocos = r => r.nota[1] < 20 ? 1 : 0;
+  l.sort((a, b) => !!a.ojo - !!b.ojo || (f.orden === 'precio' ? a.niv - b.niv : 0) || pocos(a) - pocos(b) || b.nota[0] - a.nota[0]);
+  return `<p class="note">${D.barra.length} lugares de Barra da Lagoa, ${D.barra.filter(r => r.c26).length} de ellos con críticas de 2026. En cada uno figura la fecha de la última crítica que pude leer. Casi no hay cartas publicadas, así que los precios llevan su fecha o son una referencia. Confirmen horarios antes de ir.</p>
+    <div class="two rbw"><div>
+    <div class="rfil"><label class="f">Tipo<select data-f="tipo"><option value="">Todos</option>${tipos.map(t => `<option ${t === f.tipo ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+    <label class="f">Ordenar por<select data-f="orden"><option value="nota">Mejor nota</option><option value="precio" ${f.orden === 'precio' ? 'selected' : ''}>Más barato</option></select></label>
+    <label class="solo"><input type="checkbox" data-f="c26" ${f.c26 ? 'checked' : ''}> Solo con críticas de 2026</label></div>
+    ${l.map(restBarra).join('') || '<p class="sub">No hay lugares con ese filtro.</p>'}<p class="sub">${esc(D.barra_evitar)}</p></div>
+    <div class="card elec"><h3>Qué elegir según el momento</h3><dl>${D.barra_eleccion.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div></div>`;
+}
+function comerPlan() {
   const r = D.rests[curRest] || D.rests[0];
   const body = r.blocks.map(b => b.t === 'h' ? `<h4>${esc(b.x.replace(/:$/, ''))}</h4>` : b.t === 'p' ? `<p>${esc(b.x)}</p>` :
     `<div>${b.cols !== 'Precio' ? `<div class="sub" style="text-align:right">${esc(b.cols)}</div>` : ''}${b.rows.map(([n, p, d]) => `<div class="dish"><b>${esc(n)}</b><span class="p">${esc(p)}</span>${d ? `<small>${esc(d)}</small>` : ''}</div>`).join('')}</div>`).join('');
-  $('#t-comer').innerHTML = `<div class="sec-h"><h2>Dónde comer</h2><span class="sub">Precios en R$. Casi todos cobran 10% de servicio</span></div>
-    <p class="note">${esc(D.notas_rest[1])}</p>
+  return `<p class="note">${esc(D.notas_rest[1])}</p>
     <div class="rpick">${D.rests.map((x, i) => `<button data-r="${i}" aria-pressed="${x === r}">${esc(x.nombre)}</button>`).join('')}</div>
     <div class="card menu"><h3>${esc(r.nombre)}</h3><div class="chips" style="margin-bottom:6px"><span class="chip">${ic('ruta')} ${esc(r.tiempo)}</span><span class="chip plain">${esc(r.para)}</span><span class="chip coral">En el plan: ${esc(r['dia_' + VAR])}</span></div>
-    ${body}<p class="btns" style="margin-top:14px"><a class="btn sm" href="${gmaps(r.mapa)}" target="_blank" rel="noopener">Google Maps ${ic('externo')}</a><button class="btn sm" data-showmap="${r.pid}">Ver en el mapa</button><button class="btn sm" data-conv>${ic('cambio')} Convertir precios</button></p></div>
-    <div class="card" style="margin-top:14px"><h3>Glosario rápido</h3><div class="gloss">${D.glosario.map(([a, b]) => `<div><b>${esc(a)}:</b> ${esc(b || '')}</div>`).join('')}</div></div>`;
+    ${body}<p class="btns" style="margin-top:14px"><a class="btn sm" href="${gmaps(r.mapa)}" target="_blank" rel="noopener">Google Maps ${ic('externo')}</a><button class="btn sm" data-showmap="${r.pid}">Ver en el mapa</button><button class="btn sm" data-conv>${ic('cambio')} Convertir precios</button></p></div>`;
+}
+renderers.comer = function () {
+  const v = comerState.v;
+  $('#t-comer').innerHTML = `<div class="sec-h"><h2>Dónde comer</h2><span class="sub">Precios en R$. Casi todos cobran 10% de servicio</span></div>
+    ${segs('cv', v, [['barra', 'Barra da Lagoa'], ['plan', 'Los del plan'], ['glosario', 'Glosario']])}
+    ${v === 'barra' ? comerBarra() : v === 'plan' ? comerPlan() : `<div class="card"><h3>Glosario rápido</h3><div class="gloss">${D.glosario.map(([a, b]) => `<div><b>${esc(a)}:</b> ${esc(b || '')}</div>`).join('')}</div></div>`}`;
 };
+$('#t-comer').addEventListener('change', e => { const f = e.target.closest('[data-f]'); if (f) { comerState[f.dataset.f] = f.type === 'checkbox' ? f.checked : f.value; renderers.comer(); } });
 $('#t-comer').addEventListener('click', e => {
+  const s = e.target.closest('[data-cv]'); if (s) { comerState.v = s.dataset.cv; return renderers.comer(); }
   const b = e.target.closest('[data-r]'); if (b) { curRest = +b.dataset.r; store.set('rest', curRest); renderers.comer(); }
   const m = e.target.closest('[data-showmap]'); if (m) { const k = S.plan.findIndex(d => d.acts.some(a => a.pid === m.dataset.showmap)); if (k >= 0) { mapState.all = false; mapState.day = k; } go('mapa'); }
   if (e.target.closest('[data-conv]')) go('conversor');
 });
 
 /* =============== SÚPER =============== */
-const supTime = b => b === 'Barra da Lagoa' ? '5 min a pie' : '~20 min en auto o Uber';
-renderers.super = function () {
+let supVista = 'lista';
+function superLista() {
   const all = D.compras.map((c, i) => ({ k: 'b' + i, p: c.p, sub: `${c.q} × ${c.u}, a unos ${R(c.pu)} c/u`, m: c.q * c.pu })).concat(S.extraCompras.map(x => ({ k: x.k, p: x.p, sub: x.from ? 'Para: ' + x.from : 'Agregado', m: 0, extra: true })));
   const left = all.filter(x => !S.compras[x.k]).length;
-  $('#t-super').innerHTML = `<div class="sec-h"><h2>Súper y lista de compras</h2><span class="sub">Precios de referencia estimados</span></div>
-    <div class="two"><div class="card"><h3>Lista de compras</h3>
-      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px"><span class="sub">Tildá lo que ya tienen. Queda guardado en este teléfono.</span><span class="chip">Faltan ${left} de ${all.length}</span></div>
+  return `<div class="card"><h3>Lista de compras</h3>
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px"><span class="sub">Tildá lo que ya tienen. Queda guardado en este teléfono. Los precios son estimados.</span><span class="chip">Faltan ${left} de ${all.length}</span></div>
       <form id="addItem" style="display:flex;gap:8px;margin:8px 0"><input name="p" placeholder="Agregar algo a la lista…" aria-label="Producto"><button class="btn pri sm">Agregar</button></form>
       ${all.map(x => `<label class="check ${S.compras[x.k] ? 'done' : ''}"><input type="checkbox" data-c="${x.k}" ${S.compras[x.k] ? 'checked' : ''}><span>${esc(x.p)}<small>${esc(x.sub)}</small></span>${x.extra ? `<button class="btn sm" data-rmx="${x.k}" aria-label="Quitar">${ic('cerrar')}</button>` : `<span class="sub">${R(x.m)}</span>`}</label>`).join('')}
-      <div class="btns" style="margin-top:10px"><button class="btn sm" data-clear>Destildar todo</button></div></div>
-    <div class="card"><h3>Dónde comprar</h3><div style="display:grid;gap:14px">${D.supers.map(s => `<div class="sup"><h4>${esc(s.n)}</h4><div class="d">${esc(s.dir)}, ${esc(s.barrio)}</div>
-      <div class="chips"><span class="chip">${ic('ruta')} ${supTime(s.barrio)}</span><span class="chip plain">${esc(s.tipo)}</span></div>
-      <div style="font-size:14px">${esc(s.nota)} <a href="${gmaps(s.n + ' ' + s.dir + ' ' + s.barrio + ' Florianópolis')}" target="_blank" rel="noopener">Mapa ${ic('externo')}</a></div></div>`).join('')}</div></div></div>`;
+      <div class="btns" style="margin-top:10px"><button class="btn sm" data-clear>Destildar todo</button></div></div>`;
+}
+function superDonde() {
+  const lista = g => D.supers.filter(s => s.g === g).map(s => `<details class="rb"><summary><b>${esc(s.n)}</b><small>${esc(s.tipo)}. ${esc(s.tiempo)}</small><small class="res">${esc(s.tips)}</small></summary>
+    <dl>${s.bien ? `<dt>A favor</dt><dd>${esc(s.bien)}</dd>` : ''}<dt>En contra</dt><dd>${esc(s.mal)}</dd><dt>Horario</dt><dd>${esc(s.hor)}</dd><dt>Dónde</dt><dd>${esc(s.dir)}, ${esc(s.barrio)}</dd><dt>Teléfono</dt><dd>${tel(s.tel)}</dd></dl>
+    <p class="btns"><a class="btn sm" href="${gmaps(`${s.n} ${s.dir} ${s.barrio} Florianópolis`)}" target="_blank" rel="noopener">Google Maps ${ic('externo')}</a></p></details>`).join('');
+  return `<p class="note">Lo del día, en la Barra. Para la compra grande sin auto, Imperatriz en la Lagoa. Con auto, conviene Fort. Las reseñas de los súper no muestran fecha y los tiempos de viaje son estimados.</p>
+    <div class="two"><div><h3 class="gh">Cerca de la casa</h3>${lista('cerca')}</div><div><h3 class="gh">Grandes</h3>${lista('grande')}</div></div>`;
+}
+function superPrecios() {
+  const { cols, rows, canasta } = D.procon, min = Math.min(...canasta);
+  const p2 = n => n == null ? 'n/d' : n.toFixed(2).replace('.', ',');
+  return `<p class="note">Precios en R$ que relevó Procon Florianópolis el 4 y 5 de febrero de 2026, siempre de la marca más barata. Pasó casi un año: sirven para comparar cadenas, no como precio exacto. Los súper chicos de la Barra no están en el relevamiento.</p>
+    <div class="card"><h3>La misma compra en cada cadena</h3><div class="bars">${cols.map((c, i) => `<div class="row"><span>${esc(c)}</span><b class="money">${R(canasta[i])}</b><span class="bar"><i style="width:${canasta[i] / Math.max(...canasta) * 100}%;background:var(${canasta[i] === min ? '--c3' : '--c0'})"></i></span></div>`).join('')}</div>
+    <p class="sub">Café, 4 litros de leche, arroz, 2 fideos, 2 salsas de tomate y 1,5 kg de pechuga, con las cantidades de la lista. Entre Imperatriz y Fort hay ${R(canasta[3] - canasta[0])} de diferencia: sin auto, difícilmente pague el Uber de ida y vuelta a Rio Tavares.</p></div>
+    <div class="card" style="margin-top:14px"><h3>Producto por producto</h3><div class="ptab"><table><thead><tr><th>Producto</th>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(([n, ...v]) => { const m = Math.min(...v.filter(x => x != null)); return `<tr><th>${esc(n)}</th>${v.map(x => `<td${x === m ? ' class="min"' : ''}>${p2(x)}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div><p class="sub">Brasil es Brasil Atacadista. En verde, el más barato. n/d: Procon no lo encontró.</p></div>`;
+}
+renderers.super = function () {
+  $('#t-super').innerHTML = `<div class="sec-h"><h2>Súper y lista de compras</h2></div>
+    ${segs('sv', supVista, [['lista', 'Lista'], ['donde', 'Dónde comprar'], ['precios', 'Precios']])}
+    ${supVista === 'lista' ? superLista() : supVista === 'donde' ? superDonde() : superPrecios()}`;
 };
 $('#t-super').addEventListener('change', e => { const c = e.target.closest('[data-c]'); if (c) { S.compras[c.dataset.c] = c.checked; save('compras'); renderers.super(); } });
 $('#t-super').addEventListener('submit', e => { e.preventDefault(); const v = e.target.p.value.trim(); if (v) { S.extraCompras.push({ k: 'x' + uid(), p: v }); save('extraCompras'); renderers.super(); } });
 $('#t-super').addEventListener('click', e => {
+  const v = e.target.closest('[data-sv]'); if (v) { supVista = v.dataset.sv; return renderers.super(); }
   const r = e.target.closest('[data-rmx]'); if (r) { e.preventDefault(); S.extraCompras = S.extraCompras.filter(x => x.k !== r.dataset.rmx); save('extraCompras'); renderers.super(); }
   if (e.target.closest('[data-clear]')) { S.compras = {}; save('compras'); renderers.super(); }
 });
