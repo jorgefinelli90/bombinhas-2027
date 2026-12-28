@@ -156,7 +156,7 @@ section.tab.on{display:block}
 /* lugares */
 .place{padding:0;overflow:hidden;display:flex;flex-direction:column}
 .ph{position:relative;aspect-ratio:16/10;background:var(--surface2);overflow:hidden}
-.ph svg,.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph>svg,.ph img{display:block;width:100%;height:100%;object-fit:cover}
 .ph .strip{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .ph .strip::-webkit-scrollbar{display:none}
 .ph .strip img{flex:none;width:100%;scroll-snap-align:start}
