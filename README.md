@@ -12,3 +12,16 @@ Webapp del viaje a Florianópolis (SC, Brasil), del viernes 12 al sábado 20 de 
 Es un sitio estático (HTML, CSS y JS, sin build). Los datos que se cargan se guardan en el navegador de cada teléfono; desde Ajustes se pueden compartir con un link.
 
 Para instalarla en el celular: abrir el link y elegir "Agregar a pantalla de inicio".
+
+## Desarrollo
+
+No hay dependencias ni `package.json`: alcanza con [Bun](https://bun.com) 1.5 o posterior.
+
+```sh
+bun test   # datos del plan, íconos y archivos para usar sin señal
+bun lint
+bun check  # tipos
+bun fmt    # con --check solo avisa
+```
+
+La configuración está en `bunfig.toml` y `tsconfig.json`.
