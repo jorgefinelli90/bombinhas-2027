@@ -103,14 +103,60 @@ async function loadPhotos(q) {
   return out;
 }
 const credHtml = p => ic('foto') + ' ' + esc(p.cred.replace(' · ', ', '));
-function mountPhotos(el, q) {
-  loadPhotos(q).then(ph => {
+// Las elegidas a mano (js/fotos.js) van primero; si un lugar no tiene, se buscan en Commons.
+const photosOf = p => window.FOTOS && FOTOS[p.id] ? Promise.resolve(FOTOS[p.id]) : loadPhotos(p.fq).catch(() => []);
+function mountPhotos(el, p) {
+  photosOf(p).then(ph => {
     if (!ph.length) return;
-    el.innerHTML = `<div class="strip">${ph.map((p, i) => `<img src="${esc(p.src)}" alt="Foto ${i + 1} de ${esc(q)}" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div><span class="cnt">1/${ph.length}</span><a class="cred" href="${esc(ph[0].page)}" target="_blank" rel="noopener">${credHtml(ph[0])}</a>`;
+    el.innerHTML = `<div class="strip">${ph.map((f, i) => `<img src="${esc(f.src)}" alt="${esc(f.alt || `${p.nombre}, foto ${i + 1}`)}" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div><span class="cnt">1/${ph.length}</span><a class="cred" href="${esc(ph[0].page)}" target="_blank" rel="noopener">${credHtml(ph[0])}</a>`;
     const strip = $('.strip', el), cnt = $('.cnt', el), cred = $('.cred', el);
-    $$('img', strip).forEach(img => img.addEventListener('error', () => img.remove()));
-    strip.addEventListener('scroll', () => { const i = Math.round(strip.scrollLeft / strip.clientWidth); const n = $$('img', strip).length; cnt.textContent = `${i + 1}/${n}`; const p = ph[i]; if (p) { cred.href = p.page; cred.innerHTML = credHtml(p); } }, { passive: true });
-  }).catch(() => {});
+    const sync = () => { const imgs = $$('img', strip); const i = Math.min(imgs.length - 1, Math.round(strip.scrollLeft / strip.clientWidth)); if (i < 0) return; cnt.textContent = `${i + 1}/${imgs.length}`; const f = ph.find(x => x.src === imgs[i].getAttribute('src')); if (f) { cred.href = f.page; cred.innerHTML = credHtml(f); } };
+    $$('img', strip).forEach(img => img.addEventListener('error', () => { img.remove(); sync(); }));
+    strip.addEventListener('scroll', sync, { passive: true });
+  });
+}
+
+/* ---------------- slides de un lugar, a pantalla completa ---------------- */
+function buildSlides(p, ph) {
+  const free = ph.slice(); const take = k => { let i = free.findIndex(f => f.k === k); if (i < 0) i = free.findIndex(f => !f.k); return i < 0 ? null : free.splice(i, 1)[0]; };
+  const out = (SLIDES[p.id] || []).map(s => ({ s, f: take(s.k) }));
+  out.push({ s: { t: 'En el viaje', trip: 1 }, f: take('viaje') });
+  // si faltan fotos se repite alguna antes que dejar un hueco
+  out.forEach((o, i) => { if (!o.f && ph.length) o.f = ph[i % ph.length]; });
+  return out.concat(free.map(f => ({ s: null, f })));
+}
+function openSlides(idx) {
+  const p = D.playas[idx], next = D.playas[(idx + 1) % D.playas.length];
+  photosOf(p).then(ph => {
+    const sl = buildSlides(p, ph);
+    const dlg = document.createElement('dialog'); dlg.className = 'sl'; dlg.setAttribute('aria-label', p.nombre);
+    const text = s => s.trip
+      ? `<dl><dt>Cuándo</dt><dd>${esc(p['dias_' + VAR])}</dd><dt>Desde la casa</dt><dd>${esc(p.tiempo)}</dd><dt>Costo</dt><dd>${esc(p.costo)}</dd><dt>Dificultad</dt><dd>${esc(p.dif)}</dd></dl><div class="btns"><button class="btn" data-slmap>${ic('mapa')} Ver en el mapa</button><a class="btn" href="${gmaps(PLACES[p.pid].q)}" target="_blank" rel="noopener">Google Maps ${ic('externo')}</a></div>`
+      : `${s.x ? `<p>${esc(s.x)}</p>` : ''}${s.l ? `<ul>${s.l.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
+    dlg.innerHTML = `<div class="slhead"><h2>${esc(p.nombre)}</h2><span class="slcnt" aria-live="polite"></span><button class="slx" aria-label="Cerrar" data-slx>${ic('cerrar')}</button><i class="slbar"></i></div>
+      <div class="sltrack" tabindex="0">${sl.map(({ s, f }, i) => `<section class="slide ${s ? '' : 'solo'}" aria-label="${i + 1} de ${sl.length}"><figure>${scene(p.scene, 'sl' + i)}${f ? `<img src="${esc(f.src)}" alt="${esc(f.alt || p.nombre)}" ${i > 1 ? 'loading="lazy"' : ''} referrerpolicy="no-referrer"><a class="cred" href="${esc(f.page)}" target="_blank" rel="noopener">${credHtml(f)}</a>` : ''}</figure>${s ? `<div class="sltxt"><h3>${esc(s.t)}</h3>${text(s)}</div>` : f.alt ? `<div class="sltxt"><p>${esc(f.alt)}</p></div>` : ''}</section>`).join('')}</div>
+      <div class="slnav"><button class="btn" data-slprev>Anterior</button><button class="btn pri" data-slnext></button></div>`;
+    document.body.appendChild(dlg); dlg.showModal(); document.documentElement.classList.add('noscroll');
+    history.pushState({ sl: 1 }, '');
+    const tr = $('.sltrack', dlg), nx = $('[data-slnext]', dlg), pv = $('[data-slprev]', dlg); let cur = 0;
+    $$('img', tr).forEach(img => img.addEventListener('error', () => { const c = $('.cred', img.parentNode); if (c) c.remove(); img.remove(); }));
+    const paint = () => { $('.slcnt', dlg).textContent = `${cur + 1} de ${sl.length}`; $('.slbar', dlg).style.width = (cur + 1) / sl.length * 100 + '%'; pv.disabled = !cur; nx.textContent = cur === sl.length - 1 ? 'Ir a ' + next.nombre.replace(' (opcional)', '') : 'Siguiente'; };
+    const to = i => { tr.scrollTo({ left: i * tr.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+    let after = null;
+    const shut = fn => { after = fn || null; history.back(); }; // el botón Atrás del teléfono hace lo mismo
+    const onPop = () => { removeEventListener('popstate', onPop); document.documentElement.classList.remove('noscroll'); dlg.close(); dlg.remove(); if (after) after(); };
+    addEventListener('popstate', onPop);
+    tr.addEventListener('scroll', () => { const i = Math.round(tr.scrollLeft / tr.clientWidth); if (i !== cur) { cur = i; paint(); } }, { passive: true });
+    dlg.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+    dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight' && cur < sl.length - 1) { e.preventDefault(); to(cur + 1); } if (e.key === 'ArrowLeft' && cur) { e.preventDefault(); to(cur - 1); } });
+    dlg.addEventListener('click', e => {
+      if (e.target.closest('[data-slx]')) shut();
+      else if (e.target.closest('[data-slprev]')) to(cur - 1);
+      else if (e.target.closest('[data-slnext]')) { if (cur < sl.length - 1) to(cur + 1); else shut(() => openSlides((idx + 1) % D.playas.length)); }
+      else if (e.target.closest('[data-slmap]')) shut(() => showOnMap(p.pid));
+    });
+    paint(); tr.focus({ preventScroll: true });
+  });
 }
 
 /* ---------------- geolocalización de lugares (OpenStreetMap, en el navegador) ---------------- */
@@ -463,19 +509,21 @@ renderers.lugares = function () {
   const rows = D.tiempos.map(([d, how, t]) => { const hs = how.split(' / '), ts = t.split(' / '); return { d, how: hs.map((h, k) => `${h}: ${ts[k] || ts[0]}`).join('; '), m: mins(ts[0]), first: ts[0] }; });
   const max = Math.max(...rows.map(r => r.m));
   $('#t-lugares').innerHTML = `<div class="sec-h"><h2>Playas, trilhas y excursiones</h2><span class="sub">De la más cercana a la más lejana</span></div>
-    <p class="note">Las fotos vienen de Wikimedia Commons y se cargan con internet. Deslizá la foto para ver más. Si no hay conexión, se ve una ilustración.</p>
-    <div class="grid">${D.playas.map((p, i) => `<article class="card place"><div class="ph" data-fq="${esc(p.fq)}">${scene(p.scene, i)}</div>
+    <p class="note">Deslizá la foto para ver más, o tocala para abrir las slides con los detalles de cada lugar. Las fotos vienen de Wikimedia Commons.</p>
+    <div class="grid">${D.playas.map((p, i) => `<article class="card place"><div class="ph" data-pi="${i}">${scene(p.scene, i)}</div>
       <div class="body"><h3>${esc(p.nombre)}</h3>
       <div class="chips"><span class="chip">${ic('ruta')} ${esc(p.tiempo)}</span><span class="chip plain">${esc(p.tipo)}</span><span class="chip ${p.dif === 'Media' ? 'coral' : 'plain'}">Dificultad: ${esc(p.dif)}</span></div>
       <p>${esc(p.desc)}</p><ul>${p.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       <div class="sub"><b>Costo:</b> ${esc(p.costo)}<br><b>En el plan:</b> ${esc(p['dias_' + VAR])}</div>
+      <button class="btn pri slopen" data-slides="${i}">${ic('foto')} Ver fotos y detalles</button>
       <div class="links"><button data-showmap="${esc(p.pid)}">Ver en el mapa</button><a href="${gmaps(PLACES[p.pid].q)}" target="_blank" rel="noopener">Google Maps ${ic('externo')}</a><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.nombre + ' Florianópolis')}" target="_blank" rel="noopener">Más fotos ${ic('externo')}</a></div></div></article>`).join('')}</div>
     <div class="sec-h" style="margin-top:28px"><h2>Tiempos de viaje desde la casa</h2><span class="sub">Aproximados, sin tráfico. En febrero sumá 10-20 min en horas pico.</span></div>
     <div class="card">${rows.map(r => `<div class="trow"><div class="top"><b>${esc(r.d)}</b><span class="money">${esc(r.first)}</span></div><div class="tb"><i style="width:${Math.max(4, r.m / max * 100)}%"></i></div><div class="how">${esc(r.how)}</div></div>`).join('')}</div>`;
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); mountPhotos(e.target, e.target.dataset.fq); } }), { rootMargin: '200px' }) : null;
-  $$('#t-lugares .ph').forEach(el => io ? io.observe(el) : mountPhotos(el, el.dataset.fq));
-  $('#t-lugares').addEventListener('click', e => { const b = e.target.closest('[data-showmap]'); if (b) { const pid = b.dataset.showmap; const k = S.plan.findIndex(d => d.acts.some(a => a.pid === pid)); mapState.all = k < 0; if (k >= 0) mapState.day = k; go('mapa'); } });
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); mountPhotos(e.target, D.playas[e.target.dataset.pi]); } }), { rootMargin: '200px' }) : null;
+  $$('#t-lugares .ph').forEach(el => io ? io.observe(el) : mountPhotos(el, D.playas[el.dataset.pi]));
+  $('#t-lugares').addEventListener('click', e => { const b = e.target.closest('[data-showmap]'); if (b) return showOnMap(b.dataset.showmap); const o = e.target.closest('[data-slides]') || (!e.target.closest('a') && e.target.closest('.ph')); if (o) openSlides(+(o.dataset.slides || o.dataset.pi)); });
 };
+function showOnMap(pid) { const k = S.plan.findIndex(d => d.acts.some(a => a.pid === pid)); mapState.all = k < 0; if (k >= 0) mapState.day = k; go('mapa'); }
 
 /* =============== RESTAURANTES =============== */
 let curRest = store.get('rest', 0);

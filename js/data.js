@@ -2408,12 +2408,12 @@ window.D = {
 "tipo": "Trilha ~7 km + barco",
 "tiempo": "15 min en Uber al inicio",
 "dif": "Media",
-"costo": "Gratis (barco R$ 4,25 p/p)",
+"costo": "Gratis (barco R$ 4,25 a R$ 15 p/p)",
 "fq": "Costa da Lagoa Florianópolis",
 "desc": "Comunidad sin calles a la que se llega a pie o en barco. La trilha va entre el morro y la Lagoa, con cachoeira al final y restaurantes sobre el agua.",
 "tips": [
 "Larga pero sin subidas fuertes",
-"Volver en el barco colectivo (R$ 4,25)",
+"Volver en barco: R$ 4,25 el colectivo si hay lugar, R$ 15 el turístico",
 "Restaurantes entre los puntos 15 y 23"
 ],
 "scene": {
@@ -2562,7 +2562,7 @@ window.D = {
 "dif": "Fácil",
 "costo": "Gratis (peaje y estacionamiento)",
 "fq": "Guarda do Embaú",
-"desc": "Pueblito al sur de la isla donde un río verde desemboca en una playa de surf. Se cruza el río a pie y se sube a la Pedra do Urubu.",
+"desc": "Pueblito al sur de la isla donde un río verde desemboca en una playa de surf. Se cruza el río en bote, o a pie con marea baja, y se sube a la Pedra do Urubu.",
 "tips": [
 "Solo con auto",
 "Peaje de Palhoça R$ 5,70",
@@ -2591,7 +2591,7 @@ window.D = {
 "dif": "Fácil",
 "costo": "Gratis (estacionamiento)",
 "fq": "Praia de Naufragados",
-"desc": "Naufragados está en la punta sur, con faro y cañones del siglo XVIII. A la vuelta, Ribeirão da Ilha: casas açorianas de colores y criaderos de ostras.",
+"desc": "Naufragados está en la punta sur, con un faro de 1861 y cañones antiguos. A la vuelta, Ribeirão da Ilha: casas açorianas de colores y criaderos de ostras.",
 "tips": [
 "Solo con auto",
 "Volver de la playa antes de las 13 h",
@@ -2653,7 +2653,7 @@ window.D = {
 "tips": [
 "Reservar con la asociación de barqueros de la Barra (ATBL)",
 "Se cierra con mal tiempo",
-"Llevar comida: no se vende nada"
+"Hay dónde comer en la isla, pero llevar agua"
 ],
 "scene": {
 "sky": "day",

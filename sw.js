@@ -1,6 +1,6 @@
 // Guarda la app para usarla sin señal en la playa. Las fotos, mapas y cotizaciones se guardan a medida que se ven.
-const V = 'flori-v2';
-const CORE = ['./', 'index.html', 'css/app.css', 'js/icons.js', 'js/app.js', 'fonts/sansita-latin-700-normal.woff2', 'fonts/sansita-latin-800-normal.woff2', 'fonts/rosario-latin-wght-normal.woff2', 'js/data.js', 'js/content.js', 'manifest.webmanifest', 'img/icon.svg', 'img/icon-192.png',
+const V = 'flori-v3';
+const CORE = ['./', 'index.html', 'css/app.css', 'js/icons.js', 'js/app.js', 'fonts/sansita-latin-700-normal.woff2', 'fonts/sansita-latin-800-normal.woff2', 'fonts/rosario-latin-wght-normal.woff2', 'js/data.js', 'js/content.js', 'js/fotos.js', 'js/slides.js', 'manifest.webmanifest', 'img/icon.svg', 'img/icon-192.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
