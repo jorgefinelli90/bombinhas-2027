@@ -7,6 +7,9 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const fmt = (n, d = 0) => Number(n || 0).toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
 const R = n => 'R$ ' + fmt(n);
 const R2 = n => 'R$ ' + fmt(n, 2);
+// ícono de una actividad; los planes guardados antes no lo traen y se busca por título
+const ICO = {}; Object.values(D.variants).forEach(v => v.days.forEach(d => d.acts.forEach(a => { ICO[a.tit] = a.ico; })));
+const aIco = a => ic(a.ico || ICO[a.tit] || 'estrella');
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const store = {
   get(k, d) { try { const v = localStorage.getItem('flori.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -94,18 +97,19 @@ async function loadPhotos(q) {
   const pages = Object.values((j.query && j.query.pages) || {}).sort((a, b) => a.index - b.index);
   const out = pages.map(p => { const ii = (p.imageinfo || [])[0] || {}; const md = ii.extmetadata || {};
     const artist = ((md.Artist && md.Artist.value) || '').replace(/<[^>]+>/g, '').trim();
-    return { src: ii.thumburl, page: ii.descriptionurl, mime: ii.mime, cred: (artist ? artist + ' · ' : '') + ((md.LicenseShortName && md.LicenseShortName.value) || 'Wikimedia Commons') };
+    return { src: ii.thumburl, page: ii.descriptionurl, mime: ii.mime, cred: (artist ? artist + ', ' : '') + ((md.LicenseShortName && md.LicenseShortName.value) || 'Wikimedia Commons') };
   }).filter(x => x.src && /jpe?g|png|webp/.test(x.mime || '') ).slice(0, 6);
   if (out.length) { photoCache[q] = out; store.set('photos', photoCache); }
   return out;
 }
+const credHtml = p => ic('foto') + ' ' + esc(p.cred.replace(' · ', ', '));
 function mountPhotos(el, q) {
   loadPhotos(q).then(ph => {
     if (!ph.length) return;
-    el.innerHTML = `<div class="strip">${ph.map((p, i) => `<img src="${esc(p.src)}" alt="Foto ${i + 1} de ${esc(q)}" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div><span class="cnt">1/${ph.length}</span><a class="cred" href="${esc(ph[0].page)}" target="_blank" rel="noopener">📷 ${esc(ph[0].cred)}</a>`;
+    el.innerHTML = `<div class="strip">${ph.map((p, i) => `<img src="${esc(p.src)}" alt="Foto ${i + 1} de ${esc(q)}" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div><span class="cnt">1/${ph.length}</span><a class="cred" href="${esc(ph[0].page)}" target="_blank" rel="noopener">${credHtml(ph[0])}</a>`;
     const strip = $('.strip', el), cnt = $('.cnt', el), cred = $('.cred', el);
     $$('img', strip).forEach(img => img.addEventListener('error', () => img.remove()));
-    strip.addEventListener('scroll', () => { const i = Math.round(strip.scrollLeft / strip.clientWidth); const n = $$('img', strip).length; cnt.textContent = `${i + 1}/${n}`; const p = ph[i]; if (p) { cred.href = p.page; cred.textContent = '📷 ' + p.cred; } }, { passive: true });
+    strip.addEventListener('scroll', () => { const i = Math.round(strip.scrollLeft / strip.clientWidth); const n = $$('img', strip).length; cnt.textContent = `${i + 1}/${n}`; const p = ph[i]; if (p) { cred.href = p.page; cred.innerHTML = credHtml(p); } }, { passive: true });
   }).catch(() => {});
 }
 
@@ -132,11 +136,11 @@ async function geocodeAll(onEach) {
 
 /* =============== CLIMA (Open-Meteo, sin clave) =============== */
 const WX_LL = [-27.574, -48.423];
-const WMO = { 0: ['☀️', 'Despejado'], 1: ['🌤️', 'Mayormente despejado'], 2: ['⛅', 'Parcialmente nublado'], 3: ['☁️', 'Nublado'], 45: ['🌫️', 'Niebla'], 48: ['🌫️', 'Niebla'],
-  51: ['🌦️', 'Llovizna débil'], 53: ['🌦️', 'Llovizna'], 55: ['🌧️', 'Llovizna intensa'], 56: ['🌧️', 'Llovizna helada'], 57: ['🌧️', 'Llovizna helada'],
-  61: ['🌦️', 'Lluvia débil'], 63: ['🌧️', 'Lluvia'], 65: ['🌧️', 'Lluvia fuerte'], 66: ['🌧️', 'Lluvia helada'], 67: ['🌧️', 'Lluvia helada'],
-  80: ['🌦️', 'Chaparrones'], 81: ['🌧️', 'Chaparrones'], 82: ['⛈️', 'Chaparrones fuertes'], 95: ['⛈️', 'Tormenta'], 96: ['⛈️', 'Tormenta con granizo'], 99: ['⛈️', 'Tormenta con granizo'] };
-const wmo = c => WMO[c] || ['🌡️', '—'];
+const WMO = { 0: ['sol', 'Despejado'], 1: ['solnube', 'Mayormente despejado'], 2: ['solnube', 'Parcialmente nublado'], 3: ['nube', 'Nublado'], 45: ['niebla', 'Niebla'], 48: ['niebla', 'Niebla'],
+  51: ['llovizna', 'Llovizna débil'], 53: ['llovizna', 'Llovizna'], 55: ['lluvia', 'Llovizna intensa'], 56: ['lluvia', 'Llovizna helada'], 57: ['lluvia', 'Llovizna helada'],
+  61: ['llovizna', 'Lluvia débil'], 63: ['lluvia', 'Lluvia'], 65: ['lluvia', 'Lluvia fuerte'], 66: ['lluvia', 'Lluvia helada'], 67: ['lluvia', 'Lluvia helada'],
+  80: ['llovizna', 'Chaparrones'], 81: ['lluvia', 'Chaparrones'], 82: ['tormenta', 'Chaparrones fuertes'], 95: ['tormenta', 'Tormenta'], 96: ['tormenta', 'Tormenta con granizo'], 99: ['tormenta', 'Tormenta con granizo'] };
+const wmo = c => WMO[c] || ['termometro', '—'];
 let WX = store.get('wx', null);
 async function fetchWeather(force) {
   if (!force && WX && Date.now() - WX.at < 3600e3) return WX;
@@ -173,9 +177,9 @@ const OUTDOOR = new Set(['casa', 'imperatriz', 'merx', 'ticen', 'aeropuerto']);
 function wxColumn(iso, label) {
   const d = wxDay(iso); if (!d) return `<div class="wxd"><div class="sub">${label}</div><p class="sub">Sin pronóstico todavía</p></div>`;
   const [e, txt] = wmo(d.code); const r = rainOf(d);
-  return `<div class="wxd"><div class="sub">${label}</div><div class="wxmain"><span class="wxemo">${e}</span><span><b>${Math.round(d.max)}°</b> <span class="sub">/ ${Math.round(d.min)}°</span></span></div>
+  return `<div class="wxd"><div class="sub">${label}</div><div class="wxmain"><span class="wxemo">${ic(e)}</span><span><b>${Math.round(d.max)}°</b> <span class="sub">/ ${Math.round(d.min)}°</span></span></div>
     <div style="font-size:14px">${txt}</div>
-    <div class="chips" style="margin-top:6px"><span class="chip ${r && r.level === 'si' ? 'coral' : 'plain'}">💧 ${d.prob}%${d.mm >= 0.5 ? ' · ' + fmt(d.mm, 0) + ' mm' : ''}</span>${d.uv != null ? `<span class="chip plain">UV ${Math.round(d.uv)}</span>` : ''}${d.wave != null ? `<span class="chip plain">🌊 ${fmt(d.wave, 1)} m</span>` : ''}</div></div>`;
+    <div class="chips" style="margin-top:6px"><span class="chip ${r && r.level === 'si' ? 'coral' : 'plain'}">${ic('gota')} ${d.prob}%${d.mm >= 0.5 ? ', ' + fmt(d.mm, 0) + ' mm' : ''}</span>${d.uv != null ? `<span class="chip plain">UV ${Math.round(d.uv)}</span>` : ''}${d.wave != null ? `<span class="chip plain">${ic('ola')} ${fmt(d.wave, 1)} m</span>` : ''}</div></div>`;
 }
 function weatherCard() {
   const t = todayISO();
@@ -183,23 +187,23 @@ function weatherCard() {
   const tm = addDays(t, 1); const c = WX.cur || {};
   const alerts = [[t, 'Hoy'], [tm, 'Mañana']].map(([iso, l]) => [iso, l, rainOf(wxDay(iso))]).filter(x => x[2]);
   const k = dayIdx(alerts[0] ? alerts[0][0] : '');
-  const alert = alerts.length ? `<div class="wxalert ${alerts.some(a => a[2].level === 'si') ? 'si' : ''}"><span>${alerts.some(a => a[2].storm) ? '⛈️' : '🌧️'}</span><span>${alerts.map(([, l, r]) => `<b>${l}:</b> ${r.level === 'si' ? 'lluvia probable' : 'puede llover'}${r.when ? ' ' + r.when : ''}`).join(' · ')}.
+  const alert = alerts.length ? `<div class="wxalert ${alerts.some(a => a[2].level === 'si') ? 'si' : ''}"><span>${alerts.some(a => a[2].storm) ? ic('tormenta') : ic('lluvia')}</span><span>${alerts.map(([, l, r]) => `<b>${l}:</b> ${r.level === 'si' ? 'lluvia probable' : 'puede llover'}${r.when ? ' ' + r.when : ''}`).join('. ')}.
      <span class="btns" style="margin-top:6px"><a class="btn sm" href="#planb" data-pbrain>Ideas para lluvia</a>${k >= 0 ? `<button class="btn sm" data-goday="${k}">Reacomodar el día</button>` : ''}</span></span></div>` : '';
   const ago = Math.round((Date.now() - WX.at) / 60000);
   return `<div class="card wx"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h3 style="margin:0">Clima en Barra da Lagoa</h3>
-     <span class="sub">${c.temperature_2m != null ? `Ahora ${wmo(c.weather_code)[0]} ${Math.round(c.temperature_2m)}° (sensación ${Math.round(c.apparent_temperature)}°) · ` : ''}${ago < 2 ? 'recién actualizado' : 'hace ' + (ago < 60 ? ago + ' min' : Math.round(ago / 60) + ' h')}</span></div>
+     <span class="sub">${c.temperature_2m != null ? `Ahora ${ic(wmo(c.weather_code)[0])} ${Math.round(c.temperature_2m)}° (sensación ${Math.round(c.apparent_temperature)}°), ` : ''}${ago < 2 ? 'recién actualizado' : 'hace ' + (ago < 60 ? ago + ' min' : Math.round(ago / 60) + ' h')}</span></div>
      <div class="wxgrid">${wxColumn(t, 'Hoy')}${wxColumn(tm, 'Mañana')}</div>${alert}
-     ${wxDay(t) && wxDay(t).sunset ? `<p class="sub" style="margin:10px 0 0">🌅 Sale el sol ${wxDay(t).sunrise} · atardecer ${wxDay(t).sunset}</p>` : ''}</div>`;
+     ${wxDay(t) && wxDay(t).sunset ? `<p class="sub" style="margin:10px 0 0">${ic('atardecer')} El sol sale a las ${wxDay(t).sunrise} y se pone a las ${wxDay(t).sunset}</p>` : ''}</div>`;
 }
 function heroPill() {
   const el = $('#wxpill'); if (!el) return;
   const t = todayISO(); const d = wxDay(t); if (!d) { el.hidden = true; return; }
   const r = rainOf(d), rt = rainOf(wxDay(addDays(t, 1)));
   const dismissed = store.get('wxDismiss', '') === t;
-  let txt = `${wmo(d.code)[0]} Hoy ${Math.round(d.max)}°`;
-  if (!dismissed && r) txt += ` · 🌧️ ${r.level === 'si' ? 'lluvia' : 'puede llover'}${r.when ? ' ' + r.when.replace('entre las ', '').replace(' y las ', '-') : ''}`;
-  else if (!dismissed && rt) txt += ` · mañana ${rt.level === 'si' ? 'lluvia' : 'puede llover'}`;
-  el.innerHTML = `<a href="#inicio">${txt}</a>${!dismissed && (r || rt) ? '<button aria-label="Ocultar aviso" data-wxx>✕</button>' : ''}`;
+  let txt = `${ic(wmo(d.code)[0])} Hoy ${Math.round(d.max)}°`;
+  if (!dismissed && r) txt += `, ${r.level === 'si' ? 'lluvia' : 'puede llover'}${r.when ? ' ' + r.when.replace('entre las ', '').replace(' y las ', '-') : ''}`;
+  else if (!dismissed && rt) txt += `, mañana ${rt.level === 'si' ? 'lluvia' : 'puede llover'}`;
+  el.innerHTML = `<a href="#inicio">${txt}</a>${!dismissed && (r || rt) ? `<button aria-label="Ocultar aviso" data-wxx>${ic('cerrar')}</button>` : ''}`;
   el.hidden = false;
 }
 function onWeather() { heroPill(); if (current === 'inicio') renderers.inicio(); if (current === 'calendario' && calState.view === 'dia') renderers.calendario(); }
@@ -215,32 +219,32 @@ renderers.inicio = function () {
     const d = S.plan[i]; const now = new Date().toTimeString().slice(0, 5);
     const nx = d.acts.find(a => a.fin > now);
     top = `<div class="card next"><div class="sub">Hoy, ${esc(dLabel(d.fecha))}</div><h3 style="margin:4px 0 8px">${esc(d.titulo)}</h3>
-      ${nx ? `<p style="margin:0 0 8px"><b>Ahora o lo próximo:</b> ${nx.emo} ${esc(nx.tit)} · ${nx.ini} a ${nx.fin}<br><span class="sub">🚗 ${esc(nx.viaje)}</span></p>` : '<p class="sub" style="margin:0 0 8px">No queda nada más por hoy. ¡A descansar!</p>'}
+      ${nx ? `<p style="margin:0 0 8px"><b>Ahora o lo próximo:</b> ${aIco(nx)} ${esc(nx.tit)}, de ${nx.ini} a ${nx.fin}<br><span class="sub">${ic('ruta')} ${esc(nx.viaje)}</span></p>` : '<p class="sub" style="margin:0 0 8px">No queda nada más por hoy. ¡A descansar!</p>'}
       <div class="btns"><button class="btn pri" data-goday="${i}">Ver el día</button><button class="btn" data-gomap="${i}">Ver en el mapa</button></div></div>`;
   } else {
     top = `<div class="card"><h3>¡Qué buen viaje!</h3><p class="sub" style="margin:0">El viaje terminó el 20 de febrero. Todo lo que cargaron sigue guardado acá.</p></div>`;
   }
   const spent = S.gastos.reduce((s, g) => s + g.brl, 0);
   const varCard = `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h3 style="margin:0">Versión del plan</h3><p class="sub" style="margin:2px 0 0">${VAR === 'auto' ? 'Con auto de Movida del vie 12 al mié 17: Lagoinha do Leste, Guarda do Embaú y Naufragados.' : 'Sin auto: bus, barco y Uber. Si confirman el alquiler, cambien acá.'}</p></div>
-      <div class="seg" style="margin:0;max-width:300px"><button data-var="sin" aria-pressed="${VAR === 'sin'}">🚌 Sin auto</button><button data-var="auto" aria-pressed="${VAR === 'auto'}">🚗 Con auto</button></div></div></div>`;
+      <div class="seg" style="margin:0;max-width:300px"><button data-var="sin" aria-pressed="${VAR === 'sin'}">${ic('bus')} Sin auto</button><button data-var="auto" aria-pressed="${VAR === 'auto'}">${ic('auto')} Con auto</button></div></div></div>`;
   $('#t-inicio').innerHTML = `<div class="stack">${top}${varCard}${weatherCard()}
-    <div class="tiles">
-      <a class="tile" href="#calendario"><span>🗓️</span><b>Calendario</b><small>${S.plan.length} días, ${S.plan.reduce((s, d) => s + d.acts.length, 0)} actividades</small></a>
-      <a class="tile" href="#mapa"><span>🗺️</span><b>Mapa del día</b><small>Recorrido desde la casa</small></a>
-      <a class="tile" href="#lugares"><span>🏖️</span><b>Playas y lugares</b><small>Fotos, tips y tiempos</small></a>
-      <a class="tile" href="#planb"><span>🌧️</span><b>Plan B</b><small>Lluvia, cansancio, recetas</small></a>
-      <a class="tile" href="#gastos"><span>💸</span><b>Gastos</b><small>${spent ? 'Llevamos ' + R(spent) : 'Anotá lo que gastan'}</small></a>
-      <a class="tile" href="#conversor"><span>💱</span><b>Conversor</b><small>Reales, pesos y dólares</small></a>
-      <a class="tile" href="#comer"><span>🍤</span><b>Restaurantes</b><small>Cartas con precios</small></a>
-      <a class="tile" href="#super"><span>🛒</span><b>Súper</b><small>Dónde comprar y lista</small></a>
+    <div class="card tiles">
+      <a class="tile" href="#calendario">${ic('calendario')}<b>Calendario</b><small>${S.plan.length} días, ${S.plan.reduce((s, d) => s + d.acts.length, 0)} actividades</small></a>
+      <a class="tile" href="#mapa">${ic('mapa')}<b>Mapa del día</b><small>Recorrido desde la casa</small></a>
+      <a class="tile" href="#lugares">${ic('sombrilla')}<b>Playas y lugares</b><small>Fotos, tips y tiempos</small></a>
+      <a class="tile" href="#planb">${ic('lluvia')}<b>Plan B</b><small>Lluvia, cansancio, recetas</small></a>
+      <a class="tile" href="#gastos">${ic('billetes')}<b>Gastos</b><small>${spent ? 'Llevamos ' + R(spent) : 'Anotá lo que gastan'}</small></a>
+      <a class="tile" href="#conversor">${ic('cambio')}<b>Conversor</b><small>Reales, pesos y dólares</small></a>
+      <a class="tile" href="#comer">${ic('plato')}<b>Restaurantes</b><small>Cartas con precios</small></a>
+      <a class="tile" href="#super">${ic('carrito')}<b>Súper</b><small>Dónde comprar y lista</small></a>
     </div>
     <div class="card"><h3>Datos útiles</h3><div style="display:grid;gap:8px;font-size:14px">
-      <div>🏠 Casa: Rua Prof. Ademir Francisco 168, Barra da Lagoa. A 90 m de la playa. Reserva Booking 5980344313.</div>
-      <div>✈️ Ida: vie 12, Aerolíneas AEP 19:00 → FLN 21:00. Vuelta: sáb 20, GOL FLN 15:30 → AEP 17:40.</div>
-      ${VAR === 'auto' ? '<div>🚗 Auto: Movida en el aeropuerto, retiro vie 12 y devolución mié 17. Si no diste el número de vuelo: +55 11 2377-8686 (bus de cortesía).</div>' : ''}
-      <div>🚌 Bus: R$ 7,70 por persona, con Pix en el molinete (no aceptan efectivo). Uber o 99: ~R$ 20-35 por tramo dentro del este de la isla.</div>
-      <div>🚨 Emergencias en Brasil: <a href="tel:192">192</a> ambulancia (SAMU), <a href="tel:193">193</a> bomberos y guardavidas, <a href="tel:190">190</a> policía.</div>
-      <div>🌤️ Pronóstico: <a href="https://www.windguru.cz/" target="_blank" rel="noopener">Windguru</a> y <a href="https://www.climatempo.com.br/previsao-do-tempo/cidade/377/florianopolis-sc" target="_blank" rel="noopener">Climatempo Florianópolis</a>.</div>
+      <div>${ic('casa')} Casa: Rua Prof. Ademir Francisco 168, Barra da Lagoa. A 90 m de la playa. Reserva Booking 5980344313.</div>
+      <div>${ic('avion')} Ida: vie 12, Aerolíneas AEP 19:00 → FLN 21:00. Vuelta: sáb 20, GOL FLN 15:30 → AEP 17:40.</div>
+      ${VAR === 'auto' ? `<div>${ic('auto')} Auto: Movida en el aeropuerto, retiro vie 12 y devolución mié 17. Si no diste el número de vuelo: +55 11 2377-8686 (bus de cortesía).</div>` : ''}
+      <div>${ic('bus')} Bus: R$ 7,70 por persona, con Pix en el molinete (no aceptan efectivo). Uber o 99: ~R$ 20-35 por tramo dentro del este de la isla.</div>
+      <div>${ic('alerta')} Emergencias en Brasil: <a href="tel:192">192</a> ambulancia (SAMU), <a href="tel:193">193</a> bomberos y guardavidas, <a href="tel:190">190</a> policía.</div>
+      <div>${ic('solnube')} Pronóstico: <a href="https://www.windguru.cz/" target="_blank" rel="noopener">Windguru</a> y <a href="https://www.climatempo.com.br/previsao-do-tempo/cidade/377/florianopolis-sc" target="_blank" rel="noopener">Climatempo Florianópolis</a>.</div>
     </div></div></div>`;
 };
 $('#t-inicio').addEventListener('click', e => {
@@ -259,32 +263,32 @@ function moveAct(id, toIdx) {
 const costChip = a => S.settings.showBudget ? (actCost(a) ? `<span class="chip coral">${R(actCost(a))}</span>` : '') : '';
 function actCard(a, i) {
   const casa = a.pid === 'casa';
-  const opts = S.plan.map((d, k) => k === i ? '' : `<option value="${k}">${esc(d.label)} · ${esc(d.titulo)}</option>`).join('');
+  const opts = S.plan.map((d, k) => k === i ? '' : `<option value="${k}">${esc(d.label)}, ${esc(d.titulo)}</option>`).join('');
   const items = S.settings.showBudget && a.items.length ? `<div class="items">${a.items.map(x => `<div><span>${esc(x.c)}</span><span class="money" style="color:${catColor(x.cat)}">${R(x.m)}</span></div>`).join('')}</div>` : '';
   const moved = a.from !== S.plan[i].fecha;
   return `<div class="act ${moved ? 'moved' : ''}"><div class="time">${a.ini}<small>${a.fin}</small></div><span class="dot"></span>
-    <div class="card"><h4><span aria-hidden="true">${a.emo}</span><span>${esc(a.tit)}</span></h4>
-    <div class="lugar">${casa ? '🏠 En casa' : `📍 <a href="${gmaps(a.lugar)}" target="_blank" rel="noopener">${esc(a.lugar.replace(/, (Florianópolis|Palhoça) - SC$/, ''))}</a>`}</div>
-    <div class="meta"><span class="chip">🚗 ${esc(a.viaje)}</span>${(() => { const p = OUTDOOR.has(a.pid) ? 0 : hourRain(S.plan[i].fecha, a.ini, a.fin); return p >= 50 ? `<span class="chip coral">🌧️ ${p}% de lluvia a esa hora</span>` : ''; })()}${costChip(a)}${moved ? `<span class="chip plain">Movida desde el ${esc(S.plan[dayIdx(a.from)]?.label || '')}</span>` : ''}</div>
+    <div class="card"><h4>${aIco(a)}<span>${esc(a.tit)}</span></h4>
+    <div class="lugar">${casa ? `${ic('casa')} En casa` : `${ic('pin')} <a href="${gmaps(a.lugar)}" target="_blank" rel="noopener">${esc(a.lugar.replace(/, (Florianópolis|Palhoça) - SC$/, ''))}</a>`}</div>
+    <div class="meta"><span class="chip">${ic('ruta')} ${esc(a.viaje)}</span>${(() => { const p = OUTDOOR.has(a.pid) ? 0 : hourRain(S.plan[i].fecha, a.ini, a.fin); return p >= 50 ? `<span class="chip coral">${ic('lluvia')} ${p}% de lluvia a esa hora</span>` : ''; })()}${costChip(a)}${moved ? `<span class="chip plain">Movida desde el ${esc(S.plan[dayIdx(a.from)]?.label || '')}</span>` : ''}</div>
     <p>${esc(a.det)}</p>${items}
-    <div class="tools"><select data-move="${a.id}" aria-label="Pasar a otro día" style="width:auto;max-width:100%;padding:5px 8px;font-size:13px;border-radius:999px"><option value="">↪ Pasar a otro día…</option>${opts}</select>
+    <div class="tools"><select data-move="${a.id}" aria-label="Pasar a otro día" style="width:auto;max-width:100%;padding:5px 8px;font-size:13px"><option value="">Pasar a otro día…</option>${opts}</select>
     ${a.custom ? `<button class="btn sm danger" data-del="${a.id}">Borrar</button>` : ''}</div></div></div>`;
 }
 function dayWxChip(iso) {
   const w = wxDay(iso); if (!w) return '';
   const r = rainOf(w);
-  return `<div class="chips" style="margin-top:6px"><span class="chip ${r && r.level === 'si' ? 'coral' : 'plain'}">${wmo(w.code)[0]} ${Math.round(w.max)}° / ${Math.round(w.min)}° · 💧 ${w.prob}%${r && r.when ? ' ' + r.when : ''}</span></div>`;
+  return `<div class="chips" style="margin-top:6px"><span class="chip ${r && r.level === 'si' ? 'coral' : 'plain'}">${ic(wmo(w.code)[0])} ${Math.round(w.max)}° / ${Math.round(w.min)}°, ${w.prob}% de lluvia${r && r.when ? ' ' + r.when : ''}</span></div>`;
 }
 function calDay() {
   const i = calState.day, d = S.plan[i];
   const pick = S.plan.map((x, k) => { const [w, n] = x.label.split(' '); return `<button data-i="${k}" aria-pressed="${k === i}" class="${x.fecha === todayISO() ? 'today' : ''}">${n}<small>${w}</small></button>`; }).join('');
   const others = calState.bring ? `<div class="card bring"><h3>Traer actividades de otro día</h3>
-     <select id="bringFrom">${S.plan.map((x, k) => k === i ? '' : `<option value="${k}" ${k === calState.bringFrom ? 'selected' : ''}>${esc(x.label)} · ${esc(x.titulo)}</option>`).join('')}</select>
+     <select id="bringFrom">${S.plan.map((x, k) => k === i ? '' : `<option value="${k}" ${k === calState.bringFrom ? 'selected' : ''}>${esc(x.label)}, ${esc(x.titulo)}</option>`).join('')}</select>
      <div id="bringList">${bringList(calState.bringFrom ?? (i ? 0 : 1))}</div></div>` : '';
   return `<div class="pick" role="group" aria-label="Elegir día">${pick}</div>
-    <div class="dayhead"><div><div class="sub">${esc(dLabel(d.fecha))} · día ${i + 1} de ${S.plan.length}</div><h3>${esc(d.titulo)}</h3>${dayWxChip(d.fecha)}</div>
+    <div class="dayhead"><div><div class="sub">${esc(dLabel(d.fecha))}, día ${i + 1} de ${S.plan.length}</div><h3>${esc(d.titulo)}</h3>${dayWxChip(d.fecha)}</div>
     <div class="nav2"><button data-step="-1" aria-label="Día anterior">←</button><button data-step="1" aria-label="Día siguiente">→</button></div></div>
-    <div class="btns" style="margin-bottom:14px"><button class="btn sm" data-bring>${calState.bring ? 'Cerrar' : '⤵ Traer de otro día'}</button><button class="btn sm" data-add>＋ Agregar actividad</button><button class="btn sm" data-gomap="${i}">🗺️ Ver recorrido</button></div>
+    <div class="btns" style="margin-bottom:14px"><button class="btn sm" data-bring>${calState.bring ? 'Cerrar' : ic('traer') + ' Traer de otro día'}</button><button class="btn sm" data-add>${ic('mas')} Agregar actividad</button><button class="btn sm" data-gomap="${i}">${ic('mapa')} Ver recorrido</button></div>
     ${others}
     <div class="tl">${d.acts.length ? d.acts.map(a => actCard(a, i)).join('') : '<p class="sub">Día libre. Podés traer actividades de otro día.</p>'}</div>
     ${S.settings.showBudget ? `<div class="card" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center"><span>Estimado del día</span><b class="big" style="font-size:22px">${R(dayCost(d))}</b></div>` : ''}`;
@@ -292,7 +296,7 @@ function calDay() {
 function bringList(k) {
   calState.bringFrom = +k; const d = S.plan[k];
   if (!d || !d.acts.length) return '<p class="sub">Ese día no tiene actividades.</p>';
-  return d.acts.map(a => `<div class="row"><span>${a.ini} ${a.emo} ${esc(a.tit)}</span><button class="btn sm pri" data-bringact="${a.id}">Traer</button></div>`).join('');
+  return d.acts.map(a => `<div class="row"><span>${a.ini} ${aIco(a)} ${esc(a.tit)}</span><button class="btn sm pri" data-bringact="${a.id}">Traer</button></div>`).join('');
 }
 function calWeek() {
   const weeks = [['2027-02-12', '2027-02-15'], ['2027-02-16', '2027-02-20']];
@@ -303,10 +307,10 @@ function calWeek() {
   return `<div class="seg" style="max-width:420px">${['Vie 12 al lun 15', 'Mar 16 al sáb 20'].map((l, k) => `<button data-week="${k}" aria-pressed="${k === w}">${l}</button>`).join('')}</div>
    <p class="sub" style="margin-top:-6px">En la compu podés arrastrar una actividad a otra columna. En el celu, tocala y usá “Pasar a otro día”.</p>
    <div class="week">${cols.map(([d, k]) => `<div class="wcol" data-drop="${k}"><h5><span>${esc(d.label)}</span><button data-open="${k}">Abrir</button></h5>
-     ${d.acts.map(x => `<div class="wact" draggable="true" data-drag="${x.id}" data-open="${k}"><b>${x.ini}</b>${x.emo} ${esc(x.tit)}</div>`).join('')}</div>`).join('')}</div>`;
+     ${d.acts.map(x => `<div class="wact" draggable="true" data-drag="${x.id}" data-open="${k}"><b>${x.ini}</b>${aIco(x)} ${esc(x.tit)}</div>`).join('')}</div>`).join('')}</div>`;
 }
 function calList() {
-  return `<div class="card agenda">${S.plan.map((d, k) => `<div class="d" data-open="${k}"><div class="sub">${esc(dLabel(d.fecha))}</div><h4>${esc(d.titulo)}</h4><ul>${d.acts.map(a => `<li>${a.ini} ${a.emo} ${esc(a.tit)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+  return `<div class="card agenda">${S.plan.map((d, k) => `<div class="d" data-open="${k}"><div class="sub">${esc(dLabel(d.fecha))}</div><h4>${esc(d.titulo)}</h4><ul>${d.acts.map(a => `<li>${a.ini} ${aIco(a)} ${esc(a.tit)}</li>`).join('')}</ul></div>`).join('')}</div>`;
 }
 function calMonth() {
   const first = new Date('2027-02-01T12:00:00'); const lead = first.getDay(); const cells = [];
@@ -321,7 +325,7 @@ function calMonth() {
 renderers.calendario = function () {
   const v = calState.view;
   const body = v === 'dia' ? calDay() : v === 'semana' ? calWeek() : v === 'lista' ? calList() : calMonth();
-  $('#t-calendario').innerHTML = `<div class="sec-h"><h2>Calendario</h2><span class="sub">Horarios estimados · tiempos desde la casa</span></div>
+  $('#t-calendario').innerHTML = `<div class="sec-h"><h2>Calendario</h2><span class="sub">Horarios estimados y tiempos desde la casa</span></div>
     <div class="seg" style="max-width:460px">${[['dia', 'Día'], ['semana', 'Semana'], ['lista', 'Lista'], ['mes', 'Mes']].map(([k, l]) => `<button data-view="${k}" aria-pressed="${k === v}">${l}</button>`).join('')}</div>${body}`;
   if (v === 'dia') { const pb = $('#t-calendario .pick [aria-pressed="true"]'); if (pb) pb.scrollIntoView({ block: 'nearest', inline: 'center' }); }
 };
@@ -350,7 +354,7 @@ calEl.addEventListener('drop', e => { const c = e.target.closest('[data-drop]');
 calEl.addEventListener('dragend', () => { dragId = null; $$('.dragging,.over').forEach(x => x.classList.remove('dragging', 'over')); });
 function addActDialog() {
   const dlg = document.createElement('dialog');
-  dlg.innerHTML = `<form method="dialog" class="form"><h3 class="full">Nueva actividad · ${esc(S.plan[calState.day].label)}</h3>
+  dlg.innerHTML = `<form method="dialog" class="form"><h3 class="full">Nueva actividad para el ${esc(S.plan[calState.day].label)}</h3>
     <label class="f full">Qué<input name="tit" required placeholder="Ej.: Helado en el centro"></label>
     <label class="f">Desde<input name="ini" type="time" value="16:00" required></label><label class="f">Hasta<input name="fin" type="time" value="17:00" required></label>
     <label class="f full">Dónde<select name="pid">${Object.entries(PLACES).map(([k, p]) => `<option value="${k}">${esc(p.n)}</option>`).join('')}</select></label>
@@ -361,7 +365,7 @@ function addActDialog() {
     if (dlg.returnValue === 'ok') {
       const f = new FormData($('form', dlg)); const pid = f.get('pid'); const P = PLACES[pid];
       const d = S.plan[calState.day];
-      d.acts.push({ id: 'c' + uid(), ini: f.get('ini'), fin: f.get('fin'), emo: '⭐', tit: f.get('tit'), lugar: P.n + ', Florianópolis - SC', pid, viaje: 'Ver Tiempos de viaje', det: f.get('det') || '', items: [], from: d.fecha, custom: true });
+      d.acts.push({ id: 'c' + uid(), ini: f.get('ini'), fin: f.get('fin'), ico: 'estrella', tit: f.get('tit'), lugar: P.n + ', Florianópolis - SC', pid, viaje: 'Ver Tiempos de viaje', det: f.get('det') || '', items: [], from: d.fecha, custom: true });
       sortActs(d); save('plan'); renderers.calendario(); toast('Actividad agregada');
     }
     dlg.remove();
@@ -393,33 +397,33 @@ function drawMap() {
   // zonas
   lyr.caminar = L.layerGroup(); lyr.evitar = L.layerGroup();
   ZONES.forEach(z => {
-    const col = z.tipo === 'caminar' ? '#2f8a4f' : '#d4573b';
+    const col = z.tipo === 'caminar' ? '#2f8a4f' : '#c8321f';
     const pop = `<b>${esc(z.n)}</b><br>${esc(z.d)}`;
     if (z.line) L.polyline(z.line.map(coord), { color: col, weight: 6, opacity: .55, dashArray: '2 8' }).bindPopup(pop).addTo(lyr[z.tipo]);
     else L.circle(coord(z.at), { radius: z.r, color: col, weight: 1.5, fillColor: col, fillOpacity: z.tipo === 'caminar' ? .14 : .12, dashArray: z.tipo === 'evitar' ? '5 5' : null }).bindPopup(pop).addTo(lyr[z.tipo]);
   });
   // casa
   lyr.base = L.layerGroup().addTo(map);
-  L.marker(coord('casa'), { icon: icon('home', '🏠'), zIndexOffset: 1000 }).bindPopup('<b>Casa</b><br>Rua Prof. Ademir Francisco 168, Barra da Lagoa. Punto de partida.').addTo(lyr.base);
+  L.marker(coord('casa'), { icon: icon('home', ic('casa')), zIndexOffset: 1000 }).bindPopup('<b>Casa</b><br>Rua Prof. Ademir Francisco 168, Barra da Lagoa. Punto de partida.').addTo(lyr.base);
   const bounds = [coord('casa')];
   if (mapState.all) {
     const seen = new Set();
     S.plan.forEach(d => d.acts.forEach(a => { if (a.pid === 'casa' || seen.has(a.pid)) return; seen.add(a.pid); const c = coord(a.pid); bounds.push(c);
-      L.marker(c, { icon: icon('p', '•') }).bindPopup(`<b>${esc(PLACES[a.pid].n)}</b><br>${S.plan.filter(x => x.acts.some(y => y.pid === a.pid)).map(x => esc(x.label)).join(', ')}`).addTo(lyr.base); }));
+      L.marker(c, { icon: icon('p', '') }).bindPopup(`<b>${esc(PLACES[a.pid].n)}</b><br>${S.plan.filter(x => x.acts.some(y => y.pid === a.pid)).map(x => esc(x.label)).join(', ')}`).addTo(lyr.base); }));
     $('#stops').innerHTML = '<p class="sub">Elegí un día para ver el recorrido paso a paso.</p>';
   } else {
     const d = S.plan[mapState.day]; const st = stopsOf(d);
     const pts = [coord('casa')].concat(st.map(s => coord(s.pid)));
     st.forEach((s, k) => { if (s.pid === 'casa') return; const c = coord(s.pid); bounds.push(c);
-      L.marker(c, { icon: icon('n', k + 1) }).bindPopup(`<b>${k + 1}. ${esc(PLACES[s.pid].n)}</b><br>${s.acts.map(a => `${a.ini} ${a.emo} ${esc(a.tit)}`).join('<br>')}`).addTo(lyr.base); });
+      L.marker(c, { icon: icon('n', k + 1) }).bindPopup(`<b>${k + 1}. ${esc(PLACES[s.pid].n)}</b><br>${s.acts.map(a => `${a.ini} ${aIco(a)} ${esc(a.tit)}`).join('<br>')}`).addTo(lyr.base); });
     lyr.ruta = L.layerGroup();
-    const fallback = L.polyline(pts, { color: '#0b7f86', weight: 4, opacity: .75, dashArray: '6 8' }).addTo(lyr.ruta);
+    const fallback = L.polyline(pts, { color: '#14539a', weight: 4, opacity: .75, dashArray: '6 8' }).addTo(lyr.ruta);
     if (mapState.layers.ruta) lyr.ruta.addTo(map);
     const legs = []; const dedup = pts.filter((p, k) => !k || p.join() !== pts[k - 1].join());
-    if (dedup.length > 1) roadRoute(dedup).then(r => { if (!lyr.ruta) return; lyr.ruta.removeLayer(fallback); L.polyline(r.line, { color: '#0b7f86', weight: 5, opacity: .85 }).addTo(lyr.ruta); $('#routeinfo').textContent = `Recorrido en auto: ~${fmt(r.km, 1)} km en total (ida y vuelta).`; }).catch(() => {});
-    $('#stops').innerHTML = `<div class="stop"><span class="num home">🏠</span><span><b>Salida desde la casa</b></span><span></span></div>` +
-      st.map((s, k) => `<div class="stop"><span class="num ${s.pid === 'casa' ? 'home' : ''}">${s.pid === 'casa' ? '🏠' : k + 1}</span><span><b>${s.pid === 'casa' ? 'Vuelta a casa' : esc(PLACES[s.pid].n)}</b><br><span class="sub">${s.acts.map(a => `${a.ini} ${esc(a.tit)}`).join(' · ') || ''}${s.acts[0] ? ' · 🚗 ' + esc(s.acts[0].viaje) : ''}</span></span><span>${s.pid !== 'casa' ? `<a href="${gmaps(PLACES[s.pid].q)}" target="_blank" rel="noopener" class="btn sm">Ir ↗</a>` : ''}</span></div>`).join('') +
-      `<p class="sub" id="routeinfo" style="margin:10px 0 0"></p><p style="margin:8px 0 0"><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/${pts.map(p => p.join(',')).join('/')}">Abrir el recorrido completo en Google Maps ↗</a></p>`;
+    if (dedup.length > 1) roadRoute(dedup).then(r => { if (!lyr.ruta) return; lyr.ruta.removeLayer(fallback); L.polyline(r.line, { color: '#14539a', weight: 5, opacity: .85 }).addTo(lyr.ruta); $('#routeinfo').textContent = `Recorrido en auto: ~${fmt(r.km, 1)} km en total (ida y vuelta).`; }).catch(() => {});
+    $('#stops').innerHTML = `<div class="stop"><span class="num home">${ic('casa')}</span><span><b>Salida desde la casa</b></span><span></span></div>` +
+      st.map((s, k) => `<div class="stop"><span class="num ${s.pid === 'casa' ? 'home' : ''}">${s.pid === 'casa' ? ic('casa') : k + 1}</span><span><b>${s.pid === 'casa' ? 'Vuelta a casa' : esc(PLACES[s.pid].n)}</b><br><span class="sub">${s.acts.map(a => `${a.ini} ${esc(a.tit)}`).join(', ')}${s.acts[0] ? `<br>${ic('ruta')} ${esc(s.acts[0].viaje)}` : ''}</span></span><span>${s.pid !== 'casa' ? `<a href="${gmaps(PLACES[s.pid].q)}" target="_blank" rel="noopener" class="btn sm">Ir ${ic('externo')}</a>` : ''}</span></div>`).join('') +
+      `<p class="sub" id="routeinfo" style="margin:10px 0 0"></p><p style="margin:8px 0 0"><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/${pts.map(p => p.join(',')).join('/')}">Abrir el recorrido completo en Google Maps ${ic('externo')}</a></p>`;
   }
   ['caminar', 'evitar'].forEach(k => { if (mapState.layers[k]) lyr[k].addTo(map); });
   map.fitBounds(L.latLngBounds(bounds).pad(.25), { maxZoom: 15 });
@@ -431,9 +435,9 @@ renderers.mapa = function () {
       <div class="pick" id="mappick">${pick}</div>
       <div id="map" role="region" aria-label="Mapa"></div>
       <div class="maplegend">
-        <label><input type="checkbox" data-layer="ruta" checked><span class="sw" style="background:#0b7f86"></span>Recorrido del día</label>
+        <label><input type="checkbox" data-layer="ruta" checked><span class="sw" style="background:#14539a"></span>Recorrido del día</label>
         <label><input type="checkbox" data-layer="caminar" checked><span class="sw" style="background:#2f8a4f"></span>Zonas lindas para caminar</label>
-        <label><input type="checkbox" data-layer="evitar" checked><span class="sw" style="background:#d4573b"></span>Precaución / evitar</label>
+        <label><input type="checkbox" data-layer="evitar" checked><span class="sw" style="background:#c8321f"></span>Precaución / evitar</label>
       </div>
       <div class="card"><h3>Paradas del día</h3><div class="stops" id="stops"></div></div>
       <p class="note" style="margin-top:14px" id="geonote">La primera vez, la app ubica cada lugar en OpenStreetMap (tarda ~30 segundos y queda guardado). Mientras tanto, algunos puntos pueden estar corridos.</p>`;
@@ -448,7 +452,7 @@ renderers.mapa = function () {
   }
   $$('#mappick button').forEach(b => b.setAttribute('aria-pressed', mapState.all ? b.hasAttribute('data-all') : +b.dataset.md === mapState.day));
   const pb = $('#mappick [aria-pressed="true"]'); if (pb) pb.scrollIntoView({ block: 'nearest', inline: 'center' });
-  $('#mapday').textContent = mapState.all ? 'Todos los lugares del viaje' : dLabel(S.plan[mapState.day].fecha) + ' · ' + S.plan[mapState.day].titulo;
+  $('#mapday').textContent = mapState.all ? 'Todos los lugares del viaje' : dLabel(S.plan[mapState.day].fecha) + ': ' + S.plan[mapState.day].titulo;
   if (map) { setTimeout(() => { map.invalidateSize(); drawMap(); }, 30); } else drawMap();
 };
 
@@ -456,16 +460,16 @@ renderers.mapa = function () {
 renderers.lugares = function () {
   if ($('#t-lugares').dataset.done) return; $('#t-lugares').dataset.done = 1;
   const mins = s => { const m = s.match(/(\d+)\s*h(?:\s*(\d+))?/); if (m) return (+m[1]) * 60 + (+(m[2] || 0)); const n = s.match(/(\d+)(?:-(\d+))?\s*min/); return n ? +(n[2] || n[1]) : 30; };
-  const rows = D.tiempos.map(([d, how, t]) => { const hs = how.split(' / '), ts = t.split(' / '); return { d, how: hs.map((h, k) => `${h}: ${ts[k] || ts[0]}`).join(' · '), m: mins(ts[0]), first: ts[0] }; });
+  const rows = D.tiempos.map(([d, how, t]) => { const hs = how.split(' / '), ts = t.split(' / '); return { d, how: hs.map((h, k) => `${h}: ${ts[k] || ts[0]}`).join('; '), m: mins(ts[0]), first: ts[0] }; });
   const max = Math.max(...rows.map(r => r.m));
   $('#t-lugares').innerHTML = `<div class="sec-h"><h2>Playas, trilhas y excursiones</h2><span class="sub">De la más cercana a la más lejana</span></div>
     <p class="note">Las fotos vienen de Wikimedia Commons y se cargan con internet. Deslizá la foto para ver más. Si no hay conexión, se ve una ilustración.</p>
     <div class="grid">${D.playas.map((p, i) => `<article class="card place"><div class="ph" data-fq="${esc(p.fq)}">${scene(p.scene, i)}</div>
       <div class="body"><h3>${esc(p.nombre)}</h3>
-      <div class="chips"><span class="chip">🚗 ${esc(p.tiempo)}</span><span class="chip plain">${esc(p.tipo)}</span><span class="chip ${p.dif === 'Media' ? 'coral' : 'plain'}">Dificultad: ${esc(p.dif)}</span></div>
+      <div class="chips"><span class="chip">${ic('ruta')} ${esc(p.tiempo)}</span><span class="chip plain">${esc(p.tipo)}</span><span class="chip ${p.dif === 'Media' ? 'coral' : 'plain'}">Dificultad: ${esc(p.dif)}</span></div>
       <p>${esc(p.desc)}</p><ul>${p.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       <div class="sub"><b>Costo:</b> ${esc(p.costo)}<br><b>En el plan:</b> ${esc(p['dias_' + VAR])}</div>
-      <div class="links"><button data-showmap="${esc(p.pid)}">Ver en el mapa</button><a href="${gmaps(PLACES[p.pid].q)}" target="_blank" rel="noopener">Google Maps ↗</a><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.nombre + ' Florianópolis')}" target="_blank" rel="noopener">Más fotos ↗</a></div></div></article>`).join('')}</div>
+      <div class="links"><button data-showmap="${esc(p.pid)}">Ver en el mapa</button><a href="${gmaps(PLACES[p.pid].q)}" target="_blank" rel="noopener">Google Maps ${ic('externo')}</a><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.nombre + ' Florianópolis')}" target="_blank" rel="noopener">Más fotos ${ic('externo')}</a></div></div></article>`).join('')}</div>
     <div class="sec-h" style="margin-top:28px"><h2>Tiempos de viaje desde la casa</h2><span class="sub">Aproximados, sin tráfico. En febrero sumá 10-20 min en horas pico.</span></div>
     <div class="card">${rows.map(r => `<div class="trow"><div class="top"><b>${esc(r.d)}</b><span class="money">${esc(r.first)}</span></div><div class="tb"><i style="width:${Math.max(4, r.m / max * 100)}%"></i></div><div class="how">${esc(r.how)}</div></div>`).join('')}</div>`;
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); mountPhotos(e.target, e.target.dataset.fq); } }), { rootMargin: '200px' }) : null;
@@ -479,11 +483,11 @@ renderers.comer = function () {
   const r = D.rests[curRest] || D.rests[0];
   const body = r.blocks.map(b => b.t === 'h' ? `<h4>${esc(b.x.replace(/:$/, ''))}</h4>` : b.t === 'p' ? `<p>${esc(b.x)}</p>` :
     `<div>${b.cols !== 'Precio' ? `<div class="sub" style="text-align:right">${esc(b.cols)}</div>` : ''}${b.rows.map(([n, p, d]) => `<div class="dish"><b>${esc(n)}</b><span class="p">${esc(p)}</span>${d ? `<small>${esc(d)}</small>` : ''}</div>`).join('')}</div>`).join('');
-  $('#t-comer').innerHTML = `<div class="sec-h"><h2>Dónde comer</h2><span class="sub">Precios en R$ · casi todos cobran 10% de servicio</span></div>
+  $('#t-comer').innerHTML = `<div class="sec-h"><h2>Dónde comer</h2><span class="sub">Precios en R$. Casi todos cobran 10% de servicio</span></div>
     <p class="note">${esc(D.notas_rest[1])}</p>
     <div class="rpick">${D.rests.map((x, i) => `<button data-r="${i}" aria-pressed="${x === r}">${esc(x.nombre)}</button>`).join('')}</div>
-    <div class="card menu"><h3>${esc(r.nombre)}</h3><div class="chips" style="margin-bottom:6px"><span class="chip">🚗 ${esc(r.tiempo)}</span><span class="chip plain">${esc(r.para)}</span><span class="chip coral">En el plan: ${esc(r['dia_' + VAR])}</span></div>
-    ${body}<p class="btns" style="margin-top:14px"><a class="btn sm" href="${gmaps(r.mapa)}" target="_blank" rel="noopener">Google Maps ↗</a><button class="btn sm" data-showmap="${r.pid}">Ver en el mapa</button><button class="btn sm" data-conv>💱 Convertir precios</button></p></div>
+    <div class="card menu"><h3>${esc(r.nombre)}</h3><div class="chips" style="margin-bottom:6px"><span class="chip">${ic('ruta')} ${esc(r.tiempo)}</span><span class="chip plain">${esc(r.para)}</span><span class="chip coral">En el plan: ${esc(r['dia_' + VAR])}</span></div>
+    ${body}<p class="btns" style="margin-top:14px"><a class="btn sm" href="${gmaps(r.mapa)}" target="_blank" rel="noopener">Google Maps ${ic('externo')}</a><button class="btn sm" data-showmap="${r.pid}">Ver en el mapa</button><button class="btn sm" data-conv>${ic('cambio')} Convertir precios</button></p></div>
     <div class="card" style="margin-top:14px"><h3>Glosario rápido</h3><div class="gloss">${D.glosario.map(([a, b]) => `<div><b>${esc(a)}:</b> ${esc(b || '')}</div>`).join('')}</div></div>`;
 };
 $('#t-comer').addEventListener('click', e => {
@@ -495,17 +499,17 @@ $('#t-comer').addEventListener('click', e => {
 /* =============== SÚPER =============== */
 const supTime = b => b === 'Barra da Lagoa' ? '5 min a pie' : '~20 min en auto o Uber';
 renderers.super = function () {
-  const all = D.compras.map((c, i) => ({ k: 'b' + i, p: c.p, sub: `${c.q} × ${c.u} · ref. ${R(c.pu)} c/u`, m: c.q * c.pu })).concat(S.extraCompras.map(x => ({ k: x.k, p: x.p, sub: x.from ? 'Para: ' + x.from : 'Agregado', m: 0, extra: true })));
+  const all = D.compras.map((c, i) => ({ k: 'b' + i, p: c.p, sub: `${c.q} × ${c.u}, a unos ${R(c.pu)} c/u`, m: c.q * c.pu })).concat(S.extraCompras.map(x => ({ k: x.k, p: x.p, sub: x.from ? 'Para: ' + x.from : 'Agregado', m: 0, extra: true })));
   const left = all.filter(x => !S.compras[x.k]).length;
   $('#t-super').innerHTML = `<div class="sec-h"><h2>Súper y lista de compras</h2><span class="sub">Precios de referencia estimados</span></div>
     <div class="two"><div class="card"><h3>Lista de compras</h3>
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px"><span class="sub">Tildá lo que ya tienen. Queda guardado en este teléfono.</span><span class="chip">Faltan ${left} de ${all.length}</span></div>
       <form id="addItem" style="display:flex;gap:8px;margin:8px 0"><input name="p" placeholder="Agregar algo a la lista…" aria-label="Producto"><button class="btn pri sm">Agregar</button></form>
-      ${all.map(x => `<label class="check ${S.compras[x.k] ? 'done' : ''}"><input type="checkbox" data-c="${x.k}" ${S.compras[x.k] ? 'checked' : ''}><span>${esc(x.p)}<small>${esc(x.sub)}</small></span>${x.extra ? `<button class="btn sm" data-rmx="${x.k}" aria-label="Quitar">✕</button>` : `<span class="sub">${R(x.m)}</span>`}</label>`).join('')}
+      ${all.map(x => `<label class="check ${S.compras[x.k] ? 'done' : ''}"><input type="checkbox" data-c="${x.k}" ${S.compras[x.k] ? 'checked' : ''}><span>${esc(x.p)}<small>${esc(x.sub)}</small></span>${x.extra ? `<button class="btn sm" data-rmx="${x.k}" aria-label="Quitar">${ic('cerrar')}</button>` : `<span class="sub">${R(x.m)}</span>`}</label>`).join('')}
       <div class="btns" style="margin-top:10px"><button class="btn sm" data-clear>Destildar todo</button></div></div>
-    <div class="card"><h3>Dónde comprar</h3><div style="display:grid;gap:14px">${D.supers.map(s => `<div class="sup"><h4>${esc(s.n)}</h4><div class="d">${esc(s.dir)} · ${esc(s.barrio)}</div>
-      <div class="chips"><span class="chip">🚗 ${supTime(s.barrio)}</span><span class="chip plain">${esc(s.tipo)}</span></div>
-      <div style="font-size:14px">${esc(s.nota)} · <a href="${gmaps(s.n + ' ' + s.dir + ' ' + s.barrio + ' Florianópolis')}" target="_blank" rel="noopener">Mapa ↗</a></div></div>`).join('')}</div></div></div>`;
+    <div class="card"><h3>Dónde comprar</h3><div style="display:grid;gap:14px">${D.supers.map(s => `<div class="sup"><h4>${esc(s.n)}</h4><div class="d">${esc(s.dir)}, ${esc(s.barrio)}</div>
+      <div class="chips"><span class="chip">${ic('ruta')} ${supTime(s.barrio)}</span><span class="chip plain">${esc(s.tipo)}</span></div>
+      <div style="font-size:14px">${esc(s.nota)} <a href="${gmaps(s.n + ' ' + s.dir + ' ' + s.barrio + ' Florianópolis')}" target="_blank" rel="noopener">Mapa ${ic('externo')}</a></div></div>`).join('')}</div></div></div>`;
 };
 $('#t-super').addEventListener('change', e => { const c = e.target.closest('[data-c]'); if (c) { S.compras[c.dataset.c] = c.checked; save('compras'); renderers.super(); } });
 $('#t-super').addEventListener('submit', e => { e.preventDefault(); const v = e.target.p.value.trim(); if (v) { S.extraCompras.push({ k: 'x' + uid(), p: v }); save('extraCompras'); renderers.super(); } });
@@ -517,15 +521,15 @@ $('#t-super').addEventListener('click', e => {
 /* =============== PLAN B =============== */
 const pbState = { k: 'lluvia', open: null };
 renderers.planb = function () {
-  const segs = Object.entries(PLANB).map(([k, v]) => [k, v.emo + ' ' + v.t]).concat([['recetas', '🍳 Recetas']]);
+  const segs = Object.entries(PLANB).map(([k, v]) => [k, ic(v.ico) + ' ' + v.t]).concat([['recetas', ic('olla') + ' Recetas']]);
   let body;
   if (pbState.k === 'recetas') {
-    body = `<p class="note">Recetas típicas para la comida en casa. Tocá una para ver ingredientes y pasos, y mandá los ingredientes a la lista del súper.</p><div class="grid">${RECETAS.map(r => `<article class="card rec" data-rec="${r.id}"><div class="top"><span>${r.emo}</span><div><h3 style="margin:0">${esc(r.n)}</h3><div class="sub">${esc(r.t)} · ${esc(r.p)}</div></div></div>
+    body = `<p class="note">Recetas típicas para la comida en casa. Tocá una para ver ingredientes y pasos, y mandá los ingredientes a la lista del súper.</p><div class="grid">${RECETAS.map(r => `<article class="card rec" data-rec="${r.id}"><div class="top">${ic(r.ico)}<div><h3 style="margin:0">${esc(r.n)}</h3><div class="sub">${esc(r.t)}, ${esc(r.p)}</div></div></div>
       <p style="margin:8px 0 0;font-size:14px">${esc(r.d)}</p>
-      ${pbState.open === r.id ? `<h4 style="margin:12px 0 4px;font-size:15px">Ingredientes</h4><ul style="margin:0;padding-left:18px;font-size:14px">${r.ing.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h4 style="margin:12px 0 4px;font-size:15px">Pasos</h4><ol>${r.pasos.map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="btns" style="margin-top:10px"><button class="btn sm pri" data-toshop="${r.id}">🛒 Ingredientes a la lista</button></div>` : '<p class="sub" style="margin:8px 0 0">Tocá para ver la receta</p>'}</article>`).join('')}</div>`;
+      ${pbState.open === r.id ? `<h4 style="margin:12px 0 4px;font-size:15px">Ingredientes</h4><ul style="margin:0;padding-left:18px;font-size:14px">${r.ing.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h4 style="margin:12px 0 4px;font-size:15px">Pasos</h4><ol>${r.pasos.map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="btns" style="margin-top:10px"><button class="btn sm pri" data-toshop="${r.id}">${ic('carrito')} Ingredientes a la lista</button></div>` : '<p class="sub" style="margin:8px 0 0">Tocá para ver la receta</p>'}</article>`).join('')}</div>`;
   } else {
     const v = PLANB[pbState.k];
-    body = `<p class="note">${esc(v.intro)}</p><div class="btns" style="margin-bottom:12px"><button class="btn sm pri" data-rand>🎲 Elegí por nosotros</button></div><div class="grid">${v.ops.map((o, i) => `<article class="card opt ${pbState.pick === i ? 'pickd' : ''}"><h4>${esc(o.n)}</h4><p>${esc(o.d)}</p><div class="chips"><span class="chip">🚗 ${esc(o.t)}</span><span class="chip plain">${esc(o.c)}</span></div></article>`).join('')}</div>`;
+    body = `<p class="note">${esc(v.intro)}</p><div class="btns" style="margin-bottom:12px"><button class="btn sm pri" data-rand>${ic('dado')} Elegí por nosotros</button></div><div class="grid">${v.ops.map((o, i) => `<article class="card opt ${pbState.pick === i ? 'pickd' : ''}"><h4>${esc(o.n)}</h4><p>${esc(o.d)}</p><div class="chips"><span class="chip">${ic('ruta')} ${esc(o.t)}</span><span class="chip plain">${esc(o.c)}</span></div></article>`).join('')}</div>`;
   }
   $('#t-planb').innerHTML = `<div class="sec-h"><h2>Plan B</h2><span class="sub">Para cuando el día no sale como estaba previsto</span></div>
     <div class="seg">${segs.map(([k, l]) => `<button data-pb="${k}" aria-pressed="${k === pbState.k}">${l}</button>`).join('')}</div>${body}`;
@@ -564,15 +568,15 @@ renderers.conversor = function () {
      <div class="quick">${[10, 20, 50, 100, 220, 500].map(n => `<button class="btn sm" data-q="${n}">${conv.from === 'BRL' ? 'R$' : conv.from === 'USD' ? 'US$' : '$'} ${n}</button>`).join('')}</div>
      <div class="res">
        ${conv.from !== 'BRL' ? `<div class="r"><span>Reales<small>Brasil</small></span><b>${R2(brl)}</b></div>` : ''}
-       ${conv.from !== 'ARS' ? Object.keys(RATE_SRC).map(k => `<div class="r" style="${k === conv.ars ? '' : 'opacity:.7'}"><span>Pesos · ${RATE_SRC[k]}<small>US$ 1 = $ ${fmt(S.rates.arsUsd[k])}</small></span><b>$ ${fmt(brlToArs(brl, k))}</b></div>`).join('') : ''}
+       ${conv.from !== 'ARS' ? Object.keys(RATE_SRC).map(k => `<div class="r" style="${k === conv.ars ? '' : 'opacity:.7'}"><span>Pesos, ${RATE_SRC[k].replace('D', 'd')}<small>US$ 1 = $ ${fmt(S.rates.arsUsd[k])}</small></span><b>$ ${fmt(brlToArs(brl, k))}</b></div>`).join('') : ''}
        ${conv.from !== 'USD' ? `<div class="r"><span>Dólares</span><b>US$ ${fmt(usd, 2)}</b></div>` : ''}
        <div class="r"><span>Con 10% de servicio<small>Lo que suman casi todos los restaurantes</small></span><b>${R2(brl * 1.1)}</b></div>
      </div>
      <label class="f">Para pagar con tarjeta argentina mirá el dólar tarjeta; si llevan reales comprados, el que usaron para comprarlos.<select id="cvArs">${Object.entries(RATE_SRC).map(([k, l]) => `<option value="${k}" ${k === conv.ars ? 'selected' : ''}>Usar ${l} como principal</option>`).join('')}</select></label>
    </div>
    <div class="card"><h3>Referencia rápida</h3><p class="sub" style="margin:0 0 10px">R$ 1 ≈ $ ${fmt(pesoReal)} (${RATE_SRC[conv.ars].toLowerCase()})</p>
-     <div class="res">${[5, 10, 20, 50, 100, 150, 220, 350].map(n => `<div class="r"><span>R$ ${n}</span><span class="money">$ ${fmt(brlToArs(n))} · US$ ${fmt(n * S.rates.brlUsd, 0)}</span></div>`).join('')}</div>
-     <div class="btns" style="margin-top:12px"><button class="btn sm" data-refresh>↻ Actualizar cotizaciones</button><a class="btn sm" href="#ajustes">Cargar a mano</a></div></div></div>`;
+     <div class="res">${[5, 10, 20, 50, 100, 150, 220, 350].map(n => `<div class="r"><span>R$ ${n}</span><span class="money">$ ${fmt(brlToArs(n))} o US$ ${fmt(n * S.rates.brlUsd, 0)}</span></div>`).join('')}</div>
+     <div class="btns" style="margin-top:12px"><button class="btn sm" data-refresh>${ic('refrescar')} Actualizar cotizaciones</button><a class="btn sm" href="#ajustes">Cargar a mano</a></div></div></div>`;
 };
 $('#t-conversor').addEventListener('input', e => { if (e.target.id === 'cvAmt') { conv.amt = e.target.value; store.set('convAmt', conv.amt); const pos = e.target.selectionStart; renderers.conversor(); const i = $('#cvAmt'); i.focus(); try { i.setSelectionRange(pos, pos); } catch (er) {} } });
 $('#t-conversor').addEventListener('change', e => { if (e.target.id === 'cvFrom') { conv.from = e.target.value; renderers.conversor(); } if (e.target.id === 'cvArs') { conv.ars = e.target.value; store.set('convArs', conv.ars); renderers.conversor(); } });
@@ -606,8 +610,8 @@ renderers.gastos = function () {
    </div><div class="stack">
      <div class="card"><h3>Por categoría</h3><div class="bars">${byCat.map(([c, v]) => `<div class="row"><span>${c}</span><span class="money">${R(v)}</span><div class="bar"><i style="width:${v / maxC * 100}%;background:${catColor(c)}"></i></div></div>`).join('')}</div>
        <h3 style="margin-top:16px">Quién pagó</h3><div class="bars">${byWho.concat([['Los dos', S.gastos.filter(g => g.quien === 'Los dos').reduce((s, g) => s + g.brl, 0)]]).map(([n, v]) => `<div class="row"><span>${esc(n)}</span><span class="money">${R(v)}</span></div>`).join('')}</div></div>
-     <div class="card gl"><h3>Movimientos</h3>${S.gastos.length ? Object.entries(groups).map(([f, gs]) => `<h5><span>${esc(dLabel(f))}</span><span>${R(gs.reduce((s, g) => s + g.brl, 0))}</span></h5>${gs.map(g => `<div class="g"><span>${esc(g.concepto)}<small>${esc(g.cat)} · ${esc(g.quien)} · ${esc(g.medio)}${g.moneda !== 'BRL' ? ` · ${g.moneda} ${fmt(g.monto, 2)}` : ''}</small></span><span class="money">${R2(g.brl)}</span><span><button data-ged="${g.id}" aria-label="Editar">✎</button><button data-gdel="${g.id}" aria-label="Borrar">🗑</button></span></div>`).join('')}`).join('') : '<p class="sub">Todavía no anotaron gastos.</p>'}
-       <div class="btns" style="margin-top:12px"><button class="btn sm" data-csv>⬇ Bajar en CSV (Excel)</button><a class="btn sm" href="#ajustes">Compartir con mi pareja</a></div></div>
+     <div class="card gl"><h3>Movimientos</h3>${S.gastos.length ? Object.entries(groups).map(([f, gs]) => `<h5><span>${esc(dLabel(f))}</span><span>${R(gs.reduce((s, g) => s + g.brl, 0))}</span></h5>${gs.map(g => `<div class="g"><span>${esc(g.concepto)}<small>${esc(g.cat)}. ${g.quien === 'Los dos' ? 'Pagaron los dos' : 'Pagó ' + esc(g.quien)} con ${esc(g.medio === 'Pix' ? 'Pix' : g.medio.toLowerCase())}${g.moneda !== 'BRL' ? ` (${g.moneda} ${fmt(g.monto, 2)})` : ''}</small></span><span class="money">${R2(g.brl)}</span><span><button data-ged="${g.id}" aria-label="Editar">${ic('editar')}</button><button data-gdel="${g.id}" aria-label="Borrar">${ic('borrar')}</button></span></div>`).join('')}`).join('') : '<p class="sub">Todavía no anotaron gastos.</p>'}
+       <div class="btns" style="margin-top:12px"><button class="btn sm" data-csv>${ic('bajar')} Bajar en CSV (Excel)</button><a class="btn sm" href="#ajustes">Compartir con mi pareja</a></div></div>
    </div></div>`;
   if (gState.edit) { const g = S.gastos.find(x => x.id === gState.edit); const f = $('#gForm'); ['concepto', 'monto', 'moneda', 'cat', 'fecha', 'quien', 'medio'].forEach(k => f[k].value = g[k]); }
 };
@@ -628,7 +632,7 @@ $('#t-gastos').addEventListener('click', e => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = 'gastos-floripa.csv'; a.click();
   }
 });
-function confirmInline(btn) { if (btn.dataset.sure) return true; btn.dataset.sure = 1; btn.textContent = '¿Seguro?'; setTimeout(() => { if (btn.isConnected) { delete btn.dataset.sure; btn.textContent = '🗑'; } }, 2500); return false; }
+function confirmInline(btn) { if (btn.dataset.sure) return true; btn.dataset.sure = 1; btn.textContent = '¿Seguro?'; setTimeout(() => { if (btn.isConnected) { delete btn.dataset.sure; btn.innerHTML = ic('borrar'); } }, 2500); return false; }
 
 /* =============== AJUSTES =============== */
 function exportCode() { const data = { v: 1, plan: S.plan.map(d => ({ f: d.fecha, a: d.acts })), gastos: S.gastos, extraCompras: S.extraCompras }; return btoa(unescape(encodeURIComponent(JSON.stringify(data)))); }
@@ -656,10 +660,10 @@ renderers.ajustes = function () {
    ${st.showBudget ? `<div class="card"><h3>Presupuesto estimado</h3><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:12px"><div><div class="sub">Gasto estimado del plan</div><div class="big">${R(tot)}</div></div><span class="chip">Margen ${R(D.budget - tot)}</span></div>
      <div class="meter">${D.cats.map(c => `<i style="width:${D.totals[c] / D.budget * 100}%;background:${catColor(c)}"></i>`).join('')}</div>
      <div class="legend">${D.cats.map(c => `<div class="row"><span class="sw" style="background:${catColor(c)}"></span><span>${esc(c)}</span><span class="money">${R(D.totals[c])}</span></div>`).join('')}</div>
-     <h3 style="margin-top:18px">Por día (con los cambios que hicieron)</h3><div class="daylist">${S.plan.map(d => `<div class="row"><b>${esc(d.label)}</b><span>${esc(d.titulo)}<div style="height:6px;border-radius:999px;background:var(--accent);opacity:.7;margin-top:4px;width:${Math.max(3, dayCost(d) / maxd * 100)}%"></div></span><span class="money">${R(dayCost(d))}</span></div>`).join('')}</div>
+     <h3 style="margin-top:18px">Por día (con los cambios que hicieron)</h3><div class="daylist">${S.plan.map(d => `<div class="row"><b>${esc(d.label)}</b><span>${esc(d.titulo)}<div style="height:6px;background:var(--accent);opacity:.7;margin-top:4px;width:${Math.max(3, dayCost(d) / maxd * 100)}%"></div></span><span class="money">${R(dayCost(d))}</span></div>`).join('')}</div>
      <p class="sub" style="margin:12px 0 0">Presupuesto US$ ${D.budget_usd} a R$ ${fmt(D.usd_brl, 2)} por dólar. Incluye protector solar (R$ 70) y R$ 350 de imprevistos. Precios de súper estimados (±15%).${VAR === 'auto' ? ' El alquiler del auto es estimado: reemplazalo por tu cotización.' : ''}</p></div>` : ''}
    <div class="card"><h3>Compartir con tu pareja</h3><p class="sub" style="margin:0 0 10px">Todo se guarda en cada teléfono. Para pasar los cambios del calendario, los gastos y la lista, mandale este link: al abrirlo se suman en su teléfono.</p>
-     <div class="btns"><button class="btn pri sm" data-share>📤 Compartir mis datos</button><button class="btn sm" data-copy>Copiar código</button></div>
+     <div class="btns"><button class="btn pri sm" data-share>${ic('compartir')} Compartir mis datos</button><button class="btn sm" data-copy>Copiar código</button></div>
      <label class="f" style="margin-top:12px">Pegar un código recibido<textarea id="impCode" placeholder="Pegá acá el código"></textarea></label>
      <div class="btns" style="margin-top:8px"><button class="btn sm" data-imp="all">Importar todo</button><button class="btn sm" data-imp="gastos">Importar solo gastos</button></div></div>
    <div class="card"><h3>Cotizaciones a mano</h3><p class="sub" style="margin:0 0 10px">Si no hay internet o querés usar la cotización con la que compraron los reales.</p>

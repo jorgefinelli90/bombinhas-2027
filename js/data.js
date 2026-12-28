@@ -34,7 +34,7 @@ window.D = {
 {
 "ini": "19:00",
 "fin": "21:00",
-"emo": "✈️",
+"ico": "avion",
 "tit": "Vuelo Aeroparque → Florianópolis (Aerolíneas)",
 "pid": "aeropuerto",
 "lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
@@ -46,7 +46,7 @@ window.D = {
 {
 "ini": "21:30",
 "fin": "22:15",
-"emo": "🚕",
+"ico": "auto",
 "tit": "Uber o 99 al chalé de Barra da Lagoa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -64,7 +64,7 @@ window.D = {
 {
 "ini": "22:45",
 "fin": "23:30",
-"emo": "🏠",
+"ico": "casa",
 "tit": "Check-in y cena liviana",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -90,7 +90,7 @@ window.D = {
 {
 "ini": "08:30",
 "fin": "10:30",
-"emo": "🛒",
+"ico": "carrito",
 "tit": "Compra grande en el Imperatriz de la Lagoa",
 "pid": "imperatriz",
 "lugar": "Supermercado Imperatriz, R. Manoel Severino de Oliveira 637, Lagoa da Conceição, Florianópolis - SC",
@@ -113,7 +113,7 @@ window.D = {
 {
 "ini": "11:00",
 "fin": "13:00",
-"emo": "🏖️",
+"ico": "sombrilla",
 "tit": "Primer baño en la Praia da Barra da Lagoa",
 "pid": "barra",
 "lugar": "Praia da Barra da Lagoa, Florianópolis - SC",
@@ -131,7 +131,7 @@ window.D = {
 {
 "ini": "13:00",
 "fin": "14:00",
-"emo": "🥗",
+"ico": "bowl",
 "tit": "Almuerzo liviano en casa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -143,7 +143,7 @@ window.D = {
 {
 "ini": "15:30",
 "fin": "18:00",
-"emo": "🥾",
+"ico": "bota",
 "tit": "Ponte Pênsil, trilha a las Piscinas Naturais y Prainha",
 "pid": "piscinas",
 "lugar": "Piscinas Naturais da Barra da Lagoa, Florianópolis - SC",
@@ -161,7 +161,7 @@ window.D = {
 {
 "ini": "18:00",
 "fin": "19:00",
-"emo": "🌅",
+"ico": "atardecer",
 "tit": "Atardecer en el canal de la Barra",
 "pid": "canal",
 "lugar": "Canal da Barra da Lagoa, Florianópolis - SC",
@@ -173,7 +173,7 @@ window.D = {
 {
 "ini": "20:00",
 "fin": "21:00",
-"emo": "🍽️",
+"ico": "plato",
 "tit": "Cena en casa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -193,7 +193,7 @@ window.D = {
 {
 "ini": "07:30",
 "fin": "08:00",
-"emo": "🚕",
+"ico": "auto",
 "tit": "Uber al Canto dos Araçás",
 "pid": "aracas",
 "lugar": "Canto dos Araçás, Lagoa da Conceição, Florianópolis - SC",
@@ -216,7 +216,7 @@ window.D = {
 {
 "ini": "08:00",
 "fin": "11:15",
-"emo": "🥾",
+"ico": "bota",
 "tit": "Trilha da Costa da Lagoa",
 "pid": "costalagoa",
 "lugar": "Costa da Lagoa, Florianópolis - SC",
@@ -228,7 +228,7 @@ window.D = {
 {
 "ini": "11:30",
 "fin": "13:00",
-"emo": "🐟",
+"ico": "pez",
 "tit": "Almuerzo en un restaurante de la Costa da Lagoa",
 "pid": "costalagoa",
 "lugar": "Costa da Lagoa, Florianópolis - SC",
@@ -246,7 +246,7 @@ window.D = {
 {
 "ini": "13:15",
 "fin": "14:00",
-"emo": "⛴️",
+"ico": "barco",
 "tit": "Barco colectivo a la Lagoa",
 "pid": "lagoa",
 "lugar": "Terminal lacustre, Lagoa da Conceição, Florianópolis - SC",
@@ -264,7 +264,7 @@ window.D = {
 {
 "ini": "14:00",
 "fin": "16:30",
-"emo": "🍦",
+"ico": "helado",
 "tit": "Paseo por el Centrinho da Lagoa",
 "pid": "lagoa",
 "lugar": "Centrinho da Lagoa da Conceição, Florianópolis - SC",
@@ -282,7 +282,7 @@ window.D = {
 {
 "ini": "16:30",
 "fin": "17:15",
-"emo": "🚌",
+"ico": "bus",
 "tit": "Bus de vuelta a Barra da Lagoa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -300,7 +300,7 @@ window.D = {
 {
 "ini": "20:00",
 "fin": "21:00",
-"emo": "🍽️",
+"ico": "plato",
 "tit": "Cena en casa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -320,7 +320,7 @@ window.D = {
 {
 "ini": "06:45",
 "fin": "07:45",
-"emo": "🏃",
+"ico": "correr",
 "tit": "Trote o caminata al amanecer por Moçambique",
 "pid": "mocambique",
 "lugar": "Praia do Moçambique, Florianópolis - SC",
@@ -338,7 +338,7 @@ window.D = {
 {
 "ini": "08:30",
 "fin": "12:30",
-"emo": "🥾",
+"ico": "bota",
 "tit": "Praia Mole y trilha a la Galheta",
 "pid": "mole",
 "lugar": "Praia Mole, Florianópolis - SC",
@@ -356,7 +356,7 @@ window.D = {
 {
 "ini": "12:30",
 "fin": "13:30",
-"emo": "🥪",
+"ico": "sandwich",
 "tit": "Picnic en Praia Mole",
 "pid": "mole",
 "lugar": "Praia Mole, Florianópolis - SC",
@@ -368,7 +368,7 @@ window.D = {
 {
 "ini": "15:00",
 "fin": "16:30",
-"emo": "🐢",
+"ico": "tortuga",
 "tit": "Projeto TAMAR",
 "pid": "tamar",
 "lugar": "Projeto TAMAR, Rua Prof. Ademir Francisco, Barra da Lagoa, Florianópolis - SC",
@@ -391,7 +391,7 @@ window.D = {
 {
 "ini": "20:00",
 "fin": "21:00",
-"emo": "🍽️",
+"ico": "plato",
 "tit": "Cena en casa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -411,7 +411,7 @@ window.D = {
 {
 "ini": "07:30",
 "fin": "08:00",
-"emo": "🚕",
+"ico": "auto",
 "tit": "Uber a Joaquina",
 "pid": "joaquina",
 "lugar": "Praia da Joaquina, Florianópolis - SC",
@@ -434,7 +434,7 @@ window.D = {
 {
 "ini": "08:00",
 "fin": "10:30",
-"emo": "🏂",
+"ico": "tabla",
 "tit": "Sandboard en las Dunas da Joaquina",
 "pid": "dunas",
 "lugar": "Dunas da Joaquina, Florianópolis - SC",
@@ -452,7 +452,7 @@ window.D = {
 {
 "ini": "10:30",
 "fin": "13:00",
-"emo": "🏖️",
+"ico": "sombrilla",
 "tit": "Playa en Joaquina",
 "pid": "joaquina",
 "lugar": "Praia da Joaquina, Florianópolis - SC",
@@ -470,7 +470,7 @@ window.D = {
 {
 "ini": "13:15",
 "fin": "14:30",
-"emo": "🍽️",
+"ico": "plato",
 "tit": "Almuerzo en un buffet por kilo de la Lagoa",
 "pid": "lagoa",
 "lugar": "Centrinho da Lagoa da Conceição, Florianópolis - SC",
@@ -493,7 +493,7 @@ window.D = {
 {
 "ini": "14:30",
 "fin": "15:15",
-"emo": "🚌",
+"ico": "bus",
 "tit": "Bus a Barra da Lagoa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -511,7 +511,7 @@ window.D = {
 {
 "ini": "16:00",
 "fin": "19:00",
-"emo": "🏖️",
+"ico": "sombrilla",
 "tit": "Tarde de playa en la Barra",
 "pid": "barra",
 "lugar": "Praia da Barra da Lagoa, Florianópolis - SC",
@@ -523,7 +523,7 @@ window.D = {
 {
 "ini": "20:00",
 "fin": "21:00",
-"emo": "🍽️",
+"ico": "plato",
 "tit": "Cena en casa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -543,7 +543,7 @@ window.D = {
 {
 "ini": "08:30",
 "fin": "09:30",
-"emo": "🚌",
+"ico": "bus",
 "tit": "Bus al Centro",
 "pid": "ticen",
 "lugar": "Terminal de Integração do Centro (TICEN), Florianópolis - SC",
@@ -566,7 +566,7 @@ window.D = {
 {
 "ini": "09:30",
 "fin": "11:30",
-"emo": "🏛️",
+"ico": "iglesia",
 "tit": "Praça XV, la Figueira y la Catedral",
 "pid": "centro",
 "lugar": "Praça XV de Novembro, Centro, Florianópolis - SC",
@@ -578,7 +578,7 @@ window.D = {
 {
 "ini": "11:30",
 "fin": "13:00",
-"emo": "🥟",
+"ico": "pastel",
 "tit": "Mercado Público: pastel de camarón",
 "pid": "mercado",
 "lugar": "Mercado Público Municipal, Centro, Florianópolis - SC",
@@ -596,7 +596,7 @@ window.D = {
 {
 "ini": "13:30",
 "fin": "15:30",
-"emo": "🌉",
+"ico": "puente",
 "tit": "Caminata a la Ponte Hercílio Luz",
 "pid": "ponte",
 "lugar": "Ponte Hercílio Luz, Florianópolis - SC",
@@ -614,7 +614,7 @@ window.D = {
 {
 "ini": "15:30",
 "fin": "16:45",
-"emo": "🚌",
+"ico": "bus",
 "tit": "Bus de vuelta a Barra da Lagoa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -632,7 +632,7 @@ window.D = {
 {
 "ini": "20:00",
 "fin": "21:00",
-"emo": "🍽️",
+"ico": "plato",
 "tit": "Cena en casa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -652,7 +652,7 @@ window.D = {
 {
 "ini": "07:00",
 "fin": "10:30",
-"emo": "🥾",
+"ico": "bota",
 "tit": "Trilha de la Pedra da Boa Vista hasta la Galheta",
 "pid": "boavista",
 "lugar": "Pedra da Boa Vista, Barra da Lagoa, Florianópolis - SC",
@@ -670,7 +670,7 @@ window.D = {
 {
 "ini": "11:00",
 "fin": "13:00",
-"emo": "🏖️",
+"ico": "sombrilla",
 "tit": "Playa en la Barra",
 "pid": "barra",
 "lugar": "Praia da Barra da Lagoa, Florianópolis - SC",
@@ -682,7 +682,7 @@ window.D = {
 {
 "ini": "13:00",
 "fin": "14:00",
-"emo": "🥗",
+"ico": "bowl",
 "tit": "Almuerzo liviano en casa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -694,7 +694,7 @@ window.D = {
 {
 "ini": "15:30",
 "fin": "17:00",
-"emo": "🛶",
+"ico": "kayak",
 "tit": "Stand up paddle o kayak en el canal",
 "pid": "c4",
 "lugar": "C4 Stand Up, Rod. Jorn. Manoel de Menezes 2768, Barra da Lagoa, Florianópolis - SC",
@@ -712,7 +712,7 @@ window.D = {
 {
 "ini": "17:15",
 "fin": "18:00",
-"emo": "🛒",
+"ico": "carrito",
 "tit": "Reposición chica en el almacén",
 "pid": "merx",
 "lugar": "Merx Express Supermercado, R. Dorvalina Carolina Florindo 10, Barra da Lagoa, Florianópolis - SC",
@@ -735,7 +735,7 @@ window.D = {
 {
 "ini": "20:00",
 "fin": "21:00",
-"emo": "🍽️",
+"ico": "plato",
 "tit": "Cena en casa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -755,7 +755,7 @@ window.D = {
 {
 "ini": "07:00",
 "fin": "08:00",
-"emo": "🏃",
+"ico": "correr",
 "tit": "Trote al amanecer por Moçambique",
 "pid": "mocambique",
 "lugar": "Praia do Moçambique, Florianópolis - SC",
@@ -773,7 +773,7 @@ window.D = {
 {
 "ini": "09:00",
 "fin": "12:30",
-"emo": "🤿",
+"ico": "snorkel",
 "tit": "Snorkel en las Piscinas Naturais y Prainha",
 "pid": "piscinas",
 "lugar": "Piscinas Naturais da Barra da Lagoa, Florianópolis - SC",
@@ -791,7 +791,7 @@ window.D = {
 {
 "ini": "13:00",
 "fin": "14:00",
-"emo": "🥗",
+"ico": "bowl",
 "tit": "Almuerzo liviano en casa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -803,7 +803,7 @@ window.D = {
 {
 "ini": "15:00",
 "fin": "18:30",
-"emo": "🏖️",
+"ico": "sombrilla",
 "tit": "Última tarde de playa",
 "pid": "barra",
 "lugar": "Praia da Barra da Lagoa, Florianópolis - SC",
@@ -821,7 +821,7 @@ window.D = {
 {
 "ini": "19:30",
 "fin": "21:30",
-"emo": "🍤",
+"ico": "camaron",
 "tit": "Cena de despedida: sequência de camarão",
 "pid": "irmaos",
 "lugar": "Restaurante 2 Irmãos, R. Amaro Coelho 157, Barra da Lagoa, Florianópolis - SC",
@@ -847,7 +847,7 @@ window.D = {
 {
 "ini": "07:30",
 "fin": "09:00",
-"emo": "🏖️",
+"ico": "sombrilla",
 "tit": "Último baño en la Barra",
 "pid": "barra",
 "lugar": "Praia da Barra da Lagoa, Florianópolis - SC",
@@ -865,7 +865,7 @@ window.D = {
 {
 "ini": "09:00",
 "fin": "11:00",
-"emo": "🧳",
+"ico": "valija",
 "tit": "Valijas y check-out",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -877,7 +877,7 @@ window.D = {
 {
 "ini": "12:00",
 "fin": "12:45",
-"emo": "🚕",
+"ico": "auto",
 "tit": "Uber o 99 al aeropuerto",
 "pid": "aeropuerto",
 "lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
@@ -895,7 +895,7 @@ window.D = {
 {
 "ini": "13:00",
 "fin": "15:30",
-"emo": "🛂",
+"ico": "pasaporte",
 "tit": "Check-in GOL y migraciones",
 "pid": "aeropuerto",
 "lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
@@ -907,7 +907,7 @@ window.D = {
 {
 "ini": "15:30",
 "fin": "17:40",
-"emo": "✈️",
+"ico": "avion",
 "tit": "Vuelo Florianópolis → Aeroparque (GOL)",
 "pid": "aeropuerto",
 "lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
@@ -939,7 +939,7 @@ window.D = {
 {
 "ini": "19:00",
 "fin": "21:00",
-"emo": "✈️",
+"ico": "avion",
 "tit": "Vuelo Aeroparque → Florianópolis (Aerolíneas)",
 "pid": "aeropuerto",
 "lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
@@ -951,7 +951,7 @@ window.D = {
 {
 "ini": "21:15",
 "fin": "22:00",
-"emo": "🚗",
+"ico": "auto",
 "tit": "Retiro del auto en Movida",
 "pid": "aeropuerto",
 "lugar": "Movida, Aeropuerto de Florianópolis (FLN), Florianópolis - SC",
@@ -974,7 +974,7 @@ window.D = {
 {
 "ini": "22:00",
 "fin": "22:45",
-"emo": "🛣️",
+"ico": "ruta",
 "tit": "Manejo a Barra da Lagoa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -986,7 +986,7 @@ window.D = {
 {
 "ini": "22:45",
 "fin": "23:30",
-"emo": "🏠",
+"ico": "casa",
 "tit": "Check-in y cena liviana",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -1012,7 +1012,7 @@ window.D = {
 {
 "ini": "08:30",
 "fin": "10:30",
-"emo": "🛒",
+"ico": "carrito",
 "tit": "Compra grande en el Imperatriz de la Lagoa",
 "pid": "imperatriz",
 "lugar": "Supermercado Imperatriz, R. Manoel Severino de Oliveira 637, Lagoa da Conceição, Florianópolis - SC",
@@ -1035,7 +1035,7 @@ window.D = {
 {
 "ini": "11:00",
 "fin": "13:00",
-"emo": "🏖️",
+"ico": "sombrilla",
 "tit": "Primer baño en la Praia da Barra da Lagoa",
 "pid": "barra",
 "lugar": "Praia da Barra da Lagoa, Florianópolis - SC",
@@ -1053,7 +1053,7 @@ window.D = {
 {
 "ini": "13:00",
 "fin": "14:00",
-"emo": "🥗",
+"ico": "bowl",
 "tit": "Almuerzo liviano en casa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -1065,7 +1065,7 @@ window.D = {
 {
 "ini": "15:30",
 "fin": "18:00",
-"emo": "🥾",
+"ico": "bota",
 "tit": "Ponte Pênsil, trilha a las Piscinas Naturais y Prainha",
 "pid": "piscinas",
 "lugar": "Piscinas Naturais da Barra da Lagoa, Florianópolis - SC",
@@ -1083,7 +1083,7 @@ window.D = {
 {
 "ini": "18:00",
 "fin": "19:00",
-"emo": "🌅",
+"ico": "atardecer",
 "tit": "Atardecer en el canal de la Barra",
 "pid": "canal",
 "lugar": "Canal da Barra da Lagoa, Florianópolis - SC",
@@ -1095,7 +1095,7 @@ window.D = {
 {
 "ini": "20:00",
 "fin": "21:00",
-"emo": "🍽️",
+"ico": "plato",
 "tit": "Cena en casa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -1115,7 +1115,7 @@ window.D = {
 {
 "ini": "07:00",
 "fin": "07:50",
-"emo": "🚗",
+"ico": "auto",
 "tit": "Manejo al Pântano do Sul",
 "pid": "pantano",
 "lugar": "Praia do Pântano do Sul, Florianópolis - SC",
@@ -1138,7 +1138,7 @@ window.D = {
 {
 "ini": "08:00",
 "fin": "09:15",
-"emo": "🥾",
+"ico": "bota",
 "tit": "Trilha a la Lagoinha do Leste",
 "pid": "lagoinha",
 "lugar": "Praia da Lagoinha do Leste, Florianópolis - SC",
@@ -1150,7 +1150,7 @@ window.D = {
 {
 "ini": "09:15",
 "fin": "13:00",
-"emo": "🏝️",
+"ico": "isla",
 "tit": "Playa y laguna en la Lagoinha do Leste",
 "pid": "lagoinha",
 "lugar": "Praia da Lagoinha do Leste, Florianópolis - SC",
@@ -1162,7 +1162,7 @@ window.D = {
 {
 "ini": "13:00",
 "fin": "14:00",
-"emo": "🥾",
+"ico": "bota",
 "tit": "Vuelta por la trilha",
 "pid": "pantano",
 "lugar": "Praia do Pântano do Sul, Florianópolis - SC",
@@ -1174,7 +1174,7 @@ window.D = {
 {
 "ini": "14:15",
 "fin": "15:45",
-"emo": "🐟",
+"ico": "pez",
 "tit": "Almuerzo en el Bar do Arante",
 "pid": "arante",
 "lugar": "Bar do Arante, R. Abelardo Otacílio Gomes 254, Pântano do Sul, Florianópolis - SC",
@@ -1192,7 +1192,7 @@ window.D = {
 {
 "ini": "16:00",
 "fin": "17:30",
-"emo": "🏞️",
+"ico": "laguna",
 "tit": "Baño en la Lagoa do Peri",
 "pid": "peri",
 "lugar": "Parque Municipal da Lagoa do Peri, Florianópolis - SC",
@@ -1210,7 +1210,7 @@ window.D = {
 {
 "ini": "20:00",
 "fin": "21:00",
-"emo": "🍽️",
+"ico": "plato",
 "tit": "Cena en casa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -1230,7 +1230,7 @@ window.D = {
 {
 "ini": "07:00",
 "fin": "08:30",
-"emo": "🚗",
+"ico": "auto",
 "tit": "Manejo a la Guarda do Embaú",
 "pid": "guarda",
 "lugar": "Guarda do Embaú, Palhoça - SC",
@@ -1258,7 +1258,7 @@ window.D = {
 {
 "ini": "08:30",
 "fin": "11:00",
-"emo": "🥾",
+"ico": "bota",
 "tit": "Cruce del río y trilha de la Pedra do Urubu",
 "pid": "guarda",
 "lugar": "Guarda do Embaú, Palhoça - SC",
@@ -1270,7 +1270,7 @@ window.D = {
 {
 "ini": "11:00",
 "fin": "15:00",
-"emo": "🏖️",
+"ico": "sombrilla",
 "tit": "Playa y picnic en la Guarda",
 "pid": "guarda",
 "lugar": "Guarda do Embaú, Palhoça - SC",
@@ -1293,7 +1293,7 @@ window.D = {
 {
 "ini": "15:00",
 "fin": "16:30",
-"emo": "🚗",
+"ico": "auto",
 "tit": "Vuelta a casa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -1305,7 +1305,7 @@ window.D = {
 {
 "ini": "20:00",
 "fin": "21:00",
-"emo": "🍽️",
+"ico": "plato",
 "tit": "Cena en casa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -1325,7 +1325,7 @@ window.D = {
 {
 "ini": "07:00",
 "fin": "08:10",
-"emo": "🚗",
+"ico": "auto",
 "tit": "Manejo a la Caieira da Barra do Sul",
 "pid": "caieira",
 "lugar": "Caieira da Barra do Sul, Florianópolis - SC",
@@ -1348,7 +1348,7 @@ window.D = {
 {
 "ini": "08:15",
 "fin": "09:15",
-"emo": "🥾",
+"ico": "bota",
 "tit": "Trilha a Naufragados",
 "pid": "naufragados",
 "lugar": "Praia de Naufragados, Florianópolis - SC",
@@ -1360,7 +1360,7 @@ window.D = {
 {
 "ini": "09:15",
 "fin": "13:00",
-"emo": "🏝️",
+"ico": "isla",
 "tit": "Playa, faro y picnic en Naufragados",
 "pid": "naufragados",
 "lugar": "Praia de Naufragados, Florianópolis - SC",
@@ -1372,7 +1372,7 @@ window.D = {
 {
 "ini": "13:45",
 "fin": "16:30",
-"emo": "⛪",
+"ico": "iglesia",
 "tit": "Ribeirão da Ilha: pueblo açoriano",
 "pid": "ribeirao",
 "lugar": "Ribeirão da Ilha, Florianópolis - SC",
@@ -1395,7 +1395,7 @@ window.D = {
 {
 "ini": "17:00",
 "fin": "17:45",
-"emo": "🛒",
+"ico": "carrito",
 "tit": "Reposición en el Imperatriz de la Lagoa",
 "pid": "imperatriz",
 "lugar": "Supermercado Imperatriz, R. Manoel Severino de Oliveira 637, Lagoa da Conceição, Florianópolis - SC",
@@ -1413,7 +1413,7 @@ window.D = {
 {
 "ini": "20:00",
 "fin": "21:00",
-"emo": "🍽️",
+"ico": "plato",
 "tit": "Cena en casa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -1433,7 +1433,7 @@ window.D = {
 {
 "ini": "07:30",
 "fin": "10:00",
-"emo": "🏂",
+"ico": "tabla",
 "tit": "Sandboard en las Dunas da Joaquina",
 "pid": "dunas",
 "lugar": "Dunas da Joaquina, Florianópolis - SC",
@@ -1461,7 +1461,7 @@ window.D = {
 {
 "ini": "10:00",
 "fin": "11:00",
-"emo": "🏖️",
+"ico": "sombrilla",
 "tit": "Baño en Joaquina",
 "pid": "joaquina",
 "lugar": "Praia da Joaquina, Florianópolis - SC",
@@ -1473,7 +1473,7 @@ window.D = {
 {
 "ini": "11:45",
 "fin": "13:00",
-"emo": "🥟",
+"ico": "pastel",
 "tit": "Mercado Público: pastel de camarón",
 "pid": "mercado",
 "lugar": "Mercado Público Municipal, Centro, Florianópolis - SC",
@@ -1496,7 +1496,7 @@ window.D = {
 {
 "ini": "13:00",
 "fin": "15:00",
-"emo": "🌉",
+"ico": "puente",
 "tit": "Praça XV, Catedral y Ponte Hercílio Luz",
 "pid": "ponte",
 "lugar": "Ponte Hercílio Luz, Florianópolis - SC",
@@ -1514,7 +1514,7 @@ window.D = {
 {
 "ini": "15:30",
 "fin": "16:30",
-"emo": "🔑",
+"ico": "llave",
 "tit": "Devolución del auto en Movida",
 "pid": "aeropuerto",
 "lugar": "Movida, Aeropuerto de Florianópolis (FLN), Florianópolis - SC",
@@ -1526,7 +1526,7 @@ window.D = {
 {
 "ini": "16:30",
 "fin": "17:15",
-"emo": "🚕",
+"ico": "auto",
 "tit": "Uber o 99 a Barra da Lagoa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -1544,7 +1544,7 @@ window.D = {
 {
 "ini": "20:00",
 "fin": "21:00",
-"emo": "🍽️",
+"ico": "plato",
 "tit": "Cena en casa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -1564,7 +1564,7 @@ window.D = {
 {
 "ini": "07:30",
 "fin": "08:00",
-"emo": "🚕",
+"ico": "auto",
 "tit": "Uber al Canto dos Araçás",
 "pid": "aracas",
 "lugar": "Canto dos Araçás, Lagoa da Conceição, Florianópolis - SC",
@@ -1587,7 +1587,7 @@ window.D = {
 {
 "ini": "08:00",
 "fin": "11:15",
-"emo": "🥾",
+"ico": "bota",
 "tit": "Trilha da Costa da Lagoa",
 "pid": "costalagoa",
 "lugar": "Costa da Lagoa, Florianópolis - SC",
@@ -1599,7 +1599,7 @@ window.D = {
 {
 "ini": "11:30",
 "fin": "13:00",
-"emo": "🐟",
+"ico": "pez",
 "tit": "Almuerzo en un restaurante de la Costa da Lagoa",
 "pid": "costalagoa",
 "lugar": "Costa da Lagoa, Florianópolis - SC",
@@ -1617,7 +1617,7 @@ window.D = {
 {
 "ini": "13:15",
 "fin": "14:00",
-"emo": "⛴️",
+"ico": "barco",
 "tit": "Barco colectivo a la Lagoa",
 "pid": "lagoa",
 "lugar": "Terminal lacustre, Lagoa da Conceição, Florianópolis - SC",
@@ -1635,7 +1635,7 @@ window.D = {
 {
 "ini": "14:00",
 "fin": "16:30",
-"emo": "🍦",
+"ico": "helado",
 "tit": "Paseo por el Centrinho da Lagoa",
 "pid": "lagoa",
 "lugar": "Centrinho da Lagoa da Conceição, Florianópolis - SC",
@@ -1653,7 +1653,7 @@ window.D = {
 {
 "ini": "16:30",
 "fin": "17:15",
-"emo": "🚌",
+"ico": "bus",
 "tit": "Bus de vuelta a Barra da Lagoa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -1671,7 +1671,7 @@ window.D = {
 {
 "ini": "20:00",
 "fin": "21:00",
-"emo": "🍽️",
+"ico": "plato",
 "tit": "Cena en casa",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -1691,7 +1691,7 @@ window.D = {
 {
 "ini": "06:45",
 "fin": "07:45",
-"emo": "🏃",
+"ico": "correr",
 "tit": "Trote o caminata al amanecer por Moçambique",
 "pid": "mocambique",
 "lugar": "Praia do Moçambique, Florianópolis - SC",
@@ -1709,7 +1709,7 @@ window.D = {
 {
 "ini": "08:30",
 "fin": "12:30",
-"emo": "🥾",
+"ico": "bota",
 "tit": "Praia Mole y trilha a la Galheta",
 "pid": "mole",
 "lugar": "Praia Mole, Florianópolis - SC",
@@ -1727,7 +1727,7 @@ window.D = {
 {
 "ini": "12:30",
 "fin": "13:30",
-"emo": "🥪",
+"ico": "sandwich",
 "tit": "Picnic en Praia Mole",
 "pid": "mole",
 "lugar": "Praia Mole, Florianópolis - SC",
@@ -1739,7 +1739,7 @@ window.D = {
 {
 "ini": "15:00",
 "fin": "16:30",
-"emo": "🐢",
+"ico": "tortuga",
 "tit": "Projeto TAMAR",
 "pid": "tamar",
 "lugar": "Projeto TAMAR, Rua Prof. Ademir Francisco, Barra da Lagoa, Florianópolis - SC",
@@ -1762,7 +1762,7 @@ window.D = {
 {
 "ini": "19:30",
 "fin": "21:30",
-"emo": "🍤",
+"ico": "camaron",
 "tit": "Cena de despedida: sequência de camarão",
 "pid": "irmaos",
 "lugar": "Restaurante 2 Irmãos, R. Amaro Coelho 157, Barra da Lagoa, Florianópolis - SC",
@@ -1788,7 +1788,7 @@ window.D = {
 {
 "ini": "07:30",
 "fin": "09:00",
-"emo": "🏖️",
+"ico": "sombrilla",
 "tit": "Último baño en la Barra",
 "pid": "barra",
 "lugar": "Praia da Barra da Lagoa, Florianópolis - SC",
@@ -1806,7 +1806,7 @@ window.D = {
 {
 "ini": "09:00",
 "fin": "11:00",
-"emo": "🧳",
+"ico": "valija",
 "tit": "Valijas y check-out",
 "pid": "casa",
 "lugar": "Rua Prof. Ademir Francisco 168, Barra da Lagoa, Florianópolis - SC",
@@ -1818,7 +1818,7 @@ window.D = {
 {
 "ini": "12:00",
 "fin": "12:45",
-"emo": "🚕",
+"ico": "auto",
 "tit": "Uber o 99 al aeropuerto",
 "pid": "aeropuerto",
 "lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
@@ -1836,7 +1836,7 @@ window.D = {
 {
 "ini": "13:00",
 "fin": "15:30",
-"emo": "🛂",
+"ico": "pasaporte",
 "tit": "Check-in GOL y migraciones",
 "pid": "aeropuerto",
 "lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
@@ -1848,7 +1848,7 @@ window.D = {
 {
 "ini": "15:30",
 "fin": "17:40",
-"emo": "✈️",
+"ico": "avion",
 "tit": "Vuelo Florianópolis → Aeroparque (GOL)",
 "pid": "aeropuerto",
 "lugar": "Aeropuerto Internacional Hercílio Luz (FLN), Florianópolis - SC",
@@ -2526,7 +2526,7 @@ window.D = {
 "tipo": "Excursión en barco",
 "tiempo": "Barco desde la Barra (~1 h 30)",
 "dif": "Fácil",
-"costo": "R$ 350 p/p desde la Barra · R$ 200 desde Armação",
+"costo": "R$ 350 p/p desde la Barra, R$ 200 desde Armação",
 "fq": "Ilha do Campeche",
 "desc": "El 'Caribe catarinense': agua turquesa y grabados rupestres. Cupo diario limitado y reserva obligatoria. Entra en el margen del plan sin auto.",
 "tips": [
@@ -2838,7 +2838,7 @@ window.D = {
 "x": "En la misma calle hay heladerías (Gelateria do Max) y açaí para el postre."
 }
 ],
-"dia_sin": "Dom 14 (14:00) · Mar 16 (13:15)",
+"dia_sin": "Dom 14 (14:00) y Mar 16 (13:15)",
 "dia_auto": "Jue 18 (14:00)"
 }
 ],

@@ -351,7 +351,7 @@ window.ZONES = [
 window.PLANB = {
  "lluvia": {
   "t": "¿Llueve?",
-  "emo": "🌧️",
+  "ico": "lluvia",
   "intro": "En febrero suelen ser chaparrones de tarde. Si llueve todo el día, estas son las mejores opciones.",
   "ops": [
    {
@@ -403,7 +403,7 @@ window.PLANB = {
  },
  "cansados": {
   "t": "¿Cansados?",
-  "emo": "😴",
+  "ico": "cama",
   "intro": "Días para recargar sin perder la playa.",
   "ops": [
    {
@@ -446,7 +446,7 @@ window.PLANB = {
  },
  "calor": {
   "t": "¿Mucho calor?",
-  "emo": "🥵",
+  "ico": "termometro",
   "intro": "En febrero puede pasar los 32 °C. Moverse temprano.",
   "ops": [
    {
@@ -489,7 +489,7 @@ window.PLANB = {
  },
  "viento": {
   "t": "¿Mar picado o viento?",
-  "emo": "🌊",
+  "ico": "ola",
   "intro": "Con viento nordeste se pican las playas del este (Barra, Moçambique, Mole). Con viento sur, el sur de la isla.",
   "ops": [
    {
@@ -532,7 +532,7 @@ window.PLANB = {
  },
  "plata": {
   "t": "¿Sobra plata?",
-  "emo": "💸",
+  "ico": "billetes",
   "intro": "El plan sin auto deja un margen grande. Estas son las mejores formas de usarlo.",
   "ops": [
    {
@@ -576,25 +576,25 @@ window.PLANB = {
 };
 
 window.RECETAS = [
-  { id: "moqueca", n: "Moqueca de pescado", emo: "🍲", t: "40 min", p: "2 porciones", d: "El guiso costero clásico, en leche de coco. Va con arroz blanco y farofa.",
+  { id: "moqueca", n: "Moqueca de pescado", ico: "guiso", t: "40 min", p: "2 porciones", d: "El guiso costero clásico, en leche de coco. Va con arroz blanco y farofa.",
     ing: ["500 g de filet de pescado blanco firme", "1 cebolla en rodajas", "2 tomates en rodajas", "1 morrón en tiras", "200 ml de leche de coco", "1 cda de aceite de dendê (o de oliva con pimentón)", "1 limón", "2 dientes de ajo", "Cilantro o perejil", "Sal y pimienta"],
     pasos: ["Marinar el pescado 15 min con limón, ajo picado y sal.", "En una olla ancha, hacer capas: cebolla, tomate, morrón, pescado y otra capa de verduras.", "Volcar la leche de coco y el dendê por encima. Tapar.", "Cocinar a fuego medio 15-20 min sin revolver, moviendo la olla de vez en cuando.", "Terminar con cilantro y servir con arroz."] },
-  { id: "pirao", n: "Pirão de pescado", emo: "🥣", t: "20 min", p: "2 porciones", d: "Crema espesa de harina de mandioca hecha con el caldo del pescado. Acompaña la moqueca.",
+  { id: "pirao", n: "Pirão de pescado", ico: "cuchara", t: "20 min", p: "2 porciones", d: "Crema espesa de harina de mandioca hecha con el caldo del pescado. Acompaña la moqueca.",
     ing: ["500 ml de caldo de pescado (o el jugo de la moqueca)", "1/2 taza de harina de mandioca (farinha de mandioca fina)", "1/2 cebolla picada", "1 tomate picado", "Sal"],
     pasos: ["Rehogar cebolla y tomate.", "Agregar el caldo caliente y llevar a hervor.", "Echar la harina en lluvia revolviendo sin parar para que no haga grumos.", "Cocinar 5 min hasta que quede como un puré suave."] },
-  { id: "moranga", n: "Camarão na moranga", emo: "🎃", t: "1 h 10", p: "2-3 porciones", d: "Camarones cremosos servidos dentro de un zapallo. Plato de fiesta catarinense.",
+  { id: "moranga", n: "Camarão na moranga", ico: "zapallo", t: "1 h 10", p: "2-3 porciones", d: "Camarones cremosos servidos dentro de un zapallo. Plato de fiesta catarinense.",
     ing: ["1 zapallo cabutiá chico (moranga)", "500 g de camarón limpio", "1 cebolla", "2 tomates", "200 g de requeijão o queso crema", "200 ml de crema de leche", "Ajo, sal y perejil"],
     pasos: ["Cortar la tapa del zapallo, sacar las semillas, envolver en papel aluminio y hornear 40-50 min a 200 °C hasta que esté tierno.", "Saltear ajo, cebolla y tomate; agregar los camarones 2-3 min.", "Sumar la crema y salpimentar.", "Untar el interior del zapallo con requeijão, llenar con los camarones y hornear 10 min más."] },
-  { id: "tapioca", n: "Tapioca rellena", emo: "🫓", t: "10 min", p: "2 unidades", d: "Panqueque de almidón de mandioca. Rápido para el desayuno o la cena liviana.",
+  { id: "tapioca", n: "Tapioca rellena", ico: "tapioca", t: "10 min", p: "2 unidades", d: "Panqueque de almidón de mandioca. Rápido para el desayuno o la cena liviana.",
     ing: ["6 cdas de goma de tapioca hidratada (viene lista en el súper)", "Queso en fetas o rallado", "Tomate, jamón o pollo desmenuzado", "Para dulce: banana, canela y dulce de leche"],
     pasos: ["Calentar una sartén antiadherente sin aceite.", "Tamizar la goma y cubrir el fondo como un panqueque.", "Cuando se pegue (1 min), dar vuelta y rellenar.", "Doblar al medio y servir."] },
-  { id: "farofa", n: "Farofa de banana", emo: "🍌", t: "10 min", p: "4 porciones", d: "El acompañamiento crocante que va con todo: pescado, pollo o porotos.",
+  { id: "farofa", n: "Farofa de banana", ico: "banana", t: "10 min", p: "4 porciones", d: "El acompañamiento crocante que va con todo: pescado, pollo o porotos.",
     ing: ["1 taza de harina de mandioca", "2 bananas en rodajas", "2 cdas de manteca", "1/2 cebolla picada", "Sal y perejil"],
     pasos: ["Dorar la cebolla en la manteca.", "Sumar la banana y dorar un poco.", "Agregar la harina y revolver 3-4 min hasta que tome color.", "Salar y terminar con perejil."] },
-  { id: "acai", n: "Bowl de açaí casero", emo: "🫐", t: "5 min", p: "2 bowls", d: "Con pulpa congelada del súper sale mucho más barato que en el kiosco.",
+  { id: "acai", n: "Bowl de açaí casero", ico: "acai", t: "5 min", p: "2 bowls", d: "Con pulpa congelada del súper sale mucho más barato que en el kiosco.",
     ing: ["400 g de pulpa de açaí congelada (sin azúcar o con guaraná)", "2 bananas (una congelada)", "Granola", "Frutas: frutilla, mango", "Miel o leche condensada"],
     pasos: ["Licuar el açaí con la banana congelada y un chorrito de agua, lo justo para que gire.", "Servir espeso en bowls.", "Cubrir con granola, fruta y un hilo de miel."] },
-  { id: "brigadeiro", n: "Brigadeiro", emo: "🍫", t: "20 min", p: "~20 bocaditos", d: "El dulce brasileño de cumpleaños. Para el último día.",
+  { id: "brigadeiro", n: "Brigadeiro", ico: "brigadeiro", t: "20 min", p: "~20 bocaditos", d: "El dulce brasileño de cumpleaños. Para el último día.",
     ing: ["1 lata de leche condensada", "2 cdas de cacao amargo", "1 cda de manteca", "Granas de chocolate"],
     pasos: ["Cocinar leche condensada, cacao y manteca a fuego bajo revolviendo.", "Cuando se despegue del fondo (10-12 min), apagar.", "Enfriar, hacer bolitas con las manos untadas en manteca.", "Pasarlas por granas."] },
 ];
